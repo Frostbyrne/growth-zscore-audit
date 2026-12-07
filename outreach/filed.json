@@ -1,0 +1,205 @@
+[
+ {
+  "repo": "erik1066/anthstat-statistics",
+  "impl": "dotnet-anthstat",
+  "title": "WHO2006: half-day ages are rounded to even (730.5 \u2192 730), but WHO rounds up (730.5 \u2192 731), which changes HAZ/BMI at 24 months",
+  "url": "https://github.com/erik1066/anthstat-statistics/issues/2",
+  "drafts": [
+   "verification/dotnet-anthstat/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "OpenSRP/opensrp-client-growth-monitoring",
+  "impl": "java-opensrp-growth-monitoring",
+  "title": "Weight-for-height z-score is 0.0 for most heights (Float height never matches the SQL lookup key)",
+  "url": "https://github.com/opensrp/opensrp-client-growth-monitoring/issues/93",
+  "drafts": [
+   "verification/java-opensrp-growth-monitoring/ISSUE_1.md",
+   "verification/java-opensrp-growth-monitoring/ISSUE_2.md",
+   "verification/java-opensrp-growth-monitoring/ISSUE_3.md",
+   "verification/java-opensrp-growth-monitoring/ISSUE_4.md",
+   "verification/java-opensrp-growth-monitoring/ISSUE_5.md"
+  ]
+ },
+ {
+  "repo": "medic/cht-core",
+  "impl": "js-cht-core",
+  "title": "z-score: the `weight-for-height` chart from scripts/zscore-table-to-json.js is the WHO weight-for-length table, so children \u2265 2 years measured standing are mis-scored",
+  "url": "https://github.com/medic/cht-core/issues/11591",
+  "drafts": [
+   "verification/js-cht-core/ISSUE_1.md",
+   "verification/js-cht-core/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "GlobalStrategies/jsgrowup",
+  "impl": "js-jsgrowup",
+  "title": "All z-scores (including weight-for-length) throw \"Invalid age\" for infants younger than 1 month",
+  "url": "https://github.com/GlobalStrategies/jsgrowup/issues/3",
+  "drafts": [
+   "verification/js-jsgrowup/ISSUE_1.md",
+   "verification/js-jsgrowup/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "spoon-foundation/jsgrowup2",
+  "impl": "js-jsgrowup2",
+  "title": "`lengthOrHeightForAge()` default `recumbent = false` adds 0.7 cm to under-2 lengths, including in the demo",
+  "url": "https://github.com/spoon-foundation/jsgrowup2/issues/2",
+  "drafts": [
+   "verification/js-jsgrowup2/ISSUE_1.md",
+   "verification/js-jsgrowup2/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "SunnySeedApp/who-growth-standards",
+  "impl": "js-who-growth-standards",
+  "title": "Fractional ages: interpolating between day 730 and 731 mixes the length and height medians (24.0 months gives wrong HAZ)",
+  "url": "https://github.com/SunnySeedApp/who-growth-standards/issues/1",
+  "drafts": [
+   "verification/js-who-growth-standards/ISSUE_1.md",
+   "verification/js-who-growth-standards/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "flame-cai/anthro",
+  "impl": "py-anthro",
+  "title": "Weight-for-length/height ignores the 0.7 cm length\u2194height conversion (LHFA and BMI apply it)",
+  "url": "https://github.com/flame-cai/anthro/issues/1",
+  "drafts": [
+   "verification/py-anthro/ISSUE_1.md",
+   "verification/py-anthro/ISSUE_2.md",
+   "verification/py-anthro/ISSUE_3.md",
+   "verification/py-anthro/ISSUE_4.md",
+   "verification/py-anthro/ISSUE_5.md",
+   "verification/py-anthro/ISSUE_6.md"
+  ]
+ },
+ {
+  "repo": "prajurock/cgmzscore",
+  "impl": "py-cgmzscore",
+  "title": "Children aged exactly 731 days are scored on the weight-for-length table (should be weight-for-height)",
+  "url": "https://github.com/prajurock/cgmzscore/issues/1",
+  "drafts": [
+   "verification/py-cgmzscore/ISSUE_1.md",
+   "verification/py-cgmzscore/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "e-baumer/zscores",
+  "impl": "py-ebaumer-zscores",
+  "title": "Weight-for-length/height: 0.5 cm nearest row, no range check, and no restricted LMS beyond \u00b13 SD",
+  "url": "https://github.com/e-baumer/zscores/issues/1",
+  "drafts": [
+   "verification/py-ebaumer-zscores/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "mattschoenbauer/Intergrowth_Anthro_AnthroPlus",
+  "impl": "py-ig-anthro",
+  "title": "Oedema: weight-for-age is still produced (WFL/H and BMI are correctly suppressed)",
+  "url": "https://github.com/mattschoenbauer/Intergrowth_Anthro_AnthroPlus/issues/1",
+  "drafts": [
+   "verification/py-ig-anthro/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "asharifi1983/PediaZ",
+  "impl": "py-pediaz",
+  "title": "Under-5 z-scores: monthly-table interpolation is off for young infants, 60-61 month ages clipped, and age 0 treated as missing",
+  "url": "https://github.com/asharifi1983/PediaZ/issues/1",
+  "drafts": [
+   "verification/py-pediaz/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "ewheeler/pygrowup",
+  "impl": "py-pygrowup",
+  "title": "wfl() switches to the weight-for-height table for children under 2 years longer than 86 cm",
+  "url": "https://github.com/ewheeler/pygrowup/issues/14",
+  "drafts": [
+   "verification/py-pygrowup/ISSUE_1.md",
+   "verification/py-pygrowup/ISSUE_2.md",
+   "verification/py-pygrowup/ISSUE_3.md",
+   "verification/py-pygrowup/ISSUE_4.md"
+  ]
+ },
+ {
+  "repo": "jbaldivieso/pygrowup2",
+  "impl": "py-pygrowup2",
+  "title": "`lhfa()` default `recumbent=False` adds +0.7 cm to every under-2 length passed without the flag (README example included)",
+  "url": "https://github.com/jbaldivieso/pygrowup2/issues/2",
+  "drafts": [
+   "verification/py-pygrowup2/ISSUE_1.md",
+   "verification/py-pygrowup2/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "rcpch/rcpchgrowth-python",
+  "impl": "py-rcpchgrowth",
+  "title": "WHO 2006 height-for-age, girls: the row at decimal_age 5.0021 (day 1827) contains the boys' LMS values",
+  "url": "https://github.com/rcpch/rcpchgrowth-python/issues/136",
+  "drafts": [
+   "verification/py-rcpchgrowth/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "stefvanbuuren/AGD",
+  "impl": "r-agd",
+  "title": "y2z() with who.hgt / who.bmi interpolates across the WHO length/height step at 2 years (age 2.0 \u2192 midpoint of the two tables)",
+  "url": "https://github.com/stefvanbuuren/AGD/issues/1",
+  "drafts": [
+   "verification/r-agd/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "ropensci/gigs",
+  "impl": "r-gigs",
+  "title": "WHO standards at fractional ages near 24 months: LMS interpolated across the length/height step, and WFL/WFH split on unrounded age (730.5 d)",
+  "url": "https://github.com/ropensci/gigs/issues/44",
+  "drafts": [
+   "verification/r-gigs/ISSUE_1.md"
+  ]
+ },
+ {
+  "repo": "ki-tools/growthstandards",
+  "impl": "r-growthstandards",
+  "title": "who_value2zscore(): length/height adjustment between 730 and 731 days uses inconsistent thresholds (\"lenhtcm\" at 730.5 d gets \u22120.7 cm)",
+  "url": "https://github.com/ki-tools/growthstandards/issues/9",
+  "drafts": [
+   "verification/r-growthstandards/ISSUE_1.md",
+   "verification/r-growthstandards/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "adblackwell/localgrowth",
+  "impl": "r-localgrowth",
+  "title": "growthRef()/getZ(): a single `sex` value returns NA (rule = 1) or wrong z-scores (rule = 2) for every observation after the first",
+  "url": "https://github.com/adblackwell/localgrowth/issues/2",
+  "drafts": [
+   "verification/r-localgrowth/ISSUE_1.md",
+   "verification/r-localgrowth/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "dewittpe/pedbp",
+  "impl": "r-pedbp",
+  "title": "Growth-standard z/p functions return a value instead of NA when age or length/height is NA",
+  "url": "https://github.com/dewittpe/pedbp/issues/27",
+  "drafts": [
+   "verification/r-pedbp/ISSUE_1.md",
+   "verification/r-pedbp/ISSUE_2.md"
+  ]
+ },
+ {
+  "repo": "nutriverse/zscorer",
+  "impl": "r-zscorer",
+  "title": "Age of exactly x.5 days is rounded to the even day (24.0 months = 730.5 d \u2192 day 730), so length-based standards are used where WHO uses height-based ones",
+  "url": "https://github.com/nutriverse/zscorer/issues/127",
+  "drafts": [
+   "verification/r-zscorer/ISSUE_1.md",
+   "verification/r-zscorer/ISSUE_2.md",
+   "verification/r-zscorer/ISSUE_3.md"
+  ]
+ }
+]
