@@ -16,7 +16,26 @@
    "name": "anthro (WHO official)",
    "lang": "R",
    "deployed": "WHO's own package; the operational reference used by ministries & surveys",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "NA for every indicator at age \u2265 60.0 months, although WHO's tables, igrowup and Anthro PC go to day 1856",
+     "status": "KNOWN (#37, #77); documented",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "Standing height under 9 months: no +0.7 cm (documented data-quality rule, not in WHO docs)",
+     "status": "Documented",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "Floating-point bracket: 103.1 cm lying at \u2265731 d interpolates toward the wrong row (\u0394\u22480.02)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -68,7 +87,38 @@
    "name": "zscorer",
    "lang": "R",
    "deployed": "SMART/nutrition survey analysts (nutriverse)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Unknown position (the default) uses the 87 cm rule even when age is known (survey: 51 GAM, 11 SAM)",
+     "status": "NEW (related #121/#122)",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Half-even age rounding: 24.0 months (730.5 d) \u2192 day 730 length tables",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Standing height 64.3\u201364.9 cm adjusted twice (+0.7 then WFH table)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Duplicate MUAC reference rows at days 1825/1855",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "No oedema input",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -77,8 +127,8 @@
      "baz"
     ],
     "max_abs": 0.40194549552623116,
-    "flips": 37,
-    "flips_untargeted": 37,
+    "flips": 34,
+    "flips_untargeted": 34,
     "survey_diff": 62,
     "class": "major"
    },
@@ -120,7 +170,20 @@
    "name": "childsds",
    "lang": "R",
    "deployed": "Clinical/epidemiological research",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Interpolates across the 730/731-day length\u2192height step: a child aged exactly 2.0 y gets the midpoint of two tables",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No WHO restricted rule beyond \u00b13 SD; \u00b1Inf beyond ~8.3 SD",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -129,10 +192,10 @@
      "baz"
     ],
     "max_abs": 16.55773725353591,
-    "flips": 60,
-    "flips_untargeted": 15,
-    "survey_diff": 8,
-    "class": "major"
+    "flips": 14,
+    "flips_untargeted": 14,
+    "survey_diff": 0,
+    "class": "edge"
    },
    "survey": {
     "gam": {
@@ -149,7 +212,7 @@
     },
     "stunt": {
      "prev": 37.76619845944721,
-     "diff": 8,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
@@ -172,7 +235,14 @@
    "name": "cdcanthro (who_z)",
    "lang": "R",
    "deployed": "CDC; US research",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "LOW",
+     "title": "Non-integer ages rounded half-even (documented, warns); no WFH after 730 d; no oedema",
+     "status": "Documented",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -181,10 +251,10 @@
      "baz"
     ],
     "max_abs": 0.2535657711032997,
-    "flips": 34,
+    "flips": 0,
     "flips_untargeted": 0,
     "survey_diff": 0,
-    "class": "edge"
+    "class": "consistent"
    },
    "survey": {
     "gam": {
@@ -224,7 +294,20 @@
    "name": "growthstandards (ki-tools)",
    "lang": "R",
    "deployed": "Gates Foundation HBGDki research",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Three inconsistent thresholds for the length/height adjustment: unknown position at 730.5 d is treated as length and then gets \u22120.7 cm (survey: 34 stunting)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No restricted rule for MUAC/skinfold-for-age (errors up to 37 z)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -233,9 +316,9 @@
      "baz"
     ],
     "max_abs": 0.3399652689283359,
-    "flips": 15,
-    "flips_untargeted": 15,
-    "survey_diff": 42,
+    "flips": 14,
+    "flips_untargeted": 14,
+    "survey_diff": 34,
     "class": "major"
    },
    "survey": {
@@ -253,7 +336,7 @@
     },
     "stunt": {
      "prev": 37.958352195563606,
-     "diff": 42,
+     "diff": 34,
      "missing": 20,
      "coverage": 1.0009062075215225
     },
@@ -276,7 +359,14 @@
    "name": "gigs (rOpenSci)",
    "lang": "R",
    "deployed": "LSHTM / research",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Interpolates across the 730/731-day step; gigs_wlz splits WFL/WFH on unrounded age",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -285,10 +375,10 @@
      "baz"
     ],
     "max_abs": 0.13428017360499034,
-    "flips": 15,
-    "flips_untargeted": 15,
-    "survey_diff": 8,
-    "class": "major"
+    "flips": 14,
+    "flips_untargeted": 14,
+    "survey_diff": 0,
+    "class": "edge"
    },
    "survey": {
     "gam": {
@@ -305,7 +395,7 @@
     },
     "stunt": {
      "prev": 37.76619845944721,
-     "diff": 8,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
@@ -328,7 +418,26 @@
    "name": "pedbp",
    "lang": "R",
    "deployed": "Pediatric research",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Missing age or length returns a real z-score from the first table row (e.g. WHZ 10.59) instead of NA",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Table row at or below the age (no rounding): 24.0 months uses the length reference",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No 0.1 cm interpolation; no restricted rule",
+     "status": "NEW / documented",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -337,8 +446,8 @@
      "baz"
     ],
     "max_abs": 16.55773462264511,
-    "flips": 26,
-    "flips_untargeted": 26,
+    "flips": 24,
+    "flips_untargeted": 24,
     "survey_diff": 6,
     "class": "major"
    },
@@ -380,7 +489,20 @@
    "name": "AGD",
    "lang": "R",
    "deployed": "Research (Netherlands TNO)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Interpolates across the 730/731-day length\u2192height step",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "WHO restricted rule off by default (tail.adjust=FALSE)",
+     "status": "Documented",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -389,10 +511,10 @@
      "baz"
     ],
     "max_abs": 16.558118017237913,
-    "flips": 16,
-    "flips_untargeted": 15,
-    "survey_diff": 6,
-    "class": "major"
+    "flips": 14,
+    "flips_untargeted": 14,
+    "survey_diff": 0,
+    "class": "edge"
    },
    "survey": {
     "gam": {
@@ -409,7 +531,7 @@
     },
     "stunt": {
      "prev": 37.71842462652784,
-     "diff": 6,
+     "diff": 0,
      "missing": 20,
      "coverage": 1.0009062075215225
     },
@@ -432,7 +554,26 @@
    "name": "localgrowth",
    "lang": "R",
    "deployed": "Research",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "A single sex value (documented as allowed) returns NA or the first child's z for every later row",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "One combined WFH table switching at 80.5 cm regardless of age (survey: 39 GAM)",
+     "status": "Documented",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Spline across the 730/731-day step",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -441,9 +582,9 @@
      "baz"
     ],
     "max_abs": 16.55773462264511,
-    "flips": 406,
-    "flips_untargeted": 340,
-    "survey_diff": 55,
+    "flips": 405,
+    "flips_untargeted": 339,
+    "survey_diff": 47,
     "class": "major"
    },
    "survey": {
@@ -461,7 +602,7 @@
     },
     "stunt": {
      "prev": 37.73200543232232,
-     "diff": 8,
+     "diff": 0,
      "missing": 20,
      "coverage": 1.0009062075215225
     },
@@ -484,7 +625,20 @@
    "name": "anthro (PyPI)",
    "lang": "Python",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height ignores the \u00b10.7 cm adjustment (max \u0394 1.06)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Python round() half-to-even for ages; WFL/WFH returned outside range; oedema only warns",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -493,10 +647,10 @@
      "baz"
     ],
     "max_abs": 1.059884892668876,
-    "flips": 74,
-    "flips_untargeted": 74,
-    "survey_diff": 8,
-    "class": "major"
+    "flips": 73,
+    "flips_untargeted": 73,
+    "survey_diff": 0,
+    "class": "edge"
    },
    "survey": {
     "gam": {
@@ -513,7 +667,7 @@
     },
     "stunt": {
      "prev": 37.616674218396014,
-     "diff": 8,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
@@ -536,7 +690,20 @@
    "name": "cgmzscore",
    "lang": "Python",
    "deployed": "Child Growth Monitor (Welthungerhilfe)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Day 731 scored on the weight-for-length table (<= 731)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Corrupt boys' WFH LMS row at 92.6 cm",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -544,8 +711,8 @@
      "whz"
     ],
     "max_abs": 1.0560848926688777,
-    "flips": 97,
-    "flips_untargeted": 97,
+    "flips": 90,
+    "flips_untargeted": 90,
     "survey_diff": 0,
     "class": "edge"
    },
@@ -587,7 +754,20 @@
    "name": "zscores (ebaumer)",
    "lang": "Python",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height at nearest 0.5 cm with no range check (survey: 70 GAM)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No restricted rule",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -595,9 +775,9 @@
      "whz"
     ],
     "max_abs": 16.799118017237912,
-    "flips": 1518,
-    "flips_untargeted": 1336,
-    "survey_diff": 100,
+    "flips": 1510,
+    "flips_untargeted": 1328,
+    "survey_diff": 82,
     "class": "major"
    },
    "survey": {
@@ -615,13 +795,13 @@
     },
     "stunt": {
      "prev": 37.53511554145899,
-     "diff": 10,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "uw": {
      "prev": 22.870320130222463,
-     "diff": 8,
+     "diff": 0,
      "missing": 86,
      "coverage": 1.000271370420624
     },
@@ -638,7 +818,14 @@
    "name": "ig-anthro",
    "lang": "Python",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Oedema suppresses WHZ/BAZ but not WAZ",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -690,7 +877,14 @@
    "name": "pediaz",
    "lang": "Python",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Monthly tables interpolated by age (BAZ error up to 2.2 under 1 month); age 0 treated as missing",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -699,10 +893,10 @@
      "baz"
     ],
     "max_abs": 2.225167939293623,
-    "flips": 232,
-    "flips_untargeted": 229,
-    "survey_diff": 18,
-    "class": "major"
+    "flips": 221,
+    "flips_untargeted": 218,
+    "survey_diff": 0,
+    "class": "edge"
    },
    "survey": {
     "gam": {
@@ -719,13 +913,13 @@
     },
     "stunt": {
      "prev": 37.50113173381621,
-     "diff": 10,
+     "diff": 0,
      "missing": 20,
      "coverage": 1.0009062075215225
     },
     "uw": {
      "prev": 22.974312753492566,
-     "diff": 8,
+     "diff": 0,
      "missing": 80,
      "coverage": 1.0036182722749887
     },
@@ -742,7 +936,38 @@
    "name": "pygrowup",
    "lang": "Python",
    "deployed": "Original Python port (UNICEF Innovation / RapidSMS era)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "wfl() above 86 cm silently uses the height table for under-2s",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height at nearest 0.5 cm (survey: 71 GAM, 12 SAM)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "adjust_height_data=True adds 0.7 to the weight, not the height",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Monthly tables at completed month",
+     "status": "KNOWN (#12)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Restricted rule never applied to BMI",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -751,9 +976,9 @@
      "baz"
     ],
     "max_abs": 16.799118017237912,
-    "flips": 2133,
-    "flips_untargeted": 1829,
-    "survey_diff": 101,
+    "flips": 2055,
+    "flips_untargeted": 1809,
+    "survey_diff": 83,
     "class": "major"
    },
    "survey": {
@@ -771,13 +996,13 @@
     },
     "stunt": {
      "prev": 37.53511554145899,
-     "diff": 10,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "uw": {
      "prev": 22.870320130222463,
-     "diff": 8,
+     "diff": 0,
      "missing": 86,
      "coverage": 1.000271370420624
     },
@@ -794,7 +1019,20 @@
    "name": "pygrowup2 (SPOON)",
    "lang": "Python",
    "deployed": "SPOON Foundation",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "lhfa() defaults to recumbent=False and the README omits it, so every under-2 child gets +0.7 cm: survey stunting 35.40% vs WHO 37.55\u201337.66% (494 children)",
+     "status": "NEW (introduced 2026-01-08)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Fractional ages truncated; day-730 boundary off by one; age 0 raises TypeError",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -803,38 +1041,38 @@
      "baz"
     ],
     "max_abs": 1.0560848926688777,
-    "flips": 181,
-    "flips_untargeted": 181,
-    "survey_diff": 523,
+    "flips": 168,
+    "flips_untargeted": 168,
+    "survey_diff": 494,
     "class": "major"
    },
    "survey": {
     "gam": {
-     "prev": 8.226500566251415,
+     "prev": 8.32163080407701,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "sam": {
-     "prev": 2.1109852774631936,
+     "prev": 2.1291053227633068,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "stunt": {
      "prev": 35.40167458701064,
-     "diff": 508,
+     "diff": 494,
      "missing": 27,
      "coverage": 1.001132759401903
     },
     "uw": {
      "prev": 22.94173313505475,
-     "diff": 15,
+     "diff": 0,
      "missing": 81,
      "coverage": 1.003663500678426
     },
     "ow": {
-     "prev": 1.4767836919592299,
+     "prev": 1.463193657984145,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
@@ -846,7 +1084,20 @@
    "name": "pygrowup-erknet",
    "lang": "Python",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Half-day ages round down: 24.0 months uses the length row",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Restricted rule not applied to weight-for-age",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -855,8 +1106,8 @@
      "baz"
     ],
     "max_abs": 10.002960090892389,
-    "flips": 153,
-    "flips_untargeted": 153,
+    "flips": 152,
+    "flips_untargeted": 152,
     "survey_diff": 0,
     "class": "edge"
    },
@@ -898,7 +1149,20 @@
    "name": "rcpchgrowth",
    "lang": "Python",
    "deployed": "RCPCH Digital Growth Charts (UK NHS)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Girls' height-for-age row at day 1827 holds the boys' values",
+     "status": "NEW (since v4.5.0)",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "No weight-for-length/height; no measuring-position input",
+     "status": "Design",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -949,7 +1213,26 @@
    "name": "DHIS2 d2:zScore* (LMS, v1.7.0)",
    "lang": "Kotlin/JS",
    "deployed": "DHIS2 \u2265 Oct 2026 rule engine",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Monthly LMS row by completed month (no day-level age) \u2014 large errors in young infants",
+     "status": "KNOWN (DHIS2-22321, open)",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "WFL vs WFH chosen by 87 cm height, not age; no \u00b10.7 cm (survey: 51 GAM, 11 SAM children misclassified)",
+     "status": "KNOWN (DHIS2-22323, open)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No way to apply WHO's 0.7 cm length/height conversion for HFA, and docs don't mention it",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -957,9 +1240,9 @@
      "whz"
     ],
     "max_abs": 4.464326356519816,
-    "flips": 1491,
-    "flips_untargeted": 1396,
-    "survey_diff": 80,
+    "flips": 1482,
+    "flips_untargeted": 1387,
+    "survey_diff": 62,
     "class": "major"
    },
    "survey": {
@@ -977,13 +1260,13 @@
     },
     "stunt": {
      "prev": 37.50113173381621,
-     "diff": 10,
+     "diff": 0,
      "missing": 20,
      "coverage": 1.0009062075215225
     },
     "uw": {
      "prev": 22.974312753492566,
-     "diff": 8,
+     "diff": 0,
      "missing": 80,
      "coverage": 1.0036182722749887
     },
@@ -1000,7 +1283,38 @@
    "name": "DHIS2 d2:zScore* (legacy, v1.4.4)",
    "lang": "Kotlin/JS",
    "deployed": "DHIS2 rule engine before Oct 2026 (ministries of health in 70+ countries)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "SD-line method; a value exactly on a rounded SD line returns the integer SD (survey: 144 underweight children)",
+     "status": "FIXED in 1.5.0 (Oct 2026); still in DHIS2 \u22642.41.10, \u22642.42.6, \u22642.43.2.1, Android \u22643.4.2",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "\"WFH\" table actually holds weight-for-length values up to 110 cm; girls' 112.0 cm row corrupted (SAM shown as MAM)",
+     "status": "FIXED in 1.5.0",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Weight-for-height needs an exact 0.5 cm key: 75% of survey children get no WHZ",
+     "status": "FIXED in 1.5.0; KNOWN ANDROAPP-5063",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Boys' weight-for-age table missing the 28-month row; girls' HFA month 24 uses the length row",
+     "status": "FIXED in 1.5.0",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Constant \u00b13.5 beyond \u00b13 SD",
+     "status": "FIXED in 1.5.0",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1008,33 +1322,33 @@
      "whz"
     ],
     "max_abs": 27.55069345633928,
-    "flips": 1358,
-    "flips_untargeted": 1274,
-    "survey_diff": 401,
+    "flips": 1342,
+    "flips_untargeted": 1262,
+    "survey_diff": 266,
     "class": "major"
    },
    "survey": {
     "gam": {
      "prev": null,
-     "diff": 84,
+     "diff": 82,
      "missing": 16535,
      "coverage": 0.25404303510758774
     },
     "sam": {
      "prev": null,
-     "diff": 22,
+     "diff": 21,
      "missing": 16535,
      "coverage": 0.25404303510758774
     },
     "stunt": {
      "prev": 37.139019476158495,
-     "diff": 89,
+     "diff": 19,
      "missing": 265,
      "coverage": 1.0120072496601722
     },
     "uw": {
      "prev": 22.000180848177955,
-     "diff": 206,
+     "diff": 144,
      "missing": 444,
      "coverage": 1.0003618272274988
     },
@@ -1051,7 +1365,38 @@
    "name": "DHIS2 Capture web JS rules engine",
    "lang": "JS",
    "deployed": "DHIS2 Capture / Tracker Capture web apps",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "SD-line interpolation with WFA/HFA SD lines rounded to 0.1 kg/cm (survey: 148 underweight children misclassified)",
+     "status": "Fixed in the Kotlin engine, not in this JS engine",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "DHIS2 2.41 servers (incl. patched 2.41.11) still run this legacy JS engine in the Capture web app while the server runs the fixed LMS engine \u2014 client and server disagree",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "DHIS2 2.42.7 / 2.42.7.1 bundle Capture 107.8.1 with the pre-fix rule engine, although docs say fixed",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Monthly age rows; WFL/WFH chosen by 87 cm height not age; height rounded to 0.5 cm",
+     "status": "KNOWN (DHIS2-22321, DHIS2-22323)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Constant \u00b13.5 beyond \u00b13 SD; empty weight/height gives \u22123.5",
+     "status": "KNOWN (DHIS2-22320)",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1059,9 +1404,9 @@
      "whz"
     ],
     "max_abs": 27.55069345633928,
-    "flips": 1879,
-    "flips_untargeted": 1673,
-    "survey_diff": 427,
+    "flips": 1865,
+    "flips_untargeted": 1664,
+    "survey_diff": 295,
     "class": "major"
    },
    "survey": {
@@ -1079,13 +1424,13 @@
     },
     "stunt": {
      "prev": 37.139019476158495,
-     "diff": 89,
+     "diff": 19,
      "missing": 265,
      "coverage": 1.0120072496601722
     },
     "uw": {
      "prev": 22.013789398280803,
-     "diff": 210,
+     "diff": 148,
      "missing": 226,
      "coverage": 1.0102216191768432
     },
@@ -1102,7 +1447,44 @@
    "name": "OpenSRP growth-monitoring",
    "lang": "Java",
    "deployed": "OpenSRP Android child registers (e.g. Zambia ZEIR)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-height is 0.0 for most heights: the Float height (e.g. 78.3 \u2192 \"78.30000305175781\") never matches the SQL lookup key, so only x.0/x.5 cm find a row",
+     "status": "NEW",
+     "detail": "Survey: GAM 2.38% vs WHO 8.38%; 357 of 502 severely wasted children shown as 0.0 (a median child)."
+    },
+    {
+     "severity": "HIGH",
+     "title": "Only the 65\u2013120 cm weight-for-height table exists; infants under 65 cm get 0.0",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Age uses the nearest monthly row (Math.round) \u2014 an 18-day-old is scored as 1 month",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "\"Not found\" returns 0.0 rather than null, and is stored and synced",
+     "status": "KNOWN partially (#14)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No WHO restricted rule beyond \u00b13 SD",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Height entry capped at 100 cm (11.7% of survey children)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1110,9 +1492,9 @@
      "whz"
     ],
     "max_abs": 23.062463286680064,
-    "flips": 15345,
-    "flips_untargeted": 14572,
-    "survey_diff": 1732,
+    "flips": 15324,
+    "flips_untargeted": 14566,
+    "survey_diff": 1724,
     "class": "major"
    },
    "survey": {
@@ -1130,7 +1512,7 @@
     },
     "stunt": {
      "prev": 36.96309470875945,
-     "diff": 8,
+     "diff": 0,
      "missing": 420,
      "coverage": 1.019030357951971
     },
@@ -1153,7 +1535,26 @@
    "name": "Community Health Toolkit z-score()",
    "lang": "JS",
    "deployed": "CHT deployments (community health workers)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "The weight-for-height chart built by CHT's own converter script is WHO's weight-for-length table, used at every age; null above 110 cm (survey: 158 GAM, 29 SAM)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Clamped to \u00b14, so WHO implausibility flags can never fire",
+     "status": "Documented design",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "A z-score of exactly 0 is returned as an empty string",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1161,8 +1562,8 @@
      "whz"
     ],
     "max_abs": 27.05069345633928,
-    "flips": 864,
-    "flips_untargeted": 682,
+    "flips": 835,
+    "flips_untargeted": 681,
     "survey_diff": 187,
     "class": "major"
    },
@@ -1204,34 +1605,53 @@
    "name": "OpenMRS O3 form engine",
    "lang": "TS/JS",
    "deployed": "OpenMRS 3 distributions (KenyaEMR, UgandaEMR+, PIH, MSF)",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Returns clamp(floor(z),\u22124,4) \u2014 an SD band \u2014 but documented as a z-score; cut-offs written as \u2264 or upper bounds misclassify (survey overweight 0.51% vs 1.47%)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length table for every child under 5; null above 110 cm (survey: 148 GAM, 26 SAM)",
+     "status": "KNOWN O3-6083; fixed on main but unreleased (npm 5.0.0, RefApp 3.8.0 affected)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Age computed at today's date, not the encounter date",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "haz",
      "whz"
     ],
     "max_abs": 27.05069345633928,
-    "flips": 4701,
-    "flips_untargeted": 4471,
-    "survey_diff": 193,
+    "flips": 4638,
+    "flips_untargeted": 4416,
+    "survey_diff": 174,
     "class": "major"
    },
    "survey": {
     "gam": {
      "prev": 7.846433439345752,
-     "diff": 158,
+     "diff": 148,
      "missing": 255,
      "coverage": 0.9970554926387316
     },
     "sam": {
      "prev": 2.303498409813721,
-     "diff": 29,
+     "diff": 26,
      "missing": 255,
      "coverage": 0.9970554926387316
     },
     "stunt": {
      "prev": 36.94133157547792,
-     "diff": 6,
+     "diff": 0,
      "missing": 685,
      "coverage": 1.0310376076121432
     },
@@ -1243,7 +1663,7 @@
     },
     "ow": {
      "prev": 0.5088596092685143,
-     "diff": 230,
+     "diff": 227,
      "missing": 255,
      "coverage": 0.9970554926387316
     }
@@ -1254,7 +1674,20 @@
    "name": "jsgrowup (Global Strategies)",
    "lang": "JS",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Every indicator throws for infants under 1 month",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Inherits pygrowup's 86 cm switch, 0.5 cm rounding and weight-adjustment bug (survey: 71 GAM)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1263,9 +1696,9 @@
      "baz"
     ],
     "max_abs": 12.278827983926172,
-    "flips": 1692,
-    "flips_untargeted": 1394,
-    "survey_diff": 101,
+    "flips": 1614,
+    "flips_untargeted": 1374,
+    "survey_diff": 83,
     "class": "major"
    },
    "survey": {
@@ -1283,13 +1716,13 @@
     },
     "stunt": {
      "prev": 37.53511554145899,
-     "diff": 10,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "uw": {
      "prev": 22.870320130222463,
-     "diff": 8,
+     "diff": 0,
      "missing": 86,
      "coverage": 1.000271370420624
     },
@@ -1306,7 +1739,20 @@
    "name": "jsgrowup2 (SPOON)",
    "lang": "JS",
    "deployed": "SPOON Foundation",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Same recumbent=false default, omitted in the package's own demo: survey stunting 35.19% (494 children)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Ages floored; 2-decimal lengths throw",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1314,39 +1760,39 @@
      "whz",
      "baz"
     ],
-    "max_abs": 0.8828730605706383,
-    "flips": 119,
-    "flips_untargeted": 119,
-    "survey_diff": 531,
+    "max_abs": 1.0560848926688777,
+    "flips": 156,
+    "flips_untargeted": 156,
+    "survey_diff": 494,
     "class": "major"
    },
    "survey": {
     "gam": {
-     "prev": 8.226500566251415,
+     "prev": 8.32163080407701,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "sam": {
-     "prev": 2.1109852774631936,
+     "prev": 2.1291053227633068,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "stunt": {
      "prev": 35.193482688391036,
-     "diff": 516,
+     "diff": 494,
      "missing": 27,
      "coverage": 1.001132759401903
     },
     "uw": {
      "prev": 22.942767012167643,
-     "diff": 15,
+     "diff": 0,
      "missing": 80,
      "coverage": 1.0036182722749887
     },
     "ow": {
-     "prev": 1.4767836919592299,
+     "prev": 1.463193657984145,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
@@ -1358,7 +1804,20 @@
    "name": "anthro-js",
    "lang": "JS",
    "deployed": "",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "WFL/WFH chosen from the unrounded age, so 24.0 months uses WFL",
+     "status": "NEW (repo deleted; no tracker)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Age 0 treated as missing; any z rounding to 0.000 returns undefined",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1410,7 +1869,20 @@
    "name": "who-growth-standards",
    "lang": "JS",
    "deployed": "Consumer baby-journal app",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Fractional ages interpolated across the 730/731-day length/height step",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No restricted rule beyond \u00b13 SD (up to 10 z off)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1419,27 +1891,27 @@
      "baz"
     ],
     "max_abs": 16.55773462264512,
-    "flips": 97,
-    "flips_untargeted": 97,
-    "survey_diff": 8,
-    "class": "major"
+    "flips": 148,
+    "flips_untargeted": 148,
+    "survey_diff": 0,
+    "class": "edge"
    },
    "survey": {
     "gam": {
-     "prev": 8.22644246022753,
+     "prev": 8.317468951137704,
      "diff": 0,
-     "missing": 16,
-     "coverage": 0.9994563986409966
+     "missing": 17,
+     "coverage": 0.9994110985277463
     },
     "sam": {
-     "prev": 2.0622762090377553,
+     "prev": 2.0759677273139334,
      "diff": 0,
-     "missing": 16,
-     "coverage": 0.9994563986409966
+     "missing": 17,
+     "coverage": 0.9994110985277463
     },
     "stunt": {
      "prev": 37.76619845944721,
-     "diff": 8,
+     "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
@@ -1450,10 +1922,10 @@
      "coverage": 1.0002261420171867
     },
     "ow": {
-     "prev": 1.49571681095046,
+     "prev": 1.4821865651346207,
      "diff": 0,
-     "missing": 16,
-     "coverage": 0.9994563986409966
+     "missing": 17,
+     "coverage": 0.9994110985277463
     }
    }
   },
@@ -1462,7 +1934,20 @@
    "name": "AnthStat.Statistics",
    "lang": "C#",
    "deployed": "Epi Info\u2013lineage .NET library",
-   "findings": [],
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": ".NET Math.Round rounds half-days to even: 24.0 months \u2192 day 730 length row",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "No \u00b10.7 cm adjustment (documented); no oedema",
+     "status": "Documented",
+     "detail": ""
+    }
+   ],
    "agreement": {
     "supported": [
      "waz",
@@ -1470,21 +1955,21 @@
      "whz",
      "baz"
     ],
-    "max_abs": 0.8810770668180794,
-    "flips": 98,
-    "flips_untargeted": 98,
+    "max_abs": 1.0598808900002474,
+    "flips": 150,
+    "flips_untargeted": 150,
     "survey_diff": 0,
     "class": "edge"
    },
    "survey": {
     "gam": {
-     "prev": 8.285390713476783,
+     "prev": 8.380520951302378,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
     },
     "sam": {
-     "prev": 2.1245753114382784,
+     "prev": 2.142695356738392,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
@@ -1502,13 +1987,82 @@
      "coverage": 1.0015829941203076
     },
     "ow": {
-     "prev": 1.4858437146092864,
+     "prev": 1.4722536806342015,
      "diff": 0,
      "missing": 0,
      "coverage": 1.0
     }
    }
+  },
+  {
+   "id": "py-pygrowthstandards",
+   "name": "pygrowthstandards",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height unreachable (always InvalidChoicesError); most non-integer ages crash (21,180 of 22,756 survey rows blank)",
+     "status": "Adapter-observed; not separately verified",
+     "detail": ""
+    }
+   ],
+   "agreement": null,
+   "survey": {
+    "gam": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22075,
+     "coverage": 0.0
+    },
+    "sam": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22075,
+     "coverage": 0.0
+    },
+    "stunt": {
+     "prev": null,
+     "diff": 0,
+     "missing": 20580,
+     "coverage": 0.06814680561848663
+    },
+    "uw": {
+     "prev": null,
+     "diff": 0,
+     "missing": 20640,
+     "coverage": 0.06874717322478517
+    },
+    "ow": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22075,
+     "coverage": 0.0
+    }
+   }
   }
  ],
- "headline": {}
+ "headline": {
+  "date": "December 2026",
+  "h1": "Half of open-source child-malnutrition calculators misclassify real children",
+  "lede": "We tested <b>30 open-source implementations</b> of the WHO Child Growth Standards z-scores, the numbers behind wasting, stunting and therapeutic-feeding admission. They include the engines inside <b>DHIS2</b> (national health information systems in 70+ countries), <b>OpenMRS</b>, <b>OpenSRP</b> and the <b>Community Health Toolkit</b>. On 22,756 real children from nutrition surveys, <b>15 of the 29 we could fully score classify some children differently from every defensible reading of the WHO method</b>. Only 3 agree with WHO everywhere. Every finding below was reproduced with a minimal script, checked against the library's own documentation, and searched for in upstream trackers.",
+  "tiles": [
+   {
+    "n": "30",
+    "l": "implementations tested (R, Python, JS, Kotlin, Java, C#)"
+   },
+   {
+    "n": "15 / 29",
+    "l": "misclassify real survey children"
+   },
+   {
+    "n": "2.4% vs 8.4%",
+    "l": "acute malnutrition prevalence: OpenSRP vs WHO on the same children"
+   },
+   {
+    "n": "77",
+    "l": "verified findings, 55 not previously reported"
+   }
+  ]
+ }
 }

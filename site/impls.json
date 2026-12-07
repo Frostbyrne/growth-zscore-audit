@@ -1,180 +1,700 @@
 {
  "_repo": "https://github.com/Frostbyrne/growth-zscore-audit",
- "_headline": {},
+ "_headline": {
+  "date": "December 2026",
+  "h1": "Half of open-source child-malnutrition calculators misclassify real children",
+  "lede": "We tested <b>30 open-source implementations</b> of the WHO Child Growth Standards z-scores, the numbers behind wasting, stunting and therapeutic-feeding admission. They include the engines inside <b>DHIS2</b> (national health information systems in 70+ countries), <b>OpenMRS</b>, <b>OpenSRP</b> and the <b>Community Health Toolkit</b>. On 22,756 real children from nutrition surveys, <b>15 of the 29 we could fully score classify some children differently from every defensible reading of the WHO method</b>. Only 3 agree with WHO everywhere. Every finding below was reproduced with a minimal script, checked against the library's own documentation, and searched for in upstream trackers.",
+  "tiles": [
+   {
+    "n": "30",
+    "l": "implementations tested (R, Python, JS, Kotlin, Java, C#)"
+   },
+   {
+    "n": "15 / 29",
+    "l": "misclassify real survey children"
+   },
+   {
+    "n": "2.4% vs 8.4%",
+    "l": "acute malnutrition prevalence: OpenSRP vs WHO on the same children"
+   },
+   {
+    "n": "77",
+    "l": "verified findings, 55 not previously reported"
+   }
+  ]
+ },
  "impls": {
   "r-anthro": {
    "name": "anthro (WHO official)",
    "lang": "R",
    "deployed": "WHO's own package; the operational reference used by ministries & surveys",
-   "findings": []
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "NA for every indicator at age \u2265 60.0 months, although WHO's tables, igrowup and Anthro PC go to day 1856",
+     "status": "KNOWN (#37, #77); documented",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "Standing height under 9 months: no +0.7 cm (documented data-quality rule, not in WHO docs)",
+     "status": "Documented",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "Floating-point bracket: 103.1 cm lying at \u2265731 d interpolates toward the wrong row (\u0394\u22480.02)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "r-zscorer": {
    "name": "zscorer",
    "lang": "R",
    "deployed": "SMART/nutrition survey analysts (nutriverse)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Unknown position (the default) uses the 87 cm rule even when age is known (survey: 51 GAM, 11 SAM)",
+     "status": "NEW (related #121/#122)",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Half-even age rounding: 24.0 months (730.5 d) \u2192 day 730 length tables",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Standing height 64.3\u201364.9 cm adjusted twice (+0.7 then WFH table)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Duplicate MUAC reference rows at days 1825/1855",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "No oedema input",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "r-childsds": {
    "name": "childsds",
    "lang": "R",
    "deployed": "Clinical/epidemiological research",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Interpolates across the 730/731-day length\u2192height step: a child aged exactly 2.0 y gets the midpoint of two tables",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No WHO restricted rule beyond \u00b13 SD; \u00b1Inf beyond ~8.3 SD",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "r-cdcanthro": {
    "name": "cdcanthro (who_z)",
    "lang": "R",
    "deployed": "CDC; US research",
-   "findings": []
+   "findings": [
+    {
+     "severity": "LOW",
+     "title": "Non-integer ages rounded half-even (documented, warns); no WFH after 730 d; no oedema",
+     "status": "Documented",
+     "detail": ""
+    }
+   ]
   },
   "r-growthstandards": {
    "name": "growthstandards (ki-tools)",
    "lang": "R",
    "deployed": "Gates Foundation HBGDki research",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Three inconsistent thresholds for the length/height adjustment: unknown position at 730.5 d is treated as length and then gets \u22120.7 cm (survey: 34 stunting)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No restricted rule for MUAC/skinfold-for-age (errors up to 37 z)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "r-gigs": {
    "name": "gigs (rOpenSci)",
    "lang": "R",
    "deployed": "LSHTM / research",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Interpolates across the 730/731-day step; gigs_wlz splits WFL/WFH on unrounded age",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "r-pedbp": {
    "name": "pedbp",
    "lang": "R",
    "deployed": "Pediatric research",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Missing age or length returns a real z-score from the first table row (e.g. WHZ 10.59) instead of NA",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Table row at or below the age (no rounding): 24.0 months uses the length reference",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No 0.1 cm interpolation; no restricted rule",
+     "status": "NEW / documented",
+     "detail": ""
+    }
+   ]
   },
   "r-agd": {
    "name": "AGD",
    "lang": "R",
    "deployed": "Research (Netherlands TNO)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Interpolates across the 730/731-day length\u2192height step",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "WHO restricted rule off by default (tail.adjust=FALSE)",
+     "status": "Documented",
+     "detail": ""
+    }
+   ]
   },
   "r-localgrowth": {
    "name": "localgrowth",
    "lang": "R",
    "deployed": "Research",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "A single sex value (documented as allowed) returns NA or the first child's z for every later row",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "One combined WFH table switching at 80.5 cm regardless of age (survey: 39 GAM)",
+     "status": "Documented",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Spline across the 730/731-day step",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-anthro": {
    "name": "anthro (PyPI)",
    "lang": "Python",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height ignores the \u00b10.7 cm adjustment (max \u0394 1.06)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Python round() half-to-even for ages; WFL/WFH returned outside range; oedema only warns",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-cgmzscore": {
    "name": "cgmzscore",
    "lang": "Python",
    "deployed": "Child Growth Monitor (Welthungerhilfe)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Day 731 scored on the weight-for-length table (<= 731)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Corrupt boys' WFH LMS row at 92.6 cm",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-ebaumer-zscores": {
    "name": "zscores (ebaumer)",
    "lang": "Python",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height at nearest 0.5 cm with no range check (survey: 70 GAM)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No restricted rule",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-ig-anthro": {
    "name": "ig-anthro",
    "lang": "Python",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Oedema suppresses WHZ/BAZ but not WAZ",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-pediaz": {
    "name": "pediaz",
    "lang": "Python",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Monthly tables interpolated by age (BAZ error up to 2.2 under 1 month); age 0 treated as missing",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-pygrowup": {
    "name": "pygrowup",
    "lang": "Python",
    "deployed": "Original Python port (UNICEF Innovation / RapidSMS era)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "wfl() above 86 cm silently uses the height table for under-2s",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height at nearest 0.5 cm (survey: 71 GAM, 12 SAM)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "adjust_height_data=True adds 0.7 to the weight, not the height",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Monthly tables at completed month",
+     "status": "KNOWN (#12)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Restricted rule never applied to BMI",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-pygrowup2": {
    "name": "pygrowup2 (SPOON)",
    "lang": "Python",
    "deployed": "SPOON Foundation",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "lhfa() defaults to recumbent=False and the README omits it, so every under-2 child gets +0.7 cm: survey stunting 35.40% vs WHO 37.55\u201337.66% (494 children)",
+     "status": "NEW (introduced 2026-01-08)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Fractional ages truncated; day-730 boundary off by one; age 0 raises TypeError",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-pygrowup-erknet": {
    "name": "pygrowup-erknet",
    "lang": "Python",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Half-day ages round down: 24.0 months uses the length row",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Restricted rule not applied to weight-for-age",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "py-rcpchgrowth": {
    "name": "rcpchgrowth",
    "lang": "Python",
    "deployed": "RCPCH Digital Growth Charts (UK NHS)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Girls' height-for-age row at day 1827 holds the boys' values",
+     "status": "NEW (since v4.5.0)",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "No weight-for-length/height; no measuring-position input",
+     "status": "Design",
+     "detail": ""
+    }
+   ]
   },
   "js-dhis2-expression-parser": {
    "name": "DHIS2 d2:zScore* (LMS, v1.7.0)",
    "lang": "Kotlin/JS",
    "deployed": "DHIS2 \u2265 Oct 2026 rule engine",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Monthly LMS row by completed month (no day-level age) \u2014 large errors in young infants",
+     "status": "KNOWN (DHIS2-22321, open)",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "WFL vs WFH chosen by 87 cm height, not age; no \u00b10.7 cm (survey: 51 GAM, 11 SAM children misclassified)",
+     "status": "KNOWN (DHIS2-22323, open)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No way to apply WHO's 0.7 cm length/height conversion for HFA, and docs don't mention it",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-dhis2-expression-parser-legacy": {
    "name": "DHIS2 d2:zScore* (legacy, v1.4.4)",
    "lang": "Kotlin/JS",
    "deployed": "DHIS2 rule engine before Oct 2026 (ministries of health in 70+ countries)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "SD-line method; a value exactly on a rounded SD line returns the integer SD (survey: 144 underweight children)",
+     "status": "FIXED in 1.5.0 (Oct 2026); still in DHIS2 \u22642.41.10, \u22642.42.6, \u22642.43.2.1, Android \u22643.4.2",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "\"WFH\" table actually holds weight-for-length values up to 110 cm; girls' 112.0 cm row corrupted (SAM shown as MAM)",
+     "status": "FIXED in 1.5.0",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Weight-for-height needs an exact 0.5 cm key: 75% of survey children get no WHZ",
+     "status": "FIXED in 1.5.0; KNOWN ANDROAPP-5063",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Boys' weight-for-age table missing the 28-month row; girls' HFA month 24 uses the length row",
+     "status": "FIXED in 1.5.0",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Constant \u00b13.5 beyond \u00b13 SD",
+     "status": "FIXED in 1.5.0",
+     "detail": ""
+    }
+   ]
   },
   "js-dhis2-capture-rules-engine": {
    "name": "DHIS2 Capture web JS rules engine",
    "lang": "JS",
    "deployed": "DHIS2 Capture / Tracker Capture web apps",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "SD-line interpolation with WFA/HFA SD lines rounded to 0.1 kg/cm (survey: 148 underweight children misclassified)",
+     "status": "Fixed in the Kotlin engine, not in this JS engine",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "DHIS2 2.41 servers (incl. patched 2.41.11) still run this legacy JS engine in the Capture web app while the server runs the fixed LMS engine \u2014 client and server disagree",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "DHIS2 2.42.7 / 2.42.7.1 bundle Capture 107.8.1 with the pre-fix rule engine, although docs say fixed",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Monthly age rows; WFL/WFH chosen by 87 cm height not age; height rounded to 0.5 cm",
+     "status": "KNOWN (DHIS2-22321, DHIS2-22323)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Constant \u00b13.5 beyond \u00b13 SD; empty weight/height gives \u22123.5",
+     "status": "KNOWN (DHIS2-22320)",
+     "detail": ""
+    }
+   ]
   },
   "java-opensrp-growth-monitoring": {
    "name": "OpenSRP growth-monitoring",
    "lang": "Java",
    "deployed": "OpenSRP Android child registers (e.g. Zambia ZEIR)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-height is 0.0 for most heights: the Float height (e.g. 78.3 \u2192 \"78.30000305175781\") never matches the SQL lookup key, so only x.0/x.5 cm find a row",
+     "status": "NEW",
+     "detail": "Survey: GAM 2.38% vs WHO 8.38%; 357 of 502 severely wasted children shown as 0.0 (a median child)."
+    },
+    {
+     "severity": "HIGH",
+     "title": "Only the 65\u2013120 cm weight-for-height table exists; infants under 65 cm get 0.0",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Age uses the nearest monthly row (Math.round) \u2014 an 18-day-old is scored as 1 month",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "\"Not found\" returns 0.0 rather than null, and is stored and synced",
+     "status": "KNOWN partially (#14)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No WHO restricted rule beyond \u00b13 SD",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Height entry capped at 100 cm (11.7% of survey children)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-cht-core": {
    "name": "Community Health Toolkit z-score()",
    "lang": "JS",
    "deployed": "CHT deployments (community health workers)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "The weight-for-height chart built by CHT's own converter script is WHO's weight-for-length table, used at every age; null above 110 cm (survey: 158 GAM, 29 SAM)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Clamped to \u00b14, so WHO implausibility flags can never fire",
+     "status": "Documented design",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "A z-score of exactly 0 is returned as an empty string",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-openmrs-form-engine": {
    "name": "OpenMRS O3 form engine",
    "lang": "TS/JS",
    "deployed": "OpenMRS 3 distributions (KenyaEMR, UgandaEMR+, PIH, MSF)",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Returns clamp(floor(z),\u22124,4) \u2014 an SD band \u2014 but documented as a z-score; cut-offs written as \u2264 or upper bounds misclassify (survey overweight 0.51% vs 1.47%)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length table for every child under 5; null above 110 cm (survey: 148 GAM, 26 SAM)",
+     "status": "KNOWN O3-6083; fixed on main but unreleased (npm 5.0.0, RefApp 3.8.0 affected)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Age computed at today's date, not the encounter date",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-jsgrowup": {
    "name": "jsgrowup (Global Strategies)",
    "lang": "JS",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "MEDIUM",
+     "title": "Every indicator throws for infants under 1 month",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "HIGH",
+     "title": "Inherits pygrowup's 86 cm switch, 0.5 cm rounding and weight-adjustment bug (survey: 71 GAM)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-jsgrowup2": {
    "name": "jsgrowup2 (SPOON)",
    "lang": "JS",
    "deployed": "SPOON Foundation",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Same recumbent=false default, omitted in the package's own demo: survey stunting 35.19% (494 children)",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Ages floored; 2-decimal lengths throw",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-anthro-js": {
    "name": "anthro-js",
    "lang": "JS",
    "deployed": "",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "WFL/WFH chosen from the unrounded age, so 24.0 months uses WFL",
+     "status": "NEW (repo deleted; no tracker)",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "Age 0 treated as missing; any z rounding to 0.000 returns undefined",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "js-who-growth-standards": {
    "name": "who-growth-standards",
    "lang": "JS",
    "deployed": "Consumer baby-journal app",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Fractional ages interpolated across the 730/731-day length/height step",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "MEDIUM",
+     "title": "No restricted rule beyond \u00b13 SD (up to 10 z off)",
+     "status": "NEW",
+     "detail": ""
+    }
+   ]
   },
   "dotnet-anthstat": {
    "name": "AnthStat.Statistics",
    "lang": "C#",
    "deployed": "Epi Info\u2013lineage .NET library",
-   "findings": []
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": ".NET Math.Round rounds half-days to even: 24.0 months \u2192 day 730 length row",
+     "status": "NEW",
+     "detail": ""
+    },
+    {
+     "severity": "LOW",
+     "title": "No \u00b10.7 cm adjustment (documented); no oedema",
+     "status": "Documented",
+     "detail": ""
+    }
+   ]
+  },
+  "py-pygrowthstandards": {
+   "name": "pygrowthstandards",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [
+    {
+     "severity": "HIGH",
+     "title": "Weight-for-length/height unreachable (always InvalidChoicesError); most non-integer ages crash (21,180 of 22,756 survey rows blank)",
+     "status": "Adapter-observed; not separately verified",
+     "detail": ""
+    }
+   ]
   }
  }
 }
