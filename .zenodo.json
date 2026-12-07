@@ -1,0 +1,11 @@
+{
+  "title": "Growth Z-Score Audit: a differential audit of open-source WHO Child Growth Standards implementations",
+  "upload_type": "software",
+  "creators": [{"name": "Byrne, James"}],
+  "description": "Differential audit of 30 open-source implementations of the WHO Child Growth Standards z-scores against an exact reference, with verified root causes and upstream issues. Report: https://frostbyrne.github.io/growth-zscore-audit/",
+  "license": "mit",
+  "version": "1.0.2",
+  "publication_date": "2026-12-07",
+  "keywords": ["WHO Child Growth Standards", "anthropometry", "z-score", "malnutrition", "wasting", "stunting", "DHIS2", "differential testing", "global health"],
+  "related_identifiers": [{"identifier": "https://github.com/Frostbyrne/growth-zscore-audit", "relation": "isSupplementTo", "scheme": "url"}]
+}
