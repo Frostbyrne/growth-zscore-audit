@@ -1,0 +1,88 @@
+Cross-check of LMS tables. Canonical = anthro v1.0.1 data-raw txt (exact decimal strings).
+
+[wfa] canonical rows=3714 x-range 0..1856 -> tables/wfa.csv
+  anthro HEAD b776d8a data-raw txt: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=0
+
+[lhfa] canonical rows=3714 x-range 0..1856 -> tables/lhfa.csv
+  anthro HEAD b776d8a data-raw txt: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=0
+
+[bmi] canonical rows=3714 x-range 0..1856 -> tables/bmi.csv
+  anthro HEAD b776d8a data-raw txt: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=0
+
+[hcfa] canonical rows=3714 x-range 0..1856 -> tables/hcfa.csv
+  anthro HEAD b776d8a data-raw txt: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3654 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3714 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3714 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=5.85e-08
+
+[acfa] canonical rows=3532 x-range 91..1856 -> tables/acfa.csv
+  anthro HEAD b776d8a data-raw txt: common=3472 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3472 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3532 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=5.92e-08
+
+[tsfa] canonical rows=3532 x-range 91..1856 -> tables/tsfa.csv
+  anthro HEAD b776d8a data-raw txt: common=3472 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3472 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3532 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=5.9e-08
+
+[ssfa] canonical rows=3532 x-range 91..1856 -> tables/ssfa.csv
+  anthro HEAD b776d8a data-raw txt: common=3472 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  anthro v1.0.1 R/sysdata.rda: common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=3472 only_in_canonical=60 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+      only canonical x-range: (1, Decimal('1827'))..(2, Decimal('1856'))
+  WHO expanded xlsx (cdn.who.int): common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=3532 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=3532 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=5.88e-08
+
+[wfl] canonical rows=1302 x-range 45..1.1E+2 -> tables/wfl.csv
+  anthro HEAD b776d8a data-raw txt: common=1302 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro v1.0.1 R/sysdata.rda: common=1302 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=1302 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO expanded xlsx (cdn.who.int): common=1302 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=1302 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=1302 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=0
+
+[wfh] canonical rows=1102 x-range 65..1.2E+2 -> tables/wfh.csv
+  anthro HEAD b776d8a data-raw txt: common=1102 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro v1.0.1 R/sysdata.rda: common=1102 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  anthro head R/sysdata.rda: common=1102 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO expanded xlsx (cdn.who.int): common=1102 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SAS .sas7bdat: common=1102 only_in_canonical=0 only_in_other=0 values_differing(>0 rel)=0 max_rel_diff=0
+  WHO igrowup SPSS .sav (float32 cols, tol 1e-7): common=1102 only_in_canonical=0 only_in_other=0 values_differing(>1e-07 rel)=0 max_rel_diff=0
+

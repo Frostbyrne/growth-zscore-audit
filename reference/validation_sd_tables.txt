@@ -1,0 +1,42 @@
+wfa   boys  rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=2  (+-4SD with UNrestricted LMS: max diff 0.684)
+    x=1419.0 SD0: published=16.119 computed=16.1195
+    x=1460.0 SD0: published=16.343 computed=16.3435
+wfa   girls rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=1  (+-4SD with UNrestricted LMS: max diff 1.28)
+    x=1466.0 SD0: published=16.099 computed=16.0995
+lhfa  boys  rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=1  (+-4SD with UNrestricted LMS: max diff 0.0005)
+    x=138.0 SD0: published=65.007 computed=65.0075
+lhfa  girls rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.0005)
+bmi   boys  rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=4  (+-4SD with UNrestricted LMS: max diff 0.41)
+    x=55.0 SD0: published=16.137 computed=16.1365
+    x=492.0 SD0: published=16.317 computed=16.3165
+    x=521.0 SD0: published=16.221 computed=16.2215
+    x=564.0 SD0: published=16.093 computed=16.0925
+bmi   girls rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=2  (+-4SD with UNrestricted LMS: max diff 0.464)
+    x=423.0 SD0: published=16.125 computed=16.1245
+    x=437.0 SD0: published=16.073 computed=16.0725
+hcfa  boys  rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.0005)
+hcfa  girls rows= 1857 cells= 16713 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.0005)
+acfa  boys  rows= 1766 cells= 15894 max|pub-computed|=0.0005 not_matching_3dp_half_even=13  (+-4SD with UNrestricted LMS: max diff 0.287)
+    x=1330.0 SD0: published=16.003 computed=16.0025
+    x=1344.0 SD0: published=16.017 computed=16.0175
+    x=1360.0 SD0: published=16.035 computed=16.0345
+    x=1361.0 SD0: published=16.035 computed=16.0355
+    x=1421.0 SD0: published=16.099 computed=16.0985
+acfa  girls rows= 1766 cells= 15894 max|pub-computed|=0.0005 not_matching_3dp_half_even=5  (+-4SD with UNrestricted LMS: max diff 0.258)
+    x=1310.0 SD0: published=16.003 computed=16.0035
+    x=1326.0 SD0: published=16.029 computed=16.0295
+    x=1365.0 SD0: published=16.093 computed=16.0925
+    x=1378.0 SD0: published=16.113 computed=16.1135
+    x=1500.0 SD0: published=16.311 computed=16.3115
+tsfa  boys  rows= 1766 cells= 15894 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 2.82)
+tsfa  girls rows= 1766 cells= 15894 max|pub-computed|=0.0005 not_matching_3dp_half_even=3  (+-4SD with UNrestricted LMS: max diff 2.7)
+    x=964.0 SD0: published=8.111 computed=8.1115
+    x=1019.0 SD0: published=8.169 computed=8.1695
+    x=1020.0 SD0: published=8.171 computed=8.1705
+ssfa  boys  rows= 1766 cells= 15894 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 7.78)
+ssfa  girls rows= 1766 cells= 15894 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 24.3)
+wfl   boys  rows=  651 cells=  5859 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.304)
+wfl   girls rows=  651 cells=  5859 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.381)
+wfh   boys  rows=  551 cells=  4959 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.447)
+wfh   girls rows=  551 cells=  4959 max|pub-computed|=0.0005 not_matching_3dp_half_even=0  (+-4SD with UNrestricted LMS: max diff 0.532)
+TOTAL cells=250704 mismatching_after_3dp_round-half-even=31; cells where half-up and half-even rounding differ (exact ties)=1363: WHO matches half-up in 15, half-even in 1348; mismatches that are not exact ties: 0

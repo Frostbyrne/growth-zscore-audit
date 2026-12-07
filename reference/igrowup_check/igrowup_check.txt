@@ -1,0 +1,9 @@
+igrowup SAS sample survey: 498 children
+  waz: both=489 identical_after_2dp=489 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  haz: both=475 identical_after_2dp=475 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  whz: both=467 identical_after_2dp=467 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  baz: both=468 identical_after_2dp=468 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  hcz: both=94 identical_after_2dp=94 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  acz: both=446 identical_after_2dp=446 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  tsz: both=443 identical_after_2dp=443 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
+  ssz: both=436 identical_after_2dp=436 differ=0 max|diff|=0 NA_only_SAS=0 NA_only_reference=0
