@@ -1,0 +1,1 @@
+{ "name": "adapter-js-jsgrowup2", "private": true, "type": "module", "dependencies": { "jsgrowup2": "1.0.8" } }

@@ -1,0 +1,2 @@
+{ "name": "adapter-js-openmrs-form-engine", "private": true,
+  "dependencies": { "esbuild": "0.25.10", "lodash": "4.17.21", "dayjs": "1.11.13" } }

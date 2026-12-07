@@ -1,0 +1,1 @@
+{ "name": "adapter-js-dhis2-expression-parser-legacy", "private": true, "dependencies": { "@dhis2/expression-parser": "1.4.4" } }

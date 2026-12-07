@@ -1,0 +1,8 @@
+f5f76aa570ab224a47def6bb70df60b620448d4c5c7a49cceb4ac3ed61398909  vendor/z-score.service.ts
+387d431d381dae198f4b540774285be36ee3e3d38b91a622815fdc26179278e3  vendor/zscore-table-to-json.js
+c4b1c9029ab9751a5f0888e32f35c7c0287a16d361885cf911ecf23b3f7f6b4f  data/lhfa-boys-zscore-expanded-tables.xlsx
+6aa2876319449a6b1f4d825848128902114ff53c67b92b86a0c5140846013059  data/lhfa-girls-zscore-expanded-tables.xlsx
+b5b4748c6bfa5230e2eddafa1767629c349178b08d457f400b59422b8bfef86c  data/wfa-boys-zscore-expanded-tables.xlsx
+ee3ae12cb96c6c5541cdf43665c03ce6c984f877859a183a5f6104eb06a49a6e  data/wfa-girls-zscore-expanded-tables.xlsx
+1a6e9a002d2692d038161bc6572a10f8b9fa0657163808141d2981a2132c59cc  data/wfl-boys-zscore-expanded-table.xlsx
+ec116b8e618ad311d34a87231346badf16c75f5c4f82222ec846e05c582bf16a  data/wfl-girls-zscore-expanded-table.xlsx
