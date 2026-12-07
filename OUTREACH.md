@@ -57,3 +57,18 @@ These venues need an account or have no GitHub issue tracker. Each draft has a t
 ## Discoverability (done)
 
 - Public repo with description, topics, README leading with the headline result, CITATION.cff, LICENSE, GitHub Pages report, tagged release v1.0.0.
+
+## Responses and outcomes (maintenance pass 2026-12-07)
+- ropensci/gigs#44: maintainer fixed it (e8ad9e2, fedbf0a) and asked for a rerun. Reran at c3d891fe6f: lhfa and gigs_wlz are fixed at 730.5 d, HAZ >0.05 dropped 166→0 and survey stunting flips 35→13 (the residual 13 are the legitimate interpolation). Still open: bfa interpolates across 730/731 (167 cases >0.05, 11 survey flips). Replied https://github.com/ropensci/gigs/issues/44#issuecomment-7488215552. Scratch results in .rerun-gigs/results/.
+- rcpch/rcpchgrowth-python#136: maintainer thanked us, labelled priority:high; FIXED via merged PR #137 and closed as completed. A docs PR is open at rcpch/digital-growth-charts-documentation#222. No reply needed.
+- rcpch/rcpchgrowth-python#136 (2026-12-07 ~16:40): independently verified the merged fix at 95f3178 (girls day-1827 row now L 1.0 / M 109.4362 / S 0.04347; z at 100 cm = -1.9836 = WHO; the 860 cases at 1800-1856 d now match) and posted a confirmation noting it ships after 4.6.5: https://github.com/rcpch/rcpchgrowth-python/issues/136#issuecomment-7488578040. gigs#44: our own independent rerun (BMI-for-age still open, NEWS says 730.5 is WFL but the code uses WFH) matched the existing reply, so no second comment.
+- rcpch/rcpchgrowth-python#136 **CLOSED LOOP (2026-12-07)**: pacharanero released 4.6.6 on PyPI and thanked us. Reran the full audit on 4.6.6. Cases: only 8 HAZ cells changed (girls aged 1826.5–1827 d); 6 now match WHO exactly and 2 are recumbent rows that still differ because there is no position input. HAZ >0.05 went from 1057 to 1052. Survey: unchanged. The site now shows 'FIXED in v4.6.6'. Confirmation posted: https://github.com/rcpch/rcpchgrowth-python/issues/136#issuecomment-7490119235
+
+## Zenodo DOI (2026-12-07): still failing, needs the Zenodo-logged-in account
+- v1.0.1 (15:42) and v1.0.2 (16:09) were both accepted by Zenodo's webhook (`release/published` → HTTP 202), but no record appeared after more than 20 minutes (checked by `zenodo.org/api/records?q="growth-zscore-audit"`, 0 hits).
+- Ruled out:
+  - CITATION.cff: authors complete, cffconvert says it is schema-valid.
+  - Metadata: v1.0.2 adds an explicit `.zenodo.json` (license id `mit`, creators, description) that Zenodo prefers.
+  - Archive size: 40 MB tarball.
+- The GHO and DHS repos mint fine with the same hook setup.
+- **Next step needs the Zenodo login:** open https://zenodo.org/account/settings/github/repository/Frostbyrne/growth-zscore-audit, read the failed release's error, and fix or re-run it. I did not cut more releases blind.

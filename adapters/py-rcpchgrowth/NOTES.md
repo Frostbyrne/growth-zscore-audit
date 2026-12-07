@@ -1,7 +1,7 @@
 # py-rcpchgrowth
 
 - **Library:** rcpchgrowth (Royal College of Paediatrics and Child Health), `reference="who"`
-- **Version:** 4.6.5 (PyPI; latest)
+- **Version:** 4.6.6 (PyPI; latest). Originally audited at 4.6.5; 4.6.6 fixes the day-1827 girls height-for-age row (#136).
 - **Source:** https://github.com/rcpch/rcpchgrowth-python — https://pypi.org/project/rcpchgrowth/ — docs https://growth.rcpch.ac.uk/products/python-library/
 - **License:** AGPL-3.0-or-later
 - **Language:** Python (run under CPython 3.14.6). Installs cleanly (numpy, scipy, python-dateutil).

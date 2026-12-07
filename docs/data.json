@@ -1153,7 +1153,7 @@
     {
      "severity": "MEDIUM",
      "title": "Girls' height-for-age row at day 1827 holds the boys' values",
-     "status": "NEW (since v4.5.0)",
+     "status": "FIXED in v4.6.6 (#136, PR #137)",
      "detail": ""
     },
     {
