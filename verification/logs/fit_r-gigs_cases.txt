@@ -1,0 +1,31 @@
+## r-gigs on cases  model: age_round=interp oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'na_A': 2} tags={'missing': 2} ex=[('24104', None, -11.5011562050541), ('24124', None, -11.1931483089039)]
+  haz: {'na_A': 4} tags={'missing': 4} ex=[('24105', None, -31.675641431739), ('24109', None, -0.855245441790413), ('24125', None, -28.587764436821)]
+  whz: {'na_A': 70} tags={'age_bound': 56, 'age_half': 12, 'missing': 2} ex=[('22083', None, 2.10741735145108), ('22084', None, 2.10741735145108), ('22087', None, 0.831184566007101)]
+  baz: {'na_A': 4} tags={'missing': 4} ex=[('24104', None, -16.1423166897247), ('24109', None, 0.172669391768624), ('24124', None, -14.9079759375024)]
+  hcz: {'na_A': 2} tags={'missing': 2} ex=[('24106', None, -35.8551452133381), ('24126', None, -33.1345261762757)]
+  acz: {'na_A': 2} tags={'missing': 2} ex=[('24107', None, -15.2426736226496), ('24127', None, -15.0608999177646)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [age_round=interp]
+    waz: {'val': 6142, 'max': 0.045610304198888674, 'na_B': 22, 'flip': 2} tags={'grid': 4563, 'survey_age': 480, 'age_half': 474, 'extreme': 359, 'switch': 144, 'age_bound': 112}
+    haz: {'val': 6175, 'max': 0.11099501843166859, 'flip': 9, 'na_B': 22} tags={'grid': 4566, 'survey_age': 480, 'age_half': 474, 'extreme': 359, 'switch': 144, 'age_bound': 112}
+    baz: {'val': 6108, 'max': 0.1342801736049859, 'flip': 12, 'na_B': 22} tags={'grid': 4536, 'survey_age': 477, 'age_half': 474, 'extreme': 355, 'switch': 144, 'age_bound': 112}
+    hcz: {'val': 6110, 'max': 0.04625441910066641, 'na_B': 22} tags={'grid': 4563, 'survey_age': 480, 'age_half': 474, 'extreme': 297, 'switch': 144, 'age_bound': 112}
+    acz: {'val': 5751, 'max': 0.007766662427902915, 'na_B': 52, 'flip': 1} tags={'grid': 4323, 'survey_age': 458, 'age_half': 450, 'extreme': 288, 'switch': 144, 'age_bound': 80}
+    tsz: {'val': 5704, 'max': 0.0033179134317755654, 'na_B': 52} tags={'grid': 4285, 'survey_age': 455, 'age_half': 450, 'extreme': 282, 'switch': 144, 'age_bound': 80}
+    ssz: {'val': 5719, 'max': 0.0028419643351313972, 'na_B': 52} tags={'grid': 4302, 'survey_age': 453, 'age_half': 449, 'extreme': 284, 'switch': 144, 'age_bound': 80}
+ [oedema=0]
+    waz: {'na_A': 120} tags={'oedema': 120}
+    whz: {'na_A': 120} tags={'oedema': 120}
+    baz: {'na_A': 120} tags={'oedema': 120}
+-- library vs WHO (total):
+  waz: {'val': 6142, 'max': 0.045610304198892226, 'na_B': 22, 'flip': 2, 'na_A': 122}
+  haz: {'val': 6175, 'max': 0.11099501843167348, 'flip': 9, 'na_B': 22, 'na_A': 4}
+  whz: {'na_A': 190}
+  baz: {'val': 6108, 'max': 0.13428017360498234, 'flip': 12, 'na_B': 22, 'na_A': 124}
+  hcz: {'val': 6110, 'max': 0.046254419100663746, 'na_B': 22, 'na_A': 2}
+  acz: {'val': 5751, 'max': 0.007766662427898474, 'na_B': 52, 'flip': 1, 'na_A': 2}
+  tsz: {'val': 5704, 'max': 0.0033179134317746772, 'na_B': 52}
+  ssz: {'val': 5719, 'max': 0.0028419643351312307, 'na_B': 52}

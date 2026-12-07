@@ -27,7 +27,9 @@ for (const r of rows) {
       if (w !== null && h !== null) res.baz = await z(() => obs.bmiForAge(w / ((h / 100) ** 2)));
     }
     if (w !== null && h !== null && obsNoAge) {
-      const useL = r.measure === 'l' || (r.measure === '' && (days === null || days < 731));
+      // Table choice (library has none; its JSDoc says WFL "birth to 2 years", WFH "2 to 5 years"):
+      // age known -> by age (< 731 d -> length table); age unknown -> measure; blank -> WHO 87 cm rule.
+      const useL = days !== null ? days < 731 : (r.measure === 'l' || (r.measure === '' && h < 87));
       res.whz = await z(() => useL ? obsNoAge.weightForLength(w, h) : obsNoAge.weightForHeight(w, h));
     }
   }

@@ -20,11 +20,11 @@
     "uw": 22145
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 40,
-    "sev_stunt": 37,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -42,48 +42,64 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0015829941203076
+   },
+   "diff_children_strict": {
+    "gam": 21,
+    "sam": 4,
+    "ow": 3,
+    "stunt": 40,
+    "sev_stunt": 37,
+    "uw": 0
    }
   },
   "java-opensrp-growth-monitoring": {
    "prev": {
-    "gam": 8.81288614298323,
-    "sam": 2.206531332744925,
-    "ow": 1.1959399823477492,
-    "stunt": 37.140951534015116,
-    "sev_stunt": 15.420186749666518,
+    "gam": 2.3812667811083235,
+    "sam": 0.7658787798758748,
+    "ow": 0.32571856155640655,
+    "stunt": 36.96309470875945,
+    "sev_stunt": 15.260115606936417,
     "uw": 22.569336587530508
    },
    "n": {
-    "gam": 22660,
-    "sam": 22660,
-    "ow": 22660,
+    "gam": 22719,
+    "sam": 22719,
+    "ow": 22719,
     "stunt": 22490,
     "sev_stunt": 22490,
     "uw": 22535
    },
    "diff_children": {
-    "gam": 358,
-    "sam": 106,
-    "ow": 56,
-    "stunt": 53,
-    "sev_stunt": 40,
+    "gam": 1399,
+    "sam": 325,
+    "ow": 251,
+    "stunt": 8,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
-    "gam": 619,
-    "sam": 619,
-    "ow": 619,
+    "gam": 656,
+    "sam": 656,
+    "ow": 656,
     "stunt": 420,
     "sev_stunt": 420,
     "uw": 505
    },
    "coverage": {
-    "gam": 1.0265005662514157,
-    "sam": 1.0265005662514157,
-    "ow": 1.0265005662514157,
+    "gam": 1.0291732729331824,
+    "sam": 1.0291732729331824,
+    "ow": 1.0291732729331824,
     "stunt": 1.019030357951971,
     "sev_stunt": 1.019030357951971,
     "uw": 1.0192220714608775
+   },
+   "diff_children_strict": {
+    "gam": 1425,
+    "sam": 329,
+    "ow": 253,
+    "stunt": 13,
+    "sev_stunt": 4,
+    "uw": 0
    }
   },
   "js-anthro-js": {
@@ -104,12 +120,12 @@
     "uw": 22098
    },
    "diff_children": {
-    "gam": 22,
-    "sam": 5,
-    "ow": 4,
-    "stunt": 2,
-    "sev_stunt": 2,
-    "uw": 4
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -126,6 +142,14 @@
     "stunt": 0.9999546896239239,
     "sev_stunt": 0.9999546896239239,
     "uw": 0.9994572591587517
+   },
+   "diff_children_strict": {
+    "gam": 22,
+    "sam": 5,
+    "ow": 4,
+    "stunt": 2,
+    "sev_stunt": 2,
+    "uw": 4
    }
   },
   "js-cht-core": {
@@ -133,8 +157,8 @@
     "gam": 7.846433439345752,
     "sam": 2.303498409813721,
     "ow": 1.86278964107224,
-    "stunt": 37.68524736959928,
-    "sev_stunt": 15.862995298858294,
+    "stunt": 37.54645175733154,
+    "sev_stunt": 15.706290575330199,
     "uw": 23.02560888252149
    },
    "n": {
@@ -146,12 +170,12 @@
     "uw": 22336
    },
    "diff_children": {
-    "gam": 186,
-    "sam": 35,
-    "ow": 68,
-    "stunt": 45,
-    "sev_stunt": 39,
-    "uw": 4
+    "gam": 158,
+    "sam": 29,
+    "ow": 64,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 255,
@@ -168,6 +192,14 @@
     "stunt": 1.0120072496601722,
     "sev_stunt": 1.0120072496601722,
     "uw": 1.0102216191768432
+   },
+   "diff_children_strict": {
+    "gam": 186,
+    "sam": 35,
+    "ow": 68,
+    "stunt": 0,
+    "sev_stunt": 2,
+    "uw": 4
    }
   },
   "js-dhis2-capture-rules-engine": {
@@ -188,12 +220,12 @@
     "uw": 22336
    },
    "diff_children": {
-    "gam": 138,
-    "sam": 21,
-    "ow": 38,
-    "stunt": 139,
-    "sev_stunt": 78,
-    "uw": 230
+    "gam": 111,
+    "sam": 17,
+    "ow": 35,
+    "stunt": 89,
+    "sev_stunt": 45,
+    "uw": 210
    },
    "missing_vs_ref": {
     "gam": 95,
@@ -210,6 +242,14 @@
     "stunt": 1.0120072496601722,
     "sev_stunt": 1.0120072496601722,
     "uw": 1.0102216191768432
+   },
+   "diff_children_strict": {
+    "gam": 138,
+    "sam": 21,
+    "ow": 38,
+    "stunt": 139,
+    "sev_stunt": 78,
+    "uw": 230
    }
   },
   "js-dhis2-expression-parser-legacy": {
@@ -230,12 +270,12 @@
     "uw": 22118
    },
    "diff_children": {
-    "gam": 92,
-    "sam": 25,
+    "gam": 84,
+    "sam": 22,
     "ow": 18,
-    "stunt": 139,
-    "sev_stunt": 78,
-    "uw": 226
+    "stunt": 89,
+    "sev_stunt": 45,
+    "uw": 206
    },
    "missing_vs_ref": {
     "gam": 16535,
@@ -252,6 +292,14 @@
     "stunt": 1.0120072496601722,
     "sev_stunt": 1.0120072496601722,
     "uw": 1.0003618272274988
+   },
+   "diff_children_strict": {
+    "gam": 92,
+    "sam": 25,
+    "ow": 18,
+    "stunt": 139,
+    "sev_stunt": 78,
+    "uw": 226
    }
   },
   "js-dhis2-expression-parser": {
@@ -272,12 +320,12 @@
     "uw": 22190
    },
    "diff_children": {
-    "gam": 84,
-    "sam": 18,
-    "ow": 32,
-    "stunt": 28,
-    "sev_stunt": 20,
-    "uw": 28
+    "gam": 51,
+    "sam": 11,
+    "ow": 28,
+    "stunt": 10,
+    "sev_stunt": 6,
+    "uw": 8
    },
    "missing_vs_ref": {
     "gam": 3,
@@ -294,48 +342,64 @@
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.0036182722749887
+   },
+   "diff_children_strict": {
+    "gam": 84,
+    "sam": 18,
+    "ow": 32,
+    "stunt": 28,
+    "sev_stunt": 20,
+    "uw": 28
    }
   },
   "js-jsgrowup": {
    "prev": {
-    "gam": 8.1354242204496,
-    "sam": 2.0576504713560553,
-    "ow": 1.5137781000725163,
+    "gam": 8.221909985042831,
+    "sam": 2.066808684222454,
+    "ow": 1.49571681095046,
     "stunt": 37.53511554145899,
     "sev_stunt": 15.478024467603081,
     "uw": 22.870320130222463
    },
    "n": {
-    "gam": 22064,
-    "sam": 22064,
-    "ow": 22064,
+    "gam": 22063,
+    "sam": 22063,
+    "ow": 22063,
     "stunt": 22070,
     "sev_stunt": 22070,
     "uw": 22116
    },
    "diff_children": {
-    "gam": 99,
-    "sam": 17,
-    "ow": 15,
-    "stunt": 28,
-    "sev_stunt": 20,
-    "uw": 28
+    "gam": 71,
+    "sam": 12,
+    "ow": 11,
+    "stunt": 10,
+    "sev_stunt": 6,
+    "uw": 8
    },
    "missing_vs_ref": {
-    "gam": 17,
-    "sam": 17,
-    "ow": 17,
+    "gam": 18,
+    "sam": 18,
+    "ow": 18,
     "stunt": 0,
     "sev_stunt": 0,
     "uw": 86
    },
    "coverage": {
-    "gam": 0.9995016987542469,
-    "sam": 0.9995016987542469,
-    "ow": 0.9995016987542469,
+    "gam": 0.9994563986409966,
+    "sam": 0.9994563986409966,
+    "ow": 0.9994563986409966,
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.000271370420624
+   },
+   "diff_children_strict": {
+    "gam": 81,
+    "sam": 14,
+    "ow": 11,
+    "stunt": 28,
+    "sev_stunt": 20,
+    "uw": 28
    }
   },
   "js-jsgrowup2": {
@@ -356,12 +420,12 @@
     "uw": 22190
    },
    "diff_children": {
-    "gam": 34,
-    "sam": 7,
-    "ow": 5,
-    "stunt": 542,
-    "sev_stunt": 281,
-    "uw": 35
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 516,
+    "sev_stunt": 261,
+    "uw": 15
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -378,6 +442,14 @@
     "stunt": 1.001132759401903,
     "sev_stunt": 1.001132759401903,
     "uw": 1.0036182722749887
+   },
+   "diff_children_strict": {
+    "gam": 34,
+    "sam": 7,
+    "ow": 5,
+    "stunt": 542,
+    "sev_stunt": 281,
+    "uw": 35
    }
   },
   "js-openmrs-form-engine": {
@@ -398,11 +470,11 @@
     "uw": 0
    },
    "diff_children": {
-    "gam": 186,
-    "sam": 35,
-    "ow": 232,
-    "stunt": 56,
-    "sev_stunt": 46,
+    "gam": 158,
+    "sam": 29,
+    "ow": 230,
+    "stunt": 6,
+    "sev_stunt": 5,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -420,6 +492,14 @@
     "stunt": 1.0310376076121432,
     "sev_stunt": 1.0310376076121432,
     "uw": 0.0
+   },
+   "diff_children_strict": {
+    "gam": 186,
+    "sam": 35,
+    "ow": 232,
+    "stunt": 56,
+    "sev_stunt": 46,
+    "uw": 0
    }
   },
   "js-who-growth-standards": {
@@ -440,11 +520,11 @@
     "uw": 22115
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 35,
-    "sev_stunt": 14,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 8,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -462,6 +542,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0002261420171867
+   },
+   "diff_children_strict": {
+    "gam": 21,
+    "sam": 4,
+    "ow": 3,
+    "stunt": 35,
+    "sev_stunt": 14,
+    "uw": 0
    }
   },
   "py-anthro": {
@@ -485,8 +573,8 @@
     "gam": 0,
     "sam": 0,
     "ow": 0,
-    "stunt": 10,
-    "sev_stunt": 3,
+    "stunt": 8,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -504,6 +592,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0015829941203076
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 10,
+    "sev_stunt": 3,
+    "uw": 0
    }
   },
   "py-cgmzscore": {
@@ -524,12 +620,12 @@
     "uw": 22145
    },
    "diff_children": {
-    "gam": 34,
-    "sam": 7,
-    "ow": 5,
-    "stunt": 24,
-    "sev_stunt": 20,
-    "uw": 20
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 1,
@@ -546,6 +642,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0015829941203076
+   },
+   "diff_children_strict": {
+    "gam": 34,
+    "sam": 7,
+    "ow": 5,
+    "stunt": 24,
+    "sev_stunt": 20,
+    "uw": 20
    }
   },
   "py-ebaumer-zscores": {
@@ -566,12 +670,12 @@
     "uw": 22116
    },
    "diff_children": {
-    "gam": 80,
-    "sam": 14,
+    "gam": 70,
+    "sam": 12,
     "ow": 10,
-    "stunt": 28,
-    "sev_stunt": 20,
-    "uw": 28
+    "stunt": 10,
+    "sev_stunt": 6,
+    "uw": 8
    },
    "missing_vs_ref": {
     "gam": 38,
@@ -588,6 +692,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.000271370420624
+   },
+   "diff_children_strict": {
+    "gam": 80,
+    "sam": 14,
+    "ow": 10,
+    "stunt": 28,
+    "sev_stunt": 20,
+    "uw": 28
    }
   },
   "py-ig-anthro": {
@@ -608,12 +720,12 @@
     "uw": 22145
    },
    "diff_children": {
-    "gam": 13,
-    "sam": 3,
-    "ow": 2,
-    "stunt": 24,
-    "sev_stunt": 20,
-    "uw": 20
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -630,6 +742,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0015829941203076
+   },
+   "diff_children_strict": {
+    "gam": 13,
+    "sam": 3,
+    "ow": 2,
+    "stunt": 24,
+    "sev_stunt": 20,
+    "uw": 20
    }
   },
   "py-pediaz": {
@@ -650,12 +770,12 @@
     "uw": 22190
    },
    "diff_children": {
-    "gam": 11,
-    "sam": 3,
-    "ow": 2,
-    "stunt": 28,
-    "sev_stunt": 20,
-    "uw": 28
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 10,
+    "sev_stunt": 6,
+    "uw": 8
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -672,13 +792,71 @@
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.0036182722749887
+   },
+   "diff_children_strict": {
+    "gam": 11,
+    "sam": 3,
+    "ow": 2,
+    "stunt": 28,
+    "sev_stunt": 20,
+    "uw": 28
+   }
+  },
+  "py-pygrowthstandards": {
+   "prev": {
+    "gam": null,
+    "sam": null,
+    "ow": null,
+    "stunt": null,
+    "sev_stunt": null,
+    "uw": null
+   },
+   "n": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 1504,
+    "sev_stunt": 1504,
+    "uw": 1520
+   },
+   "diff_children": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   },
+   "missing_vs_ref": {
+    "gam": 22075,
+    "sam": 22075,
+    "ow": 22075,
+    "stunt": 20580,
+    "sev_stunt": 20580,
+    "uw": 20640
+   },
+   "coverage": {
+    "gam": 0.0,
+    "sam": 0.0,
+    "ow": 0.0,
+    "stunt": 0.06814680561848663,
+    "sev_stunt": 0.06814680561848663,
+    "uw": 0.06874717322478517
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    }
   },
   "py-pygrowup-erknet": {
    "prev": {
-    "gam": 8.285390713476783,
-    "sam": 2.1245753114382784,
-    "ow": 1.4858437146092864,
+    "gam": 8.380520951302378,
+    "sam": 2.142695356738392,
+    "ow": 1.4722536806342015,
     "stunt": 37.80244676030811,
     "sev_stunt": 15.72723153602175,
     "uw": 22.997965182003167
@@ -692,11 +870,11 @@
     "uw": 22115
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 45,
-    "sev_stunt": 37,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -714,48 +892,64 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0002261420171867
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 45,
+    "sev_stunt": 37,
+    "uw": 0
    }
   },
   "py-pygrowup": {
    "prev": {
-    "gam": 8.1354242204496,
-    "sam": 2.0576504713560553,
-    "ow": 1.5137781000725163,
+    "gam": 8.221909985042831,
+    "sam": 2.066808684222454,
+    "ow": 1.49571681095046,
     "stunt": 37.53511554145899,
     "sev_stunt": 15.478024467603081,
     "uw": 22.870320130222463
    },
    "n": {
-    "gam": 22064,
-    "sam": 22064,
-    "ow": 22064,
+    "gam": 22063,
+    "sam": 22063,
+    "ow": 22063,
     "stunt": 22070,
     "sev_stunt": 22070,
     "uw": 22116
    },
    "diff_children": {
-    "gam": 99,
-    "sam": 17,
-    "ow": 15,
-    "stunt": 28,
-    "sev_stunt": 20,
-    "uw": 28
+    "gam": 71,
+    "sam": 12,
+    "ow": 11,
+    "stunt": 10,
+    "sev_stunt": 6,
+    "uw": 8
    },
    "missing_vs_ref": {
-    "gam": 17,
-    "sam": 17,
-    "ow": 17,
+    "gam": 18,
+    "sam": 18,
+    "ow": 18,
     "stunt": 0,
     "sev_stunt": 0,
     "uw": 86
    },
    "coverage": {
-    "gam": 0.9995016987542469,
-    "sam": 0.9995016987542469,
-    "ow": 0.9995016987542469,
+    "gam": 0.9994563986409966,
+    "sam": 0.9994563986409966,
+    "ow": 0.9994563986409966,
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.000271370420624
+   },
+   "diff_children_strict": {
+    "gam": 81,
+    "sam": 14,
+    "ow": 11,
+    "stunt": 28,
+    "sev_stunt": 20,
+    "uw": 28
    }
   },
   "py-pygrowup2": {
@@ -776,12 +970,12 @@
     "uw": 22191
    },
    "diff_children": {
-    "gam": 34,
-    "sam": 7,
-    "ow": 5,
-    "stunt": 572,
-    "sev_stunt": 317,
-    "uw": 35
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 508,
+    "sev_stunt": 261,
+    "uw": 15
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -798,6 +992,14 @@
     "stunt": 1.001132759401903,
     "sev_stunt": 1.001132759401903,
     "uw": 1.003663500678426
+   },
+   "diff_children_strict": {
+    "gam": 34,
+    "sam": 7,
+    "ow": 5,
+    "stunt": 572,
+    "sev_stunt": 317,
+    "uw": 35
    }
   },
   "py-rcpchgrowth": {
@@ -840,48 +1042,64 @@
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.0036182722749887
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    }
   },
   "r-agd": {
    "prev": {
-    "gam": 8.221909985042831,
-    "sam": 2.0577437338530573,
-    "ow": 1.4911843357657617,
+    "gam": 8.312936270510379,
+    "sam": 2.0714350466866103,
+    "ow": 1.4776538845072975,
     "stunt": 37.71842462652784,
     "sev_stunt": 15.581711181530103,
     "uw": 22.893410154843355
    },
    "n": {
-    "gam": 22063,
-    "sam": 22063,
-    "ow": 22063,
+    "gam": 22062,
+    "sam": 22062,
+    "ow": 22062,
     "stunt": 22090,
     "sev_stunt": 22090,
     "uw": 22216
    },
    "diff_children": {
-    "gam": 22,
-    "sam": 5,
-    "ow": 4,
-    "stunt": 34,
-    "sev_stunt": 14,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 6,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
-    "gam": 16,
-    "sam": 16,
-    "ow": 16,
+    "gam": 17,
+    "sam": 17,
+    "ow": 17,
     "stunt": 20,
     "sev_stunt": 20,
     "uw": 186
    },
    "coverage": {
-    "gam": 0.9994563986409966,
-    "sam": 0.9994563986409966,
-    "ow": 0.9994563986409966,
+    "gam": 0.9994110985277463,
+    "sam": 0.9994110985277463,
+    "ow": 0.9994110985277463,
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.00479421076436
+   },
+   "diff_children_strict": {
+    "gam": 1,
+    "sam": 1,
+    "ow": 1,
+    "stunt": 34,
+    "sev_stunt": 14,
+    "uw": 0
    }
   },
   "r-anthro": {
@@ -902,12 +1120,12 @@
     "uw": 22104
    },
    "diff_children": {
-    "gam": 13,
-    "sam": 3,
-    "ow": 2,
-    "stunt": 24,
-    "sev_stunt": 20,
-    "uw": 20
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -924,6 +1142,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 0.9997286295793758
+   },
+   "diff_children_strict": {
+    "gam": 13,
+    "sam": 3,
+    "ow": 2,
+    "stunt": 24,
+    "sev_stunt": 20,
+    "uw": 20
    }
   },
   "r-cdcanthro": {
@@ -944,11 +1170,11 @@
     "uw": 22145
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 40,
-    "sev_stunt": 37,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -966,55 +1192,71 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0015829941203076
+   },
+   "diff_children_strict": {
+    "gam": 21,
+    "sam": 4,
+    "ow": 3,
+    "stunt": 40,
+    "sev_stunt": 37,
+    "uw": 0
    }
   },
   "r-childsds": {
    "prev": {
-    "gam": 8.22644246022753,
-    "sam": 2.0622762090377553,
-    "ow": 1.49571681095046,
+    "gam": 8.317468951137704,
+    "sam": 2.0759677273139334,
+    "ow": 1.4821865651346207,
     "stunt": 37.76619845944721,
     "sev_stunt": 15.595831445400997,
     "uw": 22.997965182003167
    },
    "n": {
-    "gam": 22063,
-    "sam": 22063,
-    "ow": 22063,
+    "gam": 22062,
+    "sam": 22062,
+    "ow": 22062,
     "stunt": 22070,
     "sev_stunt": 22070,
     "uw": 22115
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 35,
-    "sev_stunt": 14,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 8,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
-    "gam": 16,
-    "sam": 16,
-    "ow": 16,
+    "gam": 17,
+    "sam": 17,
+    "ow": 17,
     "stunt": 0,
     "sev_stunt": 0,
     "uw": 85
    },
    "coverage": {
-    "gam": 0.9994563986409966,
-    "sam": 0.9994563986409966,
-    "ow": 0.9994563986409966,
+    "gam": 0.9994110985277463,
+    "sam": 0.9994110985277463,
+    "ow": 0.9994110985277463,
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0002261420171867
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 35,
+    "sev_stunt": 14,
+    "uw": 0
    }
   },
   "r-gigs": {
    "prev": {
-    "gam": 8.285390713476783,
-    "sam": 2.1245753114382784,
-    "ow": 1.4858437146092864,
+    "gam": 8.380520951302378,
+    "sam": 2.142695356738392,
+    "ow": 1.4722536806342015,
     "stunt": 37.76619845944721,
     "sev_stunt": 15.595831445400997,
     "uw": 23.147437344773085
@@ -1028,11 +1270,11 @@
     "uw": 22145
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 35,
-    "sev_stunt": 14,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 8,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -1050,13 +1292,21 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0015829941203076
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 35,
+    "sev_stunt": 14,
+    "uw": 0
    }
   },
   "r-growthstandards": {
    "prev": {
-    "gam": 8.285390713476783,
-    "sam": 2.1245753114382784,
-    "ow": 1.4858437146092864,
+    "gam": 8.380520951302378,
+    "sam": 2.142695356738392,
+    "ow": 1.4722536806342015,
     "stunt": 37.958352195563606,
     "sev_stunt": 15.762788592123133,
     "uw": 23.10049571879225
@@ -1070,11 +1320,11 @@
     "uw": 22190
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 85,
-    "sev_stunt": 54,
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 42,
+    "sev_stunt": 14,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -1092,6 +1342,14 @@
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.0036182722749887
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 85,
+    "sev_stunt": 54,
+    "uw": 0
    }
   },
   "r-localgrowth": {
@@ -1112,11 +1370,11 @@
     "uw": 22215
    },
    "diff_children": {
-    "gam": 57,
-    "sam": 12,
-    "ow": 10,
-    "stunt": 35,
-    "sev_stunt": 14,
+    "gam": 39,
+    "sam": 8,
+    "ow": 9,
+    "stunt": 8,
+    "sev_stunt": 0,
     "uw": 0
    },
    "missing_vs_ref": {
@@ -1134,48 +1392,64 @@
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.0047489823609226
+   },
+   "diff_children_strict": {
+    "gam": 57,
+    "sam": 12,
+    "ow": 10,
+    "stunt": 35,
+    "sev_stunt": 14,
+    "uw": 0
    }
   },
   "r-pedbp": {
    "prev": {
-    "gam": 8.22644246022753,
-    "sam": 2.0622762090377553,
-    "ow": 1.49571681095046,
+    "gam": 8.317468951137704,
+    "sam": 2.0759677273139334,
+    "ow": 1.4821865651346207,
     "stunt": 37.75260534662438,
     "sev_stunt": 15.68645219755324,
     "uw": 22.87643484132343
    },
    "n": {
-    "gam": 22063,
-    "sam": 22063,
-    "ow": 22063,
+    "gam": 22062,
+    "sam": 22062,
+    "ow": 22062,
     "stunt": 22070,
     "sev_stunt": 22070,
     "uw": 22215
    },
    "diff_children": {
-    "gam": 21,
-    "sam": 4,
-    "ow": 3,
-    "stunt": 56,
-    "sev_stunt": 46,
-    "uw": 4
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 6,
+    "sev_stunt": 5,
+    "uw": 0
    },
    "missing_vs_ref": {
-    "gam": 16,
-    "sam": 16,
-    "ow": 16,
+    "gam": 17,
+    "sam": 17,
+    "ow": 17,
     "stunt": 0,
     "sev_stunt": 0,
     "uw": 185
    },
    "coverage": {
-    "gam": 0.9994563986409966,
-    "sam": 0.9994563986409966,
-    "ow": 0.9994563986409966,
+    "gam": 0.9994110985277463,
+    "sam": 0.9994110985277463,
+    "ow": 0.9994110985277463,
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0047489823609226
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 56,
+    "sev_stunt": 46,
+    "uw": 4
    }
   },
   "r-zscorer": {
@@ -1196,12 +1470,12 @@
     "uw": 22190
    },
    "diff_children": {
-    "gam": 84,
-    "sam": 18,
-    "ow": 32,
-    "stunt": 62,
-    "sev_stunt": 56,
-    "uw": 20
+    "gam": 51,
+    "sam": 11,
+    "ow": 28,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 3,
@@ -1218,6 +1492,64 @@
     "stunt": 1.0009062075215225,
     "sev_stunt": 1.0009062075215225,
     "uw": 1.0036182722749887
+   },
+   "diff_children_strict": {
+    "gam": 84,
+    "sam": 18,
+    "ow": 32,
+    "stunt": 62,
+    "sev_stunt": 56,
+    "uw": 20
+   }
+  },
+  "reference-anthrocompat-r2": {
+   "prev": {
+    "gam": 8.32163080407701,
+    "sam": 2.1291053227633068,
+    "ow": 1.463193657984145,
+    "stunt": 37.553239691889445,
+    "sev_stunt": 15.478024467603081,
+    "uw": 23.000361925443357
+   },
+   "n": {
+    "gam": 22075,
+    "sam": 22075,
+    "ow": 22075,
+    "stunt": 22070,
+    "sev_stunt": 22070,
+    "uw": 22104
+   },
+   "diff_children": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   },
+   "missing_vs_ref": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 6
+   },
+   "coverage": {
+    "gam": 1.0,
+    "sam": 1.0,
+    "ow": 1.0,
+    "stunt": 1.0,
+    "sev_stunt": 1.0,
+    "uw": 0.9997286295793758
+   },
+   "diff_children_strict": {
+    "gam": 13,
+    "sam": 3,
+    "ow": 2,
+    "stunt": 24,
+    "sev_stunt": 20,
+    "uw": 20
    }
   },
   "reference-anthrocompat": {
@@ -1260,6 +1592,114 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 0.9997286295793758
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   }
+  },
+  "reference-halfdown-r2": {
+   "prev": {
+    "gam": 8.226500566251415,
+    "sam": 2.1109852774631936,
+    "ow": 1.4767836919592299,
+    "stunt": 37.71635704576348,
+    "sev_stunt": 15.641141821477119,
+    "uw": 22.994120307553143
+   },
+   "n": {
+    "gam": 22075,
+    "sam": 22075,
+    "ow": 22075,
+    "stunt": 22070,
+    "sev_stunt": 22070,
+    "uw": 22110
+   },
+   "diff_children": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   },
+   "missing_vs_ref": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   },
+   "coverage": {
+    "gam": 1.0,
+    "sam": 1.0,
+    "ow": 1.0,
+    "stunt": 1.0,
+    "sev_stunt": 1.0,
+    "uw": 1.0
+   },
+   "diff_children_strict": {
+    "gam": 34,
+    "sam": 7,
+    "ow": 5,
+    "stunt": 64,
+    "sev_stunt": 56,
+    "uw": 20
+   }
+  },
+  "reference-halfdown": {
+   "prev": {
+    "gam": 8.285390713476783,
+    "sam": 2.1245753114382784,
+    "ow": 1.4858437146092864,
+    "stunt": 37.80244676030811,
+    "sev_stunt": 15.72723153602175,
+    "uw": 23.084577114427862
+   },
+   "n": {
+    "gam": 22075,
+    "sam": 22075,
+    "ow": 22075,
+    "stunt": 22070,
+    "sev_stunt": 22070,
+    "uw": 22110
+   },
+   "diff_children": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   },
+   "missing_vs_ref": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
+   },
+   "coverage": {
+    "gam": 1.0,
+    "sam": 1.0,
+    "ow": 1.0,
+    "stunt": 1.0,
+    "sev_stunt": 1.0,
+    "uw": 1.0
+   },
+   "diff_children_strict": {
+    "gam": 21,
+    "sam": 4,
+    "ow": 3,
+    "stunt": 45,
+    "sev_stunt": 37,
+    "uw": 0
    }
   },
   "reference-r2": {
@@ -1280,12 +1720,12 @@
     "uw": 22110
    },
    "diff_children": {
-    "gam": 13,
-    "sam": 3,
-    "ow": 2,
-    "stunt": 24,
-    "sev_stunt": 20,
-    "uw": 20
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    },
    "missing_vs_ref": {
     "gam": 0,
@@ -1302,6 +1742,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0
+   },
+   "diff_children_strict": {
+    "gam": 13,
+    "sam": 3,
+    "ow": 2,
+    "stunt": 24,
+    "sev_stunt": 20,
+    "uw": 20
    }
   },
   "reference": {
@@ -1344,6 +1792,14 @@
     "stunt": 1.0,
     "sev_stunt": 1.0,
     "uw": 1.0
+   },
+   "diff_children_strict": {
+    "gam": 0,
+    "sam": 0,
+    "ow": 0,
+    "stunt": 0,
+    "sev_stunt": 0,
+    "uw": 0
    }
   }
  }

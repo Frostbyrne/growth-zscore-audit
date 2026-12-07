@@ -21,11 +21,11 @@ grow.buildTablesObject().then((data) => {
       if (mo !== null && h !== null) haz = z(grow.LENGTH_HEIGHT_FOR_AGE, h, mo, sex);
       if (mo !== null && hc !== null) hcz = z(grow.HEAD_CIRC_FOR_AGE, hc, mo, sex);
       if (w !== null && h !== null) {
-        // pick wfl vs wfh: from measure; blank measure -> by age (<731 d length) ; unknown age -> wfl (library re-routes >86 cm to wfh)
+        // pick wfl vs wfh: from measure; blank measure -> by age (< 24 months = WHO rounded day < 731 -> length) ; unknown age -> wfl (library re-routes >86 cm to wfh)
         let ind;
         if (r.measure === 'l') ind = grow.WEIGHT_FOR_LENGTH;
         else if (r.measure === 'h') ind = grow.WEIGHT_FOR_HEIGHT;
-        else ind = (days !== null && days >= 731) ? grow.WEIGHT_FOR_HEIGHT : grow.WEIGHT_FOR_LENGTH;
+        else ind = (days !== null && days / 30.4375 >= 24) ? grow.WEIGHT_FOR_HEIGHT : grow.WEIGHT_FOR_LENGTH;
         whz = z(ind, w, mo === null ? 1 : mo, sex, h); // age is not used for wfl/wfh lookup but must be non-zero
         if (mo !== null) baz = z(grow.BODY_MASS_INDEX_FOR_AGE, w / ((h / 100) ** 2), mo, sex);
       }

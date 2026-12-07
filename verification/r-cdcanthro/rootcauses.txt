@@ -1,0 +1,5 @@
+# name | base | alt     (toggles: see verification/r-cdcanthro/variant_cdc.py)
+C1 non-integer agedays rounded half-to-even (730.5->730) | WHO | age_round=half_even adapt_day=agerule
+C2 weight-for-length only, no weight-for-height (>730 d) | WHO | wl_select=wfl_only
+C3 NA for ages 1827-1856 d | WHO | age_max=le1826_he
+C4 no oedema handling | WHO | oedema=0

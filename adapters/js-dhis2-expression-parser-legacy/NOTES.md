@@ -6,9 +6,10 @@
   (header: "@author Zubair Asghar (original in rule engine)" — i.e. this is the Kotlin port of the original Java rule-engine
   algorithm that DHIS2 server/Android used for years).
 - **License**: BSD-3-Clause. **Language**: Kotlin → JS.
-- **Deployment**: bundled by `dhis2-rule-engine` up to v3.8.4 (expression-parser 1.4.4; v3.4.0 used 1.3.0 — same
-  algorithm); i.e. every DHIS2 release/Android Capture build using rule-engine ≤ 3.8.4 (all versions before Oct 2026).
-  This is the implementation that has been in the field.
+- **Deployment**: bundled by `dhis2-rule-engine` 3.4.0–3.8.4 (expression-parser 1.3.0–1.4.4, ZScore.kt/ZScoreTable.kt
+  byte-identical); the older Java rule-engine 2.1.8.3 (DHIS2 2.39/2.40, expression-parser 1.0.1 Java) has the same tables
+  and algorithm but rounds instead of truncating. In the field: DHIS2 ≤ 2.40.12 (all), 2.41.0–2.41.10.1, 2.42.0–2.42.6,
+  2.43.0–2.43.2.1; Android Capture ≤ 3.4.2; web Capture < 107.8.3 on 2.42+. Full matrix: verification/DHIS2_DEPLOYMENT.md.
 
 ## How we call it
 Identical harness to `js-dhis2-expression-parser` (program-rule expression string, `RULE_ENGINE_ACTION` mode, sex `'M'`/`'F'`,
@@ -26,7 +27,13 @@ waz, haz, whz. **Unsupported**: baz, hcz, acz, tsz, ssz.
 - WFA/HFA tables 0–60 months only (integer months; others → error → blank).
 - **WFH lookup is an exact Float-key match on 0.5 cm rows (45.0, 45.5, …, 120.0)**; no rounding, no interpolation. Any
   height not a multiple of 0.5 cm → "No key exist" error → blank. (The docs of the time did not tell users to round.)
-  WFL used < 87 cm, WFH ≥ 87 cm by height alone.
+- **Correction (verified 2026-12-07 against WHO LMS)**: the WFH table does NOT switch at 87 cm. Rows 45.0–110.0 cm hold WHO
+  weight-for-**length** SD lines (all 131 rows/sex within 0.05 kg of WFL; up to 0.4 kg off WFH), rows 110.5–120 cm hold
+  weight-for-height. So every child 87–110 cm (incl. 2–5-year-olds measured standing) is scored on WFL. The 87 cm switch
+  only exists from v1.5.0 (PR #103 describes this bug).
+- **Girls' WFH row 112.0 cm is corrupted** (`ZScoreTable.kt` L427: S value 0.09507 as −3 SD, other columns shifted one
+  place) → z ≈ 1 SD too high for girls at 112.0 cm.
+- **HFA month 24**: girls' row holds length-for-age SD lines, boys' row height-for-age (L185 vs L251).
 - Sex: anything not in the male code list is treated as female (no validation).
 - Result truncated (not rounded) to 2 decimals via a custom string formatter (`simpleFormat`).
 - **Boys' WFA table is missing the 28-month row** (`ZScoreTable.kt` v1.4.4 jumps 27 → 29): every boy aged 28 completed

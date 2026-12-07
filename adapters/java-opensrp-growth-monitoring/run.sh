@@ -10,4 +10,4 @@ if [ ! -f build/Harness.class ] || [ src/Harness.java -nt build/Harness.class ];
   mkdir -p build
   "$JDK/bin/javac" -d build src/org/opensrp/api/constants/Gender.java vendor/org/smartregister/growthmonitoring/domain/ZScore.java src/Harness.java
 fi
-"$JDK/bin/java" -cp build Harness "$in" "$out" vendor/assets
+"$JDK/bin/java" ${OPENSRP_JAVA_OPTS:-} -cp build Harness "$in" "$out" vendor/assets

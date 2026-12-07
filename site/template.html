@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth Z-Score Audit — do child-malnutrition calculators agree with WHO?</title>
+<meta name="description" content="A differential audit of 29 open-source implementations of the WHO Child Growth Standards z-scores — including DHIS2, OpenMRS, OpenSRP and the Community Health Toolkit — against a high-precision reference.">
+<style>
+.viz-root{color-scheme:light;--surface-1:#fcfcfb;--surface-2:#f3f2ef;--border:#e2e1dc;--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#77766f;--series-1:#2a78d6;--grid:#e9e8e4;--good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;--link:#1c5cab}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--border:#383835;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#9a998f;--series-1:#3987e5;--grid:#2e2e2b;--link:#86b6ef}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--border:#383835;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#9a998f;--series-1:#3987e5;--grid:#2e2e2b;--link:#86b6ef}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--surface-1);color:var(--text-primary);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+a{color:var(--link)}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em}
+h2{font-size:1.35rem;margin:2.2em 0 .6em;padding-top:.6em;border-top:1px solid var(--border)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+.lede{font-size:1.15rem;color:var(--text-secondary);max-width:52em}
+.kicker{color:var(--text-muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+.tile{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.tile .n{font-size:2rem;font-weight:650;line-height:1.1}
+.tile .l{color:var(--text-secondary);font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600;cursor:pointer;white-space:nowrap;position:sticky;top:0;background:var(--surface-1)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;white-space:nowrap;color:var(--text-primary)}
+.badge i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.muted{color:var(--text-muted)}
+.small{font-size:.85rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:22px}
+.chart h3{margin:.2em 0 .2em}
+.chart .sub{color:var(--text-muted);font-size:.82rem;margin-bottom:6px}
+svg text{fill:var(--text-secondary);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;max-width:320px;z-index:10}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--surface-2)}
+summary{cursor:pointer;font-weight:600}
+code{font-size:.85em;background:var(--surface-2);padding:1px 4px;border-radius:4px}
+pre{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.82rem}
+.toggle{float:right;font-size:.8rem}
+.tablewrap{max-height:720px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+ul.f{margin:.3em 0 .6em 1.1em;padding:0}
+ul.f li{margin:.15em 0}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<div class="kicker">Open audit · WHO Child Growth Standards · <span id="date"></span></div>
+<h1 id="h1">Do child-malnutrition calculators agree with WHO?</h1>
+<p class="lede" id="lede"></p>
+<div class="tiles" id="tiles"></div>
+
+<h2>Why this matters</h2>
+<p>Every year, community health workers, clinics and nutrition surveys calculate WHO z-scores for <b>hundreds of millions of children under five</b>. A weight-for-height z-score below −3 is the WHO criterion for <b>severe acute malnutrition</b>: the threshold for admission to therapeutic feeding. Below −2 counts as <b>global acute malnutrition</b>, and survey prevalence of GAM is one of the inputs to famine classification (IPC Phase 5 begins at ≥30%). Stunting (height-for-age &lt; −2) is a Sustainable Development Goal indicator.</p>
+<p>The WHO method is fully specified: LMS z-scores, a special rule beyond ±3 SD for weight-based indicators, age in days, a 0.7 cm length/height adjustment at 24 months, oedema handling. Software rarely uses WHO's own code, though. It reimplements the method in R, Python, JavaScript, Java, Kotlin and C#, inside national health information systems and survey tools. <b>Nobody had systematically checked whether those reimplementations agree.</b></p>
+
+<h2>Results: survey impact</h2>
+<p>We ran every implementation on <b id="nsurv"></b> real children's measurements from the nutrition surveys bundled with <a href="https://cran.r-project.org/package=nipnTK">nipnTK</a> (SMART-style surveys, age recorded in months, measurement position unknown — typical field data), and counted children whose classification matches none of the defensible WHO readings (exact, rounded to 2 dp, anthro-compatible, half-day ages rounded either way). Implementations that score fewer than 90% of the children are shown as partial coverage.</p>
+<div class="charts" id="charts"></div>
+
+<h2>Results: all implementations</h2>
+<p class="small muted">Agreement is measured on <span id="ncases"></span> synthetic test cases covering the full age range, the ±3 SD restricted-application region, the 730/731-day length/height switch, range edges, oedema and missing data, plus cases that sit 0.001–0.005 z either side of every clinical cutoff. “Flips” counts cases whose clinical category matches <i>none</i> of the defensible WHO readings: exact, rounded to 2 dp as WHO's own software does, WHO's anthro package behaviour, and half-day ages rounded either way. Ambiguities in WHO's own specification are never counted against a library. Click a column to sort.</p>
+<div class="tablewrap"><table id="tbl"></table></div>
+<p class="small"><span class="badge"><i style="background:var(--good)"></i>✓ Exact</span> agrees to ≤1e-6 · <span class="badge"><i style="background:var(--good)"></i>≈ Rounds</span> differs only by 2-dp rounding · <span class="badge"><i style="background:var(--good)"></i>≈ Consistent</span> differs only where WHO's own sources disagree · <span class="badge"><i style="background:var(--warning)"></i>! Edge cases</span> wrong category only on synthetic edge cases (extreme z, range edges, missing data) · <span class="badge"><i style="background:var(--critical)"></i>✕ Misclassifies</span> changes the clinical category of real survey children</p>
+
+<h2>Verified findings</h2>
+<p>Each finding was reproduced with a minimal script calling the library directly (not through our harness), checked against the library's own documentation to rule out misuse, and searched for in upstream issue trackers. Severity: <b>HIGH</b> can change a clinical classification for realistic inputs; <b>MEDIUM</b> gives a numeric error &gt;0.05 z or missing results for realistic inputs; <b>LOW</b> covers edge cases and documented design choices.</p>
+<div id="findings"></div>
+
+<h2>Method</h2>
+<ul>
+<li><b>Reference.</b> An independent implementation of the WHO method from primary sources (<i>WHO Child Growth Standards: Methods and Development</i>, 2006, ch. 7; the WHO Anthro manual; WHO's igrowup macros), computed in 50-digit arithmetic. It reproduces all <b>250,704</b> cells of WHO's published −4…+4 SD tables, all 3,318 z-scores in WHO's igrowup SAS example output, and WHO's <code>anthro</code> R package to 1e-11 in its compatibility mode. Every rule is cited in <a id="rules">RULES.md</a>.</li>
+<li><b>Where WHO's own sources disagree</b>, for example the age limit (day 1856 vs 60.0 months), handling of a height recorded under 9 months, or rounding of half-day ages, we document it in <a id="amb">AMBIGUITIES.md</a> and don't count it against libraries.</li>
+<li><b>Adapters</b> call each library the way its documentation tells a typical user to, with pinned versions. Each adapter has a NOTES.md recording exactly how inputs were mapped.</li>
+<li><b>Everything is reproducible.</b> One script per library, pinned dependencies, and the R packages run in a pinned Docker image.</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+<li>We test the z-score math, not whole applications. A deployment may pre-round inputs, pick tables in its own UI, or never surface the affected indicator. We describe each implementation's deployment context but did not audit configurations.</li>
+<li>The survey impact uses one collection of real surveys. The magnitude in other populations depends on how many children sit near cutoffs and how ages and heights are recorded.</li>
+<li>Some differences are deliberate, documented design choices, such as integer-month tables or clamping. We report them as findings because users may not know about them, and we say they are documented.</li>
+</ul>
+
+<h2>Reproduce</h2>
+<pre>git clone <span class="repo"></span>
+cd growth-zscore-audit
+reference/.venv/bin/python reference/who2006.py cases/cases.csv out.csv   # WHO reference
+bash adapters/r-anthro/run.sh cases/cases.csv results/r-anthro.csv       # any library
+python3 analysis/compare.py cases/cases.csv reference/out/cases_who.csv results/ cmp.json</pre>
+<p class="small muted">Code MIT, data CC-BY-4.0. WHO growth standard tables © World Health Organization. Not medical advice: for clinical use, follow your national protocol and WHO's official tools. Corrections are welcome as issues on the <a class="repo-link">repository</a>.</p>
+</main>
+<div class="tip" id="tip"></div>
+</div>
+<script>
+const D=/*__DATA__*/null;
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#date").textContent=D.headline.date||"";
+if(D.headline.h1)$("#h1").textContent=D.headline.h1;
+$("#lede").innerHTML=D.headline.lede||"";
+$("#tiles").innerHTML=(D.headline.tiles||[]).map(t=>`<div class="tile"><div class="n">${esc(t.n)}</div><div class="l">${esc(t.l)}</div></div>`).join("");
+$("#nsurv").textContent=D.n_survey.toLocaleString(); $("#ncases").textContent=D.n_cases.toLocaleString();
+document.querySelectorAll(".repo").forEach(e=>e.textContent=D.repo); document.querySelectorAll(".repo-link").forEach(e=>e.href=D.repo);
+$("#rules").href=D.repo+"/blob/main/reference/RULES.md"; $("#amb").href=D.repo+"/blob/main/reference/AMBIGUITIES.md";
+const tip=$("#tip");
+function showTip(e,h){tip.innerHTML=h;tip.style.display="block";const x=Math.min(e.clientX+14,innerWidth-330);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"}
+function hideTip(){tip.style.display="none"}
+const IND={gam:"GAM (WHZ < −2 or oedema)",sam:"SAM (WHZ < −3 or oedema)",stunt:"Stunting (HAZ < −2)",uw:"Underweight (WAZ < −2)"};
+function chart(k){
+  const rows=D.rows.filter(r=>r.survey&&r.survey[k]&&r.survey[k].diff!=null).map(r=>({r,v:r.survey[k].diff,cov:r.survey[k].coverage,p:r.survey[k].prev})).sort((a,b)=>b.v-a.v);
+  const W=500,rh=17,L=230,R=50,H=rows.length*rh+24,max=Math.max(10,...rows.map(d=>d.v));
+  const x=v=>L+(W-L-R)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${IND[k]}: children classified differently, by implementation">`;
+  const ticks=[0,max/2,max].map(Math.round);
+  ticks.forEach(t=>{s+=`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-18}" stroke="var(--grid)"/><text x="${x(t)}" y="${H-5}" text-anchor="middle">${t}</text>`});
+  rows.forEach((d,i)=>{const y=i*rh+2,w=Math.max(0,x(d.v)-L);
+    const partial=d.cov!=null&&d.cov<0.9;
+    s+=`<g class="bar" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`+
+       `<text x="${L-6}" y="${y+12}" text-anchor="end">${esc(d.r.name.length>34?d.r.name.slice(0,33)+"…":d.r.name)}</text>`+
+       (w>0?`<path d="M${L},${y+3}h${Math.max(0,w-4)}a4,4 0 0 1 4,4v3a4,4 0 0 1 -4,4h-${Math.max(0,w-4)}z" fill="var(--series-1)" opacity="${partial?0.45:1}"/>`:"")+
+       `<text x="${L+w+4}" y="${y+12}">${d.v}${partial?" †":""}</text></g>`});
+  s+="</svg>";
+  const el=document.createElement("div");el.className="chart";
+  el.innerHTML=`<h3>${IND[k]}</h3><div class="sub">Children classified differently from every defensible WHO reading (of ${D.n_survey.toLocaleString()}). WHO prevalence ${D.ref_prev[k].toFixed(2)}%. † = scores &lt;90% of children</div>`+s;
+  el.querySelectorAll(".bar").forEach(g=>{const d=rows[+g.dataset.i];
+    g.addEventListener("mousemove",e=>showTip(e,`<b>${esc(d.r.name)}</b><br>${d.v} children classified differently<br>prevalence: ${d.p==null?"— (partial coverage)":d.p.toFixed(2)+"%"} vs WHO ${D.ref_prev[k].toFixed(2)}%<br>coverage: ${d.cov==null?"—":(100*d.cov).toFixed(1)+"%"}`));
+    g.addEventListener("mouseleave",hideTip)});
+  return el}
+["gam","sam","stunt","uw"].forEach(k=>$("#charts").appendChild(chart(k)));
+const BADGE={exact:["var(--good)","✓ Exact"],rounding:["var(--good)","≈ Rounds"],consistent:["var(--good)","≈ Consistent"],edge:["var(--warning)","! Edge cases"],major:["var(--critical)","✕ Misclassifies"]};
+const ORDER={exact:0,rounding:1,consistent:2,edge:3,major:4};
+const cols=[
+ ["Implementation",r=>`<b>${esc(r.name)}</b><div class="muted small">${esc(r.deployed||"")}</div>`,r=>r.name],
+ ["Lang",r=>esc(r.lang),r=>r.lang],
+ ["Agreement",r=>{const a=r.agreement;if(!a)return"—";const b=BADGE[a.class];return `<span class="badge"><i style="background:${b[0]}"></i>${b[1]}</span>`},r=>r.agreement?ORDER[r.agreement.class]:9],
+ ["Max |Δz|",r=>r.agreement?r.agreement.max_abs.toPrecision(2):"—",r=>r.agreement?r.agreement.max_abs:-1,"num"],
+ ["Flips (realistic)",r=>r.agreement?r.agreement.flips_untargeted:"—",r=>r.agreement?r.agreement.flips_untargeted:-1,"num"],
+ ["Survey: GAM Δ",r=>r.survey?.gam?.diff??"—",r=>r.survey?.gam?.diff??-1,"num"],
+ ["Stunting Δ",r=>r.survey?.stunt?.diff??"—",r=>r.survey?.stunt?.diff??-1,"num"],
+ ["Underweight Δ",r=>r.survey?.uw?.diff??"—",r=>r.survey?.uw?.diff??-1,"num"],
+ ["Indicators",r=>r.agreement?r.agreement.supported.join(" "):"",r=>r.agreement?r.agreement.supported.length:0],
+ ["Findings",r=>{const f=r.findings||[];const h=f.filter(x=>x.severity==="HIGH").length,m=f.filter(x=>x.severity==="MEDIUM").length;return f.length?`${h?h+" high ":""}${m?m+" med ":""}${f.length-h-m?(f.length-h-m)+" low":""}`:"—"},r=>(r.findings||[]).reduce((a,x)=>a+({HIGH:100,MEDIUM:10,LOW:1}[x.severity]||0),0),"num"],
+];
+let sortK=2,sortD=-1;
+function table(){const rs=[...D.rows].sort((a,b)=>{const va=cols[sortK][2](a),vb=cols[sortK][2](b);return (va>vb?1:va<vb?-1:0)*sortD});
+ $("#tbl").innerHTML=`<thead><tr>${cols.map((c,i)=>`<th class="${c[3]||""}" data-i="${i}">${c[0]}${i===sortK?(sortD>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${rs.map(r=>`<tr>${cols.map(c=>`<td class="${c[3]||""}">${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+ $("#tbl").querySelectorAll("th").forEach(th=>th.onclick=()=>{const i=+th.dataset.i;sortD=i===sortK?-sortD:-1;sortK=i;table()})}
+table();
+const SEVC={HIGH:"var(--critical)",MEDIUM:"var(--serious)",LOW:"var(--warning)"};
+$("#findings").innerHTML=D.rows.filter(r=>(r.findings||[]).length).sort((a,b)=>cols[9][2](b)-cols[9][2](a)).map(r=>`<details${r.findings.some(f=>f.severity==="HIGH")?" open":""}><summary>${esc(r.name)} <span class="muted small">· ${esc(r.lang)} · ${r.findings.length} finding${r.findings.length>1?"s":""}</span></summary><ul class="f">${r.findings.map(f=>`<li><span class="badge"><i style="background:${SEVC[f.severity]||"var(--text-muted)"}"></i>${f.severity}</span> ${esc(f.title)} <span class="muted small">${esc(f.status||"")}</span>${f.detail?`<div class="small muted">${esc(f.detail)}</div>`:""}</li>`).join("")}</ul><div class="small"><a href="${D.repo}/blob/main/verification/${r.id}/FINDINGS.md">Evidence, repro scripts and source links →</a></div></details>`).join("")||"<p class='muted'>Verification in progress.</p>";
+</script>
+</body>
+</html>

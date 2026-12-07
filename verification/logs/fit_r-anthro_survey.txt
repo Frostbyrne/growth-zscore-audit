@@ -1,0 +1,22 @@
+## r-anthro on survey  model: age_max=anthro adjust=anthro9mo wl_interp=trunc_bug out_round=2
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [age_max=anthro]
+    waz: {'na_B': 170} tags={'survey': 170}
+    haz: {'na_B': 173} tags={'survey': 173}
+    baz: {'na_B': 170} tags={'survey': 170}
+    acz: {'na_B': 173} tags={'survey': 173}
+ [adjust=anthro9mo]
+ [wl_interp=trunc_bug]
+ [out_round=2]
+    waz: {'val': 22289, 'max': 0.0049998112653904525, 'flip': 27} tags={'survey': 22289}
+    haz: {'val': 22331, 'max': 0.004999910165005117, 'flip': 44} tags={'survey': 22331}
+    whz: {'val': 22112, 'max': 0.004999718337340253, 'flip': 38} tags={'survey': 22112}
+    baz: {'val': 22289, 'max': 0.004999413898152727, 'flip': 51} tags={'survey': 22289}
+    acz: {'val': 4006, 'max': 0.0049948589006427735, 'flip': 2} tags={'survey': 4006}
+-- library vs WHO (total):
+  waz: {'na_B': 170}
+  haz: {'na_B': 173}
+  baz: {'na_B': 170}
+  acz: {'na_B': 173}

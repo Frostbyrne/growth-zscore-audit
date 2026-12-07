@@ -1,0 +1,42 @@
+@openmrs/esm-form-engine-lib 5.0.0
+RC1a  boy 365 d, length 75.0 cm, 8.3 kg
+      library -> "-2"   WHO z = -1.6715  [normal]
+RC1b  boy 365 d, length 75.0 cm, 12.0 kg
+      library -> "2"   WHO z = 2.6999  [overweight (> +2)]
+RC2a  boy 1100 d (3 y), standing height 95.0 cm, 12.0 kg
+      library -> "-2"   WHO z = -2.0215  [MAM (< -2)]
+RC2b  boy 1100 d (3 y), standing height 95.0 cm, 11.1 kg
+      library -> "-3"   WHO z = -3.0553  [SAM (< -3)]
+RC2c  boy 1650 d (4.5 y), standing height 112.0 cm, 19.0 kg
+      library -> null   WHO z = -0.1432  [normal]
+RC3   girl 1840 d (60.4 mo), standing height 100.0 cm, 13.0 kg
+      library -> null   WHO z = -1.7918  [normal]
+RC4   girl measured at 700 d (length 80.0 cm), form entered/edited 60 days later (now 760 d)
+      library -> "-3"   WHO z = -1.7389  [not stunted (WHO at 700 d)]
+RC1d  Ethiopia TSFP form, boy 365 d, 75.0 cm, 10.8 kg
+      library -> "-2 to +1: Normal"   WHO z = 1.5079  [+1 to +2: Possible risk of overweight]
+RC1e  Ethiopia TSFP form, boy 365 d, 75.0 cm, 12.0 kg
+      library -> "+1 to +2: Possible risk of overweight"   WHO z = 2.6999  [+2 to +3: Overweight]
+RC1f  Ethiopia TSFP form, boy 365 d, 75.0 cm, 12.8 kg
+      library -> "+2 to +3: Overweight"   WHO z = 3.4450  [Above +3: Obese]
+@openmrs/esm-form-engine-lib 5.0.1-pre.2830
+RC1a  boy 365 d, length 75.0 cm, 8.3 kg
+      library -> "-2"   WHO z = -1.6715  [normal]
+RC1b  boy 365 d, length 75.0 cm, 12.0 kg
+      library -> "2"   WHO z = 2.6999  [overweight (> +2)]
+RC2a  boy 1100 d (3 y), standing height 95.0 cm, 12.0 kg
+      library -> "-3"   WHO z = -2.0215  [MAM (< -2)]
+RC2b  boy 1100 d (3 y), standing height 95.0 cm, 11.1 kg
+      library -> "-4"   WHO z = -3.0553  [SAM (< -3)]
+RC2c  boy 1650 d (4.5 y), standing height 112.0 cm, 19.0 kg
+      library -> "-1"   WHO z = -0.1432  [normal]
+RC3   girl 1840 d (60.4 mo), standing height 100.0 cm, 13.0 kg
+      library -> null   WHO z = -1.7918  [normal]
+RC4   girl measured at 700 d (length 80.0 cm), form entered/edited 60 days later (now 760 d)
+      library -> "-3"   WHO z = -1.7389  [not stunted (WHO at 700 d)]
+RC1d  Ethiopia TSFP form, boy 365 d, 75.0 cm, 10.8 kg
+      library -> "-2 to +1: Normal"   WHO z = 1.5079  [+1 to +2: Possible risk of overweight]
+RC1e  Ethiopia TSFP form, boy 365 d, 75.0 cm, 12.0 kg
+      library -> "+1 to +2: Possible risk of overweight"   WHO z = 2.6999  [+2 to +3: Overweight]
+RC1f  Ethiopia TSFP form, boy 365 d, 75.0 cm, 12.8 kg
+      library -> "+2 to +3: Overweight"   WHO z = 3.4450  [Above +3: Obese]

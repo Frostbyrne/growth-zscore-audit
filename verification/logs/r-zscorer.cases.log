@@ -1,0 +1,10 @@
+[wfl] addWGSR error on full data (missing value where TRUE/FALSE needed); retrying row by row
+[wfl] id=24108 ERROR: missing value where TRUE/FALSE needed
+[wfl] id=24128 ERROR: missing value where TRUE/FALSE needed
+[wfa] addWGSR error on full data (missing value where TRUE/FALSE needed); retrying row by row
+[wfa] id=24108 ERROR: missing value where TRUE/FALSE needed
+[wfa] id=24128 ERROR: missing value where TRUE/FALSE needed
+[bfa] addWGSR error on full data (missing value where TRUE/FALSE needed); retrying row by row
+[bfa] id=24108 ERROR: missing value where TRUE/FALSE needed
+[bfa] id=24128 ERROR: missing value where TRUE/FALSE needed
+wrote 26122 rows to /work/results/r-zscorer.csv

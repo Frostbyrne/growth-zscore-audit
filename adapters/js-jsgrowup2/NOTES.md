@@ -10,8 +10,13 @@
 - sex 1→male, 2→female. age_days passed as-is (the library floors it: `Math.floor(t)` when picking the daily row).
 - haz: measure l → `recumbent=true`, h → `recumbent=false`; **blank measure → we omit the argument, so the library default
   `recumbent=false` (standing) applies** → children < 731 days with blank measure get +0.7 cm added.
-- whz: measure l → weightForLength, h → weightForHeight; blank measure → by age (< 731 d → length; unknown age → length).
-  Library has no automatic choice. If age unknown we construct the Observation with ageInDays 0 (age unused for WFL/WFH).
+- whz: library has no automatic choice; its JSDoc gives weightForLength "birth to 2 years" and weightForHeight "2 to 5 years".
+  Age known → by age (< 731 d → weightForLength, else weightForHeight, regardless of `measure`); age unknown → measure
+  (l → length, h → height), blank → WHO 87 cm rule (< 87 → length). The raw measurement is passed (no ±0.7 cm).
+  *Changed 2026-12-07 (verification):* the first version chose the table from `measure` when it was given and always
+  used WFL when age was unknown and measure blank. That doesn't match the library's documented age ranges, so it
+  was an adapter artefact (e.g. a 15-month-old measured standing at 63.8 cm was sent to WFH → out of range).
+  Rerun: cases WHZ blanks 1520 → 1309, `noage` WHZ differences 32 → 0; survey unchanged. If age unknown we construct the Observation with ageInDays 0 (age unused for WFL/WFH).
 - baz: caller must compute BMI; we pass weight/(lenhei_cm/100)^2 using the raw measurement (no ±0.7 adjustment).
 - oedema not supported (ignored).
 

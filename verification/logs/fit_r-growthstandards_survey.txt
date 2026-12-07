@@ -1,0 +1,25 @@
+## r-growthstandards on survey  model: restrict=wfa,wfl,wfh,bmi age_round=interp age_max=none oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'na_A': 420} tags={'survey': 420} ex=[('22164', None, 3.35070580590267), ('22166', None, 7.47035753130571), ('22167', None, 7.64512241565346)]
+  haz: {'val': 722, 'max': 0.22908559338255863, 'flip': 90, 'na_A': 420} tags={'survey': 1142} ex=[('6', 0.4038288113634305, 0.174743217980877), ('165', -0.4470605354860515, -0.676146128868605), ('215', 0.2074697313212382, -0.0216158620613121)]
+  baz: {'na_A': 420} tags={'survey': 420} ex=[('22164', None, 0.316730193090072), ('22166', None, 2.84442714426721), ('22167', None, 3.63247395503647)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=wfa,wfl,wfh,bmi]
+    acz: {'val': 375, 'max': 37.08957799886403} tags={'survey': 375}
+ [age_round=interp]
+    waz: {'val': 20800, 'max': 0.0068775056942209645} tags={'survey': 20800}
+    haz: {'val': 20833, 'max': 0.11200304285009821, 'flip': 49} tags={'survey': 20833}
+    baz: {'val': 20713, 'max': 0.1322298587861117, 'flip': 29} tags={'survey': 20713}
+    acz: {'val': 3474, 'max': 0.0018810029577986942, 'flip': 1} tags={'survey': 3474}
+ [age_max=none]
+ [oedema=0]
+    waz: {'na_A': 38} tags={'survey': 38}
+    whz: {'na_A': 35} tags={'survey': 35}
+    baz: {'na_A': 38} tags={'survey': 38}
+-- library vs WHO (total):
+  waz: {'val': 20800, 'max': 0.006877505694221853, 'na_A': 458}
+  haz: {'val': 20833, 'max': 0.34108863623264973, 'flip': 139, 'na_A': 420}
+  whz: {'na_A': 35}
+  baz: {'val': 20713, 'max': 0.13222985878611482, 'flip': 29, 'na_A': 458}
+  acz: {'val': 3507, 'max': 37.089577998864044, 'flip': 1}

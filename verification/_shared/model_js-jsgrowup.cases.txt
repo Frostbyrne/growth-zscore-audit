@@ -1,0 +1,15 @@
+js-jsgrowup on cases: per-cause impact vs exact WHO (cause alone; all others WHO-correct)
+  [model sanity, no causes] max|model-ref|=6.5e-11  NA-mismatch=0
+  age_pgu_dec      waz: >0.05=13981 flips=472 NA=0 extra=28 | haz: >0.05=18732 flips=633 NA=0 extra=28 | baz: >0.05=3240 flips=410 NA=0 extra=28 | hcz: >0.05=7789 flips=317 NA=0 extra=28
+  wl_05_up         whz: >0.05=4245 flips=556 NA=0 extra=0
+  wl_reroute86     whz: >0.05=1988 flips=209 NA=0 extra=132
+  norestrict       waz: >0.05=8196 flips=0 NA=0 extra=0 | whz: >0.05=9649 flips=0 NA=0 extra=0 | baz: >0.05=10879 flips=0 NA=0 extra=0
+  noadj            haz: >0.05=1052 flips=48 NA=0 extra=0 | whz: >0.05=937 flips=76 NA=36 extra=12 | baz: >0.05=1052 flips=81 NA=0 extra=0
+  round2_up        waz: >0.05=0 flips=138 NA=0 extra=0 | haz: >0.05=0 flips=154 NA=0 extra=0 | whz: >0.05=0 flips=350 NA=0 extra=0 | baz: >0.05=0 flips=289 NA=0 extra=0 | hcz: >0.05=0 flips=11 NA=0 extra=0
+  nooedema         waz: >0.05=0 flips=0 NA=0 extra=120 | whz: >0.05=0 flips=0 NA=0 extra=120 | baz: >0.05=0 flips=0 NA=0 extra=120
+  wl_by_measure    whz: >0.05=765 flips=62 NA=211 extra=12
+  reject_lt1mo     waz: >0.05=0 flips=0 NA=425 extra=0 | haz: >0.05=0 flips=0 NA=429 extra=0 | whz: >0.05=0 flips=0 NA=351 extra=0 | baz: >0.05=0 flips=0 NA=423 extra=0 | hcz: >0.05=0 flips=0 NA=412 extra=0
+  reject_w_lt1     waz: >0.05=0 flips=0 NA=1 extra=0 | whz: >0.05=0 flips=0 NA=1 extra=0 | baz: >0.05=0 flips=0 NA=1 extra=0
+  wl_ignores_age   whz: >0.05=0 flips=0 NA=0 extra=68
+  bmi_gt60_na      baz: >0.05=0 flips=0 NA=435 extra=0
+  ALL              waz: >0.05=16088 flips=487 NA=425 extra=145 | haz: >0.05=18530 flips=641 NA=429 extra=28 | whz: >0.05=12755 flips=746 NA=386 extra=317 | baz: >0.05=12651 flips=482 NA=858 extra=114 | hcz: >0.05=7450 flips=303 NA=412 extra=28

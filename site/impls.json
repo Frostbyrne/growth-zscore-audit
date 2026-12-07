@@ -1,0 +1,180 @@
+{
+ "_repo": "https://github.com/Frostbyrne/growth-zscore-audit",
+ "_headline": {},
+ "impls": {
+  "r-anthro": {
+   "name": "anthro (WHO official)",
+   "lang": "R",
+   "deployed": "WHO's own package; the operational reference used by ministries & surveys",
+   "findings": []
+  },
+  "r-zscorer": {
+   "name": "zscorer",
+   "lang": "R",
+   "deployed": "SMART/nutrition survey analysts (nutriverse)",
+   "findings": []
+  },
+  "r-childsds": {
+   "name": "childsds",
+   "lang": "R",
+   "deployed": "Clinical/epidemiological research",
+   "findings": []
+  },
+  "r-cdcanthro": {
+   "name": "cdcanthro (who_z)",
+   "lang": "R",
+   "deployed": "CDC; US research",
+   "findings": []
+  },
+  "r-growthstandards": {
+   "name": "growthstandards (ki-tools)",
+   "lang": "R",
+   "deployed": "Gates Foundation HBGDki research",
+   "findings": []
+  },
+  "r-gigs": {
+   "name": "gigs (rOpenSci)",
+   "lang": "R",
+   "deployed": "LSHTM / research",
+   "findings": []
+  },
+  "r-pedbp": {
+   "name": "pedbp",
+   "lang": "R",
+   "deployed": "Pediatric research",
+   "findings": []
+  },
+  "r-agd": {
+   "name": "AGD",
+   "lang": "R",
+   "deployed": "Research (Netherlands TNO)",
+   "findings": []
+  },
+  "r-localgrowth": {
+   "name": "localgrowth",
+   "lang": "R",
+   "deployed": "Research",
+   "findings": []
+  },
+  "py-anthro": {
+   "name": "anthro (PyPI)",
+   "lang": "Python",
+   "deployed": "",
+   "findings": []
+  },
+  "py-cgmzscore": {
+   "name": "cgmzscore",
+   "lang": "Python",
+   "deployed": "Child Growth Monitor (Welthungerhilfe)",
+   "findings": []
+  },
+  "py-ebaumer-zscores": {
+   "name": "zscores (ebaumer)",
+   "lang": "Python",
+   "deployed": "",
+   "findings": []
+  },
+  "py-ig-anthro": {
+   "name": "ig-anthro",
+   "lang": "Python",
+   "deployed": "",
+   "findings": []
+  },
+  "py-pediaz": {
+   "name": "pediaz",
+   "lang": "Python",
+   "deployed": "",
+   "findings": []
+  },
+  "py-pygrowup": {
+   "name": "pygrowup",
+   "lang": "Python",
+   "deployed": "Original Python port (UNICEF Innovation / RapidSMS era)",
+   "findings": []
+  },
+  "py-pygrowup2": {
+   "name": "pygrowup2 (SPOON)",
+   "lang": "Python",
+   "deployed": "SPOON Foundation",
+   "findings": []
+  },
+  "py-pygrowup-erknet": {
+   "name": "pygrowup-erknet",
+   "lang": "Python",
+   "deployed": "",
+   "findings": []
+  },
+  "py-rcpchgrowth": {
+   "name": "rcpchgrowth",
+   "lang": "Python",
+   "deployed": "RCPCH Digital Growth Charts (UK NHS)",
+   "findings": []
+  },
+  "js-dhis2-expression-parser": {
+   "name": "DHIS2 d2:zScore* (LMS, v1.7.0)",
+   "lang": "Kotlin/JS",
+   "deployed": "DHIS2 \u2265 Oct 2026 rule engine",
+   "findings": []
+  },
+  "js-dhis2-expression-parser-legacy": {
+   "name": "DHIS2 d2:zScore* (legacy, v1.4.4)",
+   "lang": "Kotlin/JS",
+   "deployed": "DHIS2 rule engine before Oct 2026 (ministries of health in 70+ countries)",
+   "findings": []
+  },
+  "js-dhis2-capture-rules-engine": {
+   "name": "DHIS2 Capture web JS rules engine",
+   "lang": "JS",
+   "deployed": "DHIS2 Capture / Tracker Capture web apps",
+   "findings": []
+  },
+  "java-opensrp-growth-monitoring": {
+   "name": "OpenSRP growth-monitoring",
+   "lang": "Java",
+   "deployed": "OpenSRP Android child registers (e.g. Zambia ZEIR)",
+   "findings": []
+  },
+  "js-cht-core": {
+   "name": "Community Health Toolkit z-score()",
+   "lang": "JS",
+   "deployed": "CHT deployments (community health workers)",
+   "findings": []
+  },
+  "js-openmrs-form-engine": {
+   "name": "OpenMRS O3 form engine",
+   "lang": "TS/JS",
+   "deployed": "OpenMRS 3 distributions (KenyaEMR, UgandaEMR+, PIH, MSF)",
+   "findings": []
+  },
+  "js-jsgrowup": {
+   "name": "jsgrowup (Global Strategies)",
+   "lang": "JS",
+   "deployed": "",
+   "findings": []
+  },
+  "js-jsgrowup2": {
+   "name": "jsgrowup2 (SPOON)",
+   "lang": "JS",
+   "deployed": "SPOON Foundation",
+   "findings": []
+  },
+  "js-anthro-js": {
+   "name": "anthro-js",
+   "lang": "JS",
+   "deployed": "",
+   "findings": []
+  },
+  "js-who-growth-standards": {
+   "name": "who-growth-standards",
+   "lang": "JS",
+   "deployed": "Consumer baby-journal app",
+   "findings": []
+  },
+  "dotnet-anthstat": {
+   "name": "AnthStat.Statistics",
+   "lang": "C#",
+   "deployed": "Epi Info\u2013lineage .NET library",
+   "findings": []
+  }
+ }
+}

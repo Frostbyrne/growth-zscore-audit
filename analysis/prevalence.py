@@ -46,6 +46,20 @@ def main():
     ref = load(ref_p)
     refname = os.path.basename(ref_p)[:-4]
     refc = {i: classify(c, ref.get(i, {})) for i, c in cases.items()}
+    alts = [load(p) for p in sys.argv[sys.argv.index("--alts") + 1].split(",")] if "--alts" in sys.argv else []
+    altc = [{i: classify(c, a.get(i, {})) for i, c in cases.items()} for a in alts]
+    ZCOL = {"gam": "whz", "sam": "whz", "ow": "whz", "stunt": "haz", "sev_stunt": "haz", "uw": "waz"}
+    TOL = 0.01  # WHO reports z to 2 dp; smaller differences are within reporting precision
+    def differs(i, k, v, zimpl=None):
+        """Implementation class v for child i matches neither the reference nor any acceptable alternative,
+        AND (if z given) its z is > TOL from every acceptable reading's z."""
+        if v == refc[i][k] or any(k in ac[i] and ac[i][k] == v for ac in altc):
+            return False
+        if zimpl is None:
+            return True
+        zs = [f(x.get(i, {}).get(ZCOL[k])) for x in [ref] + alts]
+        zs = [x for x in zs if x is not None]
+        return not zs or min(abs(zimpl - x) for x in zs) > TOL
     res = {}
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".csv"):
@@ -62,7 +76,11 @@ def main():
             r["coverage"] = r.get("coverage", {}); r["coverage"][k] = len(vals) / nref if nref else None
             # Only report prevalence when the implementation scores >=90% of the children the reference scores.
             r["prev"][k] = (100.0 * sum(vals) / len(vals)) if vals and nref and len(vals) >= 0.9 * nref else None
-            r["diff_children"][k] = sum(1 for i in cases if k in cls[i] and k in refc[i] and cls[i][k] != refc[i][k])
+            r["diff_children"][k] = sum(1 for i in cases if k in cls[i] and k in refc[i] and differs(i, k, cls[i][k], f(z.get(i, {}).get(ZCOL[k]))))
+            r["diff_children_any"] = r.get("diff_children_any", {})
+            r["diff_children_any"][k] = sum(1 for i in cases if k in cls[i] and k in refc[i] and differs(i, k, cls[i][k]))
+            r["diff_children_strict"] = r.get("diff_children_strict", {})
+            r["diff_children_strict"][k] = sum(1 for i in cases if k in cls[i] and k in refc[i] and cls[i][k] != refc[i][k])
             r["missing_vs_ref"][k] = sum(1 for i in cases if (k in cls[i]) != (k in refc[i]))
         res[name] = r
     json.dump({"reference": refname, "n_children": len(cases), "impls": res}, open(out_p, "w"), indent=1)

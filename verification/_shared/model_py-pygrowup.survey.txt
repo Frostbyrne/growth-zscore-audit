@@ -1,0 +1,23 @@
+py-pygrowup on survey: per-cause impact vs exact WHO (cause alone; all others WHO-correct)
+  [model sanity, no causes] max|model-ref|=1.4e-12  NA-mismatch=0
+  reference prevalence: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  age_pgu_int      haz: >0.05=0 flips=17 NA=0 extra=0 | baz: >0.05=0 flips=3 NA=0 extra=0
+                   prev: stunt=37.67% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  wl_05_up         whz: >0.05=2481 flips=166 NA=0 extra=0
+                   prev: stunt=37.66% gam=8.14% sam=1.97% uw=23.08% ow=1.50%
+  wl_reroute86     whz: >0.05=171 flips=10 NA=0 extra=4
+                   prev: stunt=37.66% gam=8.21% sam=1.95% uw=23.08% ow=1.47%
+  norestrict       waz: >0.05=925 flips=0 NA=0 extra=0 | whz: >0.05=307 flips=0 NA=0 extra=0 | baz: >0.05=413 flips=0 NA=0 extra=0
+                   prev: stunt=37.66% gam=8.14% sam=1.88% uw=22.93% ow=1.49%
+  noadj            no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  round2_even      waz: >0.05=0 flips=27 NA=0 extra=0 | haz: >0.05=0 flips=44 NA=0 extra=0 | whz: >0.05=0 flips=38 NA=0 extra=0 | baz: >0.05=0 flips=51 NA=0 extra=0
+                   prev: stunt=37.55% gam=8.14% sam=1.94% uw=22.99% ow=1.47%
+  nooedema         waz: >0.05=0 flips=0 NA=0 extra=38 | whz: >0.05=0 flips=0 NA=0 extra=35 | baz: >0.05=0 flips=0 NA=0 extra=38
+                   prev: stunt=37.66% gam=8.24% sam=1.96% uw=23.15% ow=1.48%
+  whz_needs_age    no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  wl_ignores_age   no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  ALL              waz: >0.05=918 flips=34 NA=0 extra=38 | haz: >0.05=0 flips=48 NA=0 extra=0 | whz: >0.05=3105 flips=192 NA=0 extra=39 | baz: >0.05=413 flips=51 NA=0 extra=38
+                   prev: stunt=37.54% gam=8.08% sam=1.88% uw=22.87% ow=1.50%

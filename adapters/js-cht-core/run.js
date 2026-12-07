@@ -16,7 +16,11 @@ load(doc).getScoreUtil().then(zscore => {
   const o = ['id,waz,haz,whz,baz,hcz,acz,tsz,ssz'];
   for (const r of rows) {
     const sex = r.sex === '1' ? 'male' : r.sex === '2' ? 'female' : undefined;
-    const d = num(r.age_days), w = num(r.weight_kg), h = num(r.lenhei_cm);
+    const w = num(r.weight_kg), h = num(r.lenhei_cm);
+    // CHT forms pass age as an integer number of days (documented example binds age as type="integer";
+    // ages come from cht:difference-in-days). Fractional ages (survey: months*30.4375) are converted to whole days
+    // with WHO's rule (round half up, AM s3.2.1) so that the key lookup is not fed values a form never produces.
+    const d = r.age_days === '' ? undefined : Math.floor(Number(r.age_days) + 0.5);
     o.push([r.id, z('weight-for-age', sex, d, w), z('height-for-age', sex, d, h), z('weight-for-height', sex, h, w), '', '', '', '', ''].join(','));
   }
   fs.writeFileSync(out, o.join('\n') + '\n');

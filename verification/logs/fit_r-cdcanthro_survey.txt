@@ -1,0 +1,30 @@
+## r-cdcanthro on survey  model: restrict=wfa,wfl,bmi age_round=half_even age_max=le1826 wl_select=wfl_only oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'val': 10, 'max': 1.4095073517239598e-06} tags={'survey': 10} ex=[('22182', 16.394261707554143, 16.3942627938225), ('22332', 14.988283260925469, 14.9882842663841), ('22359', 18.395077189294952, 18.3950783905618)]
+  haz: {'val': 1767, 'max': 1.8214178592046437e-06} tags={'survey': 1767} ex=[('6', 0.2940459503701318, 0.294044748160151), ('19', -0.8943247053437641, -0.894326140429569), ('30', -1.2812605013649485, -1.28126193610085)]
+  whz: {'na_A': 722, 'val': 1282, 'max': 1.856769519470447e-06} tags={'survey': 2004} ex=[('6', None, 1.37943672437212), ('26', -0.05288282536188319, -0.0528838522168064), ('31', -0.05288282536188319, -0.0528838522168064)]
+  baz: {'val': 1, 'max': 1.0081627692670736e-06} tags={'survey': 1} ex=[('15271', 7.8570571514944305, 7.8570581596572)]
+  acz: {'na_B': 4006} tags={'survey': 4006} ex=[('18331', -1.7365669410490903, None), ('18332', -2.534114664647895, None), ('18333', -2.2294372993144544, None)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=wfa,wfl,bmi]
+    whz: {'val': 252, 'max': 7.449560090978739} tags={'survey': 252}
+    acz: {'val': 375, 'max': 37.08957799886403} tags={'survey': 375}
+ [age_round=half_even]
+    waz: {'val': 1043, 'max': 0.0051681600745823175} tags={'survey': 1043}
+    haz: {'val': 1046, 'max': 0.22430825672024923, 'flip': 77} tags={'survey': 1046}
+    baz: {'val': 1041, 'max': 0.2643295219325572, 'flip': 58} tags={'survey': 1041}
+    acz: {'val': 381, 'max': 0.0021521503724657443, 'flip': 1} tags={'survey': 381}
+ [age_max=le1826]
+ [wl_select=wfl_only]
+    whz: {'na_B': 14403} tags={'survey': 14403}
+ [oedema=0]
+    waz: {'na_A': 38} tags={'survey': 38}
+    whz: {'na_A': 35} tags={'survey': 35}
+    baz: {'na_A': 38} tags={'survey': 38}
+-- library vs WHO (total):
+  waz: {'val': 1052, 'max': 0.005168198319695616, 'na_A': 38}
+  haz: {'val': 2681, 'max': 0.2243087443078391, 'flip': 77}
+  whz: {'na_B': 13684, 'val': 1999, 'max': 0.2595577624420997, 'flip': 39, 'na_A': 16}
+  baz: {'val': 1042, 'max': 0.26432954538547504, 'flip': 58, 'na_A': 38}
+  acz: {'na_B': 4006}

@@ -1,0 +1,56 @@
+===== r-localgrowth cases
+  [norestrict] toggles='restrict=none' filter='' rows=26122
+     waz: toggle n=10163 (NA 0) flipX=0 flipBoth=0 max=10   | lib-vs-WHO on these rows n=14270 (NA 197) flipX=2 flipBoth=1 max=10
+     whz: toggle n=11673 (NA 0) flipX=0 flipBoth=0 max=16.56   | lib-vs-WHO on these rows n=15132 (NA 320) flipX=464 flipBoth=388 max=16.56
+     baz: toggle n=12844 (NA 0) flipX=0 flipBoth=0 max=12.28   | lib-vs-WHO on these rows n=15949 (NA 200) flipX=15 flipBoth=14 max=12.28
+     acz: toggle n=9012 (NA 0) flipX=0 flipBoth=0 max=2.42   | lib-vs-WHO on these rows n=19954 (NA 19954) flipX=0 flipBoth=0 max=0
+     tsz: toggle n=8995 (NA 0) flipX=0 flipBoth=0 max=5.58   | lib-vs-WHO on these rows n=19956 (NA 19956) flipX=0 flipBoth=0 max=0
+     ssz: toggle n=9027 (NA 0) flipX=0 flipBoth=0 max=14.35   | lib-vs-WHO on these rows n=19956 (NA 19956) flipX=0 flipBoth=0 max=0
+  [lg805] toggles='wl_select=lg805' filter='' rows=26122
+     whz: toggle n=5144 (NA 200) flipX=464 flipBoth=388 max=0.4758   | lib-vs-WHO on these rows n=15132 (NA 320) flipX=464 flipBoth=388 max=16.56
+  [interp_switch] toggles='age_round=interp' filter='a is not None and 730<a<731' rows=168
+     waz: toggle n=168 (NA 0) flipX=0 flipBoth=0 max=0.003083   | lib-vs-WHO on these rows n=168 (NA 0) flipX=0 flipBoth=0 max=1.211
+     haz: toggle n=168 (NA 0) flipX=7 flipBoth=7 max=0.111   | lib-vs-WHO on these rows n=168 (NA 0) flipX=7 flipBoth=7 max=0.111
+     whz: toggle n=0 (NA 0) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=98 (NA 0) flipX=11 flipBoth=11 max=1.153
+     baz: toggle n=168 (NA 0) flipX=11 flipBoth=11 max=0.1343   | lib-vs-WHO on these rows n=168 (NA 0) flipX=11 flipBoth=11 max=1.817
+     hcz: toggle n=168 (NA 0) flipX=0 flipBoth=0 max=0.00206   | lib-vs-WHO on these rows n=168 (NA 168) flipX=0 flipBoth=0 max=0
+     acz: toggle n=168 (NA 0) flipX=0 flipBoth=0 max=0.001076   | lib-vs-WHO on these rows n=168 (NA 168) flipX=0 flipBoth=0 max=0
+     tsz: toggle n=168 (NA 0) flipX=0 flipBoth=0 max=0.00076   | lib-vs-WHO on these rows n=168 (NA 168) flipX=0 flipBoth=0 max=0
+     ssz: toggle n=168 (NA 0) flipX=0 flipBoth=0 max=0.0005298   | lib-vs-WHO on these rows n=168 (NA 168) flipX=0 flipBoth=0 max=0
+  [interp_other_nonint] toggles='age_round=interp' filter='a is not None and not (730<a<731) and a!=int(a)' rows=6073
+     waz: toggle n=5996 (NA 22) flipX=2 flipBoth=1 max=0.04561   | lib-vs-WHO on these rows n=6073 (NA 74) flipX=2 flipBoth=1 max=3.998
+     haz: toggle n=6029 (NA 22) flipX=2 flipBoth=1 max=0.04597   | lib-vs-WHO on these rows n=6073 (NA 44) flipX=2 flipBoth=1 max=0.04959
+     whz: toggle n=0 (NA 0) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=3503 (NA 66) flipX=65 flipBoth=60 max=13.37
+     baz: toggle n=5962 (NA 22) flipX=1 flipBoth=0 max=0.08218   | lib-vs-WHO on these rows n=6055 (NA 74) flipX=4 flipBoth=3 max=11.83
+     hcz: toggle n=5964 (NA 22) flipX=0 flipBoth=0 max=0.04625   | lib-vs-WHO on these rows n=5967 (NA 5967) flipX=0 flipBoth=0 max=0
+     acz: toggle n=5635 (NA 52) flipX=1 flipBoth=1 max=0.007767   | lib-vs-WHO on these rows n=5645 (NA 5645) flipX=0 flipBoth=0 max=0
+     tsz: toggle n=5588 (NA 52) flipX=0 flipBoth=0 max=0.003318   | lib-vs-WHO on these rows n=5645 (NA 5645) flipX=0 flipBoth=0 max=0
+     ssz: toggle n=5603 (NA 52) flipX=0 flipBoth=0 max=0.002842   | lib-vs-WHO on these rows n=5645 (NA 5645) flipX=0 flipBoth=0 max=0
+  [oedema] toggles='oedema=0' filter='' rows=26122
+     waz: toggle n=120 (NA 120) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=14270 (NA 197) flipX=2 flipBoth=1 max=10
+     whz: toggle n=120 (NA 120) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=15132 (NA 320) flipX=464 flipBoth=388 max=16.56
+     baz: toggle n=120 (NA 120) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=15949 (NA 200) flipX=15 flipBoth=14 max=12.28
+===== r-localgrowth survey
+  [norestrict] toggles='restrict=none' filter='' rows=22756
+     waz: toggle n=1667 (NA 0) flipX=0 flipBoth=0 max=8.823   | lib-vs-WHO on these rows n=21355 (NA 458) flipX=0 flipBoth=0 max=8.824
+     whz: toggle n=599 (NA 0) flipX=0 flipBoth=0 max=7.45   | lib-vs-WHO on these rows n=3000 (NA 39) flipX=135 flipBoth=131 max=7.45
+     baz: toggle n=670 (NA 0) flipX=0 flipBoth=0 max=9.375   | lib-vs-WHO on these rows n=21218 (NA 458) flipX=29 flipBoth=27 max=9.379
+     acz: toggle n=375 (NA 0) flipX=0 flipBoth=0 max=37.09   | lib-vs-WHO on these rows n=4006 (NA 4006) flipX=0 flipBoth=0 max=0
+  [lg805] toggles='wl_select=lg805' filter='' rows=22756
+     whz: toggle n=2487 (NA 4) flipX=135 flipBoth=131 max=0.3678   | lib-vs-WHO on these rows n=3000 (NA 39) flipX=135 flipBoth=131 max=7.45
+  [interp_switch] toggles='age_round=interp' filter='a is not None and 730<a<731' rows=722
+     waz: toggle n=719 (NA 0) flipX=0 flipBoth=0 max=0.002584   | lib-vs-WHO on these rows n=722 (NA 3) flipX=0 flipBoth=0 max=0.9644
+     haz: toggle n=722 (NA 0) flipX=32 flipBoth=32 max=0.112   | lib-vs-WHO on these rows n=722 (NA 0) flipX=32 flipBoth=32 max=0.112
+     whz: toggle n=0 (NA 0) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=389 (NA 3) flipX=25 flipBoth=24 max=0.6778
+     baz: toggle n=719 (NA 0) flipX=26 flipBoth=25 max=0.1322   | lib-vs-WHO on these rows n=722 (NA 3) flipX=26 flipBoth=25 max=0.7744
+     acz: toggle n=355 (NA 0) flipX=0 flipBoth=0 max=0.001076   | lib-vs-WHO on these rows n=355 (NA 355) flipX=0 flipBoth=0 max=0
+  [interp_other_nonint] toggles='age_round=interp' filter='a is not None and not (730<a<731) and a!=int(a)' rows=20472
+     waz: toggle n=20081 (NA 0) flipX=0 flipBoth=0 max=0.006878   | lib-vs-WHO on these rows n=20472 (NA 391) flipX=0 flipBoth=0 max=8.824
+     haz: toggle n=20111 (NA 0) flipX=17 flipBoth=8 max=0.01397   | lib-vs-WHO on these rows n=20471 (NA 360) flipX=17 flipBoth=8 max=0.01397
+     whz: toggle n=0 (NA 0) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=2460 (NA 32) flipX=99 flipBoth=96 max=7.45
+     baz: toggle n=19994 (NA 0) flipX=3 flipBoth=2 max=0.001404   | lib-vs-WHO on these rows n=20397 (NA 391) flipX=3 flipBoth=2 max=9.379
+     acz: toggle n=3119 (NA 0) flipX=1 flipBoth=0 max=0.001881   | lib-vs-WHO on these rows n=3119 (NA 3119) flipX=0 flipBoth=0 max=0
+  [oedema] toggles='oedema=0' filter='' rows=22756
+     waz: toggle n=38 (NA 38) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=21355 (NA 458) flipX=0 flipBoth=0 max=8.824
+     whz: toggle n=35 (NA 35) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=3000 (NA 39) flipX=135 flipBoth=131 max=7.45
+     baz: toggle n=38 (NA 38) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=21218 (NA 458) flipX=29 flipBoth=27 max=9.379

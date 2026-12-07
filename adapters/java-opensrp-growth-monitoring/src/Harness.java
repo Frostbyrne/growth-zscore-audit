@@ -24,6 +24,10 @@ public class Harness {
             ZScore z = new ZScore();
             z.setGender(g); z.setMonth(Integer.parseInt(v[0]));
             z.setL(Double.parseDouble(v[1])); z.setM(Double.parseDouble(v[2])); z.setS(Double.parseDouble(v[3]));
+            // The z-score tables are UNIQUE(sex, month) ON CONFLICT REPLACE (HeightZScoreRepository.java L27-43,
+            // WeightZScoreRepository): the height CSVs list month 24 twice (length row, then height row), so the
+            // second (height-based) row replaces the first in the device database. Reproduce that: last row wins.
+            out.removeIf(o -> o.getMonth() == z.getMonth());
             out.add(z);
         }
         return out;
@@ -70,8 +74,11 @@ public class Harness {
     static double wfhZ(String gender, double weight, double height) {
         double zScore = 0.0;
         double key = Double.parseDouble(String.valueOf(height));
+        // WeightForHeightRepository.findZScoreVariables L59-65: height == 0.0 (NO_HEIGHT_DEFAULT) drops the height
+        // condition, so the first row of that sex (65.0 cm, insertion order) is used.
+        boolean anyHeight = height == 0.0;
         for (int i = 0; i < wfh.size(); i++) {
-            if (wfhSex.get(i).equals(gender) && wfh.get(i)[0] == key) {
+            if (wfhSex.get(i).equals(gender) && (anyHeight || wfh.get(i)[0] == key)) {
                 ZScore z = new ZScore(); z.setL(wfh.get(i)[1]); z.setM(wfh.get(i)[2]); z.setS(wfh.get(i)[3]);
                 zScore = z.getZ(weight);
                 break;
@@ -99,16 +106,21 @@ public class Harness {
             String id = v[ix.get("id")], sx = v[ix.get("sex")].trim();
             String ad = v[ix.get("age_days")].trim(), w = v[ix.get("weight_kg")].trim(), h = v[ix.get("lenhei_cm")].trim();
             Gender g = sx.equals("1") ? Gender.MALE : sx.equals("2") ? Gender.FEMALE : null;
+            // Weight.kg and Height.cm are java.lang.Float in the library (Weight.java L16, Height.java L16); every
+            // library caller (WeightRepository L116, HeightRepository L117, WeightForHeightMonitoringFragment L144)
+            // passes those Floats, widened to double. -Dopensrp.doubleApi=true passes the CSV value as a double instead
+            // (what a third-party caller of the public static double API would get).
+            boolean dbl = Boolean.getBoolean("opensrp.doubleApi");
             String waz = "", haz = "", whz = "";
             try {
                 if (g != null && !ad.isEmpty()) {
                     Date dob = new Date(dobMs);
                     Date date = new Date(dobMs + Math.round(Double.parseDouble(ad) * 86400000d));
-                    if (!w.isEmpty()) { Double r = calculate(wfa, g, dob, date, Double.parseDouble(w)); waz = r == null ? "" : String.valueOf(r); }
-                    if (!h.isEmpty()) { Double r = calculate(hfa, g, dob, date, Double.parseDouble(h)); haz = r == null ? "" : String.valueOf(r); }
+                    if (!w.isEmpty()) { Double r = calculate(wfa, g, dob, date, dbl ? Double.parseDouble(w) : (double) Float.parseFloat(w)); waz = r == null ? "" : String.valueOf(r); }
+                    if (!h.isEmpty()) { Double r = calculate(hfa, g, dob, date, dbl ? Double.parseDouble(h) : (double) Float.parseFloat(h)); haz = r == null ? "" : String.valueOf(r); }
                 }
                 if (g != null && !w.isEmpty() && !h.isEmpty()) {
-                    whz = String.valueOf(wfhZ(g == Gender.MALE ? "1" : "2", Double.parseDouble(w), Double.parseDouble(h)));
+                    whz = String.valueOf(wfhZ(g == Gender.MALE ? "1" : "2", dbl ? Double.parseDouble(w) : (double) Float.parseFloat(w), dbl ? Double.parseDouble(h) : (double) Float.parseFloat(h)));
                 }
             } catch (Exception e) { }
             sb.append(id).append(',').append(waz).append(',').append(haz).append(',').append(whz).append(",,,,,\n");

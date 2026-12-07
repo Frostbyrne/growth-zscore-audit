@@ -1,0 +1,31 @@
+## r-pedbp on survey  model: restrict=none age_round=floor age_max=none wl_interp=floor oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'na_A': 407, 'val': 13, 'max': 0.17088688720461676} tags={'survey': 420} ex=[('22164', None, 3.29703492401925), ('22166', None, 5.62265225016604), ('22167', None, 5.58412383806123)]
+  haz: {'na_B': 13} tags={'survey': 13} ex=[('22214', 10.55417514742992, None), ('22337', 9.698399625634865, None), ('22354', 11.928882987933928, None)]
+  whz: {'na_A': 1} tags={'survey': 1} ex=[('18338', None, 10.5931978212126)]
+  baz: {'na_A': 407, 'val': 13, 'max': 0.4012576796702332} tags={'survey': 420} ex=[('22164', None, 0.316730193090072), ('22166', None, 2.84442714426721), ('22167', None, 3.49817622487868)]
+  acz: {'na_B': 4019} tags={'survey': 4019} ex=[('18331', -1.7347527264896825, None), ('18332', -2.532968968990024, None), ('18333', -2.2283647069081485, None)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=none]
+    waz: {'val': 1667, 'max': 8.823100940721393} tags={'survey': 1667}
+    whz: {'val': 599, 'max': 7.449560090978739} tags={'survey': 599}
+    baz: {'val': 670, 'max': 9.375003905484832} tags={'survey': 670}
+    acz: {'val': 375, 'max': 37.08957799886403} tags={'survey': 375}
+ [age_round=floor]
+    waz: {'val': 11868, 'max': 0.015009866372340142, 'flip': 8} tags={'survey': 11868}
+    haz: {'val': 11887, 'max': 0.22430825672024923, 'flip': 102} tags={'survey': 11887}
+    baz: {'val': 11854, 'max': 0.2643295219325572, 'flip': 65} tags={'survey': 11854}
+    acz: {'val': 2164, 'max': 0.005017428081132147, 'flip': 1} tags={'survey': 2164}
+ [age_max=none]
+ [wl_interp=floor]
+ [oedema=0]
+    waz: {'na_A': 38} tags={'survey': 38}
+    whz: {'na_A': 35} tags={'survey': 35}
+    baz: {'na_A': 38} tags={'survey': 38}
+-- library vs WHO (total):
+  waz: {'val': 12681, 'max': 8.82310094072144, 'flip': 8, 'na_A': 458}
+  haz: {'val': 11887, 'max': 0.22430825672024923, 'flip': 102}
+  whz: {'val': 599, 'max': 7.449560090978743, 'na_A': 36}
+  baz: {'val': 12212, 'max': 9.394235068230227, 'flip': 65, 'na_A': 458}
+  acz: {'na_B': 4006}

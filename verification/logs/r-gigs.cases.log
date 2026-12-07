@@ -1,0 +1,37 @@
+[wfl] Input arguments have invalid values:
+ℹ Argument `y`: 484 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 3938 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 486 in 26120 elements were missing (`NA`).
+[wfh] Input arguments have invalid values:
+ℹ Argument `y`: 484 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 4291 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 486 in 26120 elements were missing (`NA`).
+[wfa] Input arguments have invalid values:
+ℹ Argument `y`: 484 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 98 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+[lhfa] Input arguments have invalid values:
+ℹ Argument `y`: 486 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 98 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+[bfa] Input arguments have invalid values:
+ℹ Argument `y`: 972 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 98 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+[hcfa] Input arguments have invalid values:
+ℹ Argument `y`: 4597 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 98 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+[acfa] Input arguments have invalid values:
+ℹ Argument `y`: 5698 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 1295 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+[tsfa] Input arguments have invalid values:
+ℹ Argument `y`: 5698 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 1295 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+[ssfa] Input arguments have invalid values:
+ℹ Argument `y`: 5698 in 26120 elements were missing (`NA`).
+ℹ Argument `x`: 1295 in 26120 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 390 in 26120 elements were missing (`NA`).
+wrote 26122 rows to /work/results/r-gigs.csv

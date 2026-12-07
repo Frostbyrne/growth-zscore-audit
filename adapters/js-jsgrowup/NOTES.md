@@ -11,7 +11,7 @@ guidance), then `calc.zscoreForMeasurement(indicator, measurement, ageInMonths, 
 - sex 1→'M', 2→'F' (library accepts only M/F/m/f).
 - ageInMonths = age_days / 30.4375 (decimal; the demo passes 22.45).
 - WFL vs WFH indicator: `measure` l→`wfl`, h→`wfh`. **Blank measure**: the library has no default (caller must choose the
-  indicator), so we choose by age: age_days < 731 → `wfl`, otherwise `wfh` (unknown age → `wfl`). The library itself then
+  indicator), so we choose by age: age_days/30.4375 < 24 → `wfl`, otherwise `wfh` (unknown age → `wfl`). The library itself then
   re-routes `wfl` with height > 86 cm to the WFH table and `wfh` with height < 65 cm to the WFL table.
 - BMI: library expects the caller to pass BMI as the measurement; we pass weight/(lenhei_cm/100)^2, unadjusted.
 - hcz from headc_cm. oedema not supported (ignored).
@@ -32,3 +32,10 @@ waz, haz, whz, baz, hcz. **Unsupported**: acz, tsz, ssz.
   measurement (weight) only if it is between 65.7 and 120.7 — i.e. the length/height adjustment is applied to the wrong
   variable (no effect at default settings for realistic weights).
 - HFA uses the combined 0–5 y table with no measure adjustment (no measure argument).
+
+## Verification change (2026-12-07)
+
+WFL/WFH choice changed from `age_days < 731` (unrounded) to `age_days/30.4375 < 24`, which is
+exactly WHO's rule (rounded day < 731; 730.5 d = 24.0 months → WFH). The old rule sent 730.5-d
+children (722 in survey.csv) to WFL — an adapter artefact. cases + survey re-run.
+See verification/_shared/pygrowup-family.md.

@@ -19,7 +19,14 @@
   from the WHO weight-for-*length* table**), points = the nine SD lines SD4neg…SD4 from WHO's expanded z-score tables
   (current WHO .xlsx downloads; the script expects the older .txt version of the same tables). The day-0 rows match the
   e2e fixture exactly.
-- Inputs: sex 1→'male', 2→'female' (chart data keys); x = age_days (WFA/HFA) or lenhei_cm (WFH); y = weight / lenhei.
+- Inputs: sex 1→'male', 2→'female' (chart data keys); x = whole days (WFA/HFA) or lenhei_cm (WFH); y = weight / lenhei.
+  **Age correction (verification, 2026-12-07):** we previously passed fractional `age_days` straight in as the key. CHT
+  forms pass an integer day count (the documented example form binds age as `type="integer"`, medic/cht-core#2915;
+  ages come from `cht:difference-in-days`), and the service resolves a fractional key to the nearest row with ties
+  going to the *lower* row, so survey ages like 730.5 d (= 24.0 months) were scored on day 730 (length table) instead
+  of WHO's day 731 (height table). That was an artefact of our input representation, not of CHT. The adapter now
+  passes `floor(age_days + 0.5)` (WHO's rounding, AM §3.2.1). Effect: survey HAZ class changes 88 → 2, stunting
+  disagreements 45 → 0; WHZ unchanged (no age input).
   measure and oedema are not inputs (no ±0.7 adjustment; blank measure irrelevant).
 
 ## Indicators
@@ -27,8 +34,8 @@ waz, haz, whz. **Unsupported**: baz, hcz, acz, tsz, ssz (no charts defined by CH
 any chart id, but the shipped script builds only these three).
 
 ## Quirks
-- **Not LMS**: nearest table row (`findClosestDataSet`: nearest key, no interpolation in age/length — decimal ages use the
-  nearest day), then **linear interpolation between the published SD lines** (3-decimal SD values).
+- **Not LMS**: nearest table row (`findClosestDataSet`: nearest key, no interpolation in age/length — decimal keys use the
+  nearest row, ties to the lower row), then **linear interpolation between the published SD lines** (3-decimal SD values).
 - **Clamped to [−4, +4]**: below SD4neg → −4, above SD4 → +4. Between ±3 and ±4 the linear SD3–SD4 segment equals WHO's
   restricted application for weight indicators (WHO's SD4 lines are built that way), but HFA beyond ±3 is also linear.
 - **WFH uses only the weight-for-length table (45–110 cm) for every child**: heights > 110 cm → no result; children
@@ -36,3 +43,5 @@ any chart id, but the shipped script builds only these three).
 - **A z-score of exactly 0 is returned as empty** by the XPath wrapper (`if (!result) return ''`); we mirror this
   (blank). Out-of-range keys → undefined → blank.
 - Full double precision.
+- Verification: see verification/js-cht-core/FINDINGS.md (root causes, repros against pinned upstream, deployment,
+  prior reports).

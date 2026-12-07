@@ -1,0 +1,17 @@
+===== r-agd cases
+  [knots4dp_intdays] toggles='age_round=interp_y4' filter='a is not None and a==int(a)' rows=19491
+     waz: toggle n=18560 (NA 0) flipX=43 flipBoth=22 max=0.002027   | lib-vs-WHO on these rows n=18833 (NA 123) flipX=19 flipBoth=1 max=10
+     haz: toggle n=18756 (NA 0) flipX=40 flipBoth=17 max=0.002476   | lib-vs-WHO on these rows n=18814 (NA 36) flipX=26 flipBoth=0 max=0.002965
+     whz: toggle n=0 (NA 0) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=17128 (NA 122) flipX=61 flipBoth=0 max=16.56
+     baz: toggle n=16321 (NA 0) flipX=78 flipBoth=38 max=0.005097   | lib-vs-WHO on these rows n=18344 (NA 126) flipX=51 flipBoth=0 max=12.28
+     hcz: toggle n=14456 (NA 0) flipX=0 flipBoth=0 max=0.001716   | lib-vs-WHO on these rows n=14889 (NA 2) flipX=3 flipBoth=0 max=0.001804
+     acz: toggle n=13365 (NA 0) flipX=0 flipBoth=0 max=0.0003053   | lib-vs-WHO on these rows n=14141 (NA 14141) flipX=0 flipBoth=0 max=0
+     tsz: toggle n=11676 (NA 0) flipX=0 flipBoth=0 max=0.0001718   | lib-vs-WHO on these rows n=14143 (NA 14143) flipX=0 flipBoth=0 max=0
+     ssz: toggle n=11744 (NA 0) flipX=0 flipBoth=0 max=9.993e-05   | lib-vs-WHO on these rows n=14143 (NA 14143) flipX=0 flipBoth=0 max=0
+===== r-agd survey
+  [knots4dp_intdays] toggles='age_round=interp_y4' filter='a is not None and a==int(a)' rows=1562
+     waz: toggle n=759 (NA 0) flipX=0 flipBoth=0 max=7.615e-05   | lib-vs-WHO on these rows n=1562 (NA 64) flipX=0 flipBoth=0 max=2.384
+     haz: toggle n=761 (NA 0) flipX=0 flipBoth=0 max=0.0002006   | lib-vs-WHO on these rows n=1561 (NA 60) flipX=0 flipBoth=0 max=0.0006422
+     whz: toggle n=0 (NA 0) flipX=0 flipBoth=0 max=0   | lib-vs-WHO on these rows n=1498 (NA 4) flipX=1 flipBoth=0 max=4.733
+     baz: toggle n=759 (NA 0) flipX=0 flipBoth=0 max=3.895e-05   | lib-vs-WHO on these rows n=1558 (NA 64) flipX=1 flipBoth=0 max=4.472
+     acz: toggle n=107 (NA 0) flipX=0 flipBoth=0 max=8.814e-05   | lib-vs-WHO on these rows n=532 (NA 532) flipX=0 flipBoth=0 max=0

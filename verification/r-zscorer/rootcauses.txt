@@ -1,0 +1,8 @@
+# name | base | alt     (toggles: see verification/r-zscorer/variant_zs.py)
+Z1 age rounded half-to-even (730.5->730) | WHO | age_round=half_even adapt_day=agerule
+Z2 WFL/WFH by measure+height, not age (incl. 87-cm rule when measure unknown) | WHO | wl_select=zscorer
+Z3 sequential-if cascade: standing <65 cm +0.7 then WFH | wl_select=zscorer | wl_select=zscorer_cascade
+Z4 length rounded to 0.1 cm (R round) before table/range/87 tests | wl_select=zscorer_cascade | wl_select=zscorer_cascade wl_interp=round1R
+Z5 no oedema handling | WHO | oedema=0
+Z6 duplicate Berkley MUAC rows at days 1825/1855 | WHO | mfa_berkley=1
+Z7 output rounded to 2 dp (digits=2 default) | WHO | out_round=2

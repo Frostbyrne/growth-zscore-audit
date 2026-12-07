@@ -1,0 +1,10 @@
+py-pygrowup-erknet on cases: per-cause impact vs exact WHO (cause alone; all others WHO-correct)
+  [model sanity, no causes] max|model-ref|=6.5e-11  NA-mismatch=0
+  age_nearest_lo   waz: >0.05=3 flips=3 NA=22 extra=0 | haz: >0.05=49 flips=5 NA=22 extra=0 | baz: >0.05=46 flips=7 NA=22 extra=0 | hcz: >0.05=3 flips=2 NA=22 extra=0
+  wl_01_nearest    whz: >0.05=0 flips=3 NA=0 extra=0
+  wl_fallback      whz: >0.05=0 flips=0 NA=0 extra=66
+  norestrict_wfa   waz: >0.05=8196 flips=0 NA=0 extra=0
+  noadj            haz: >0.05=1052 flips=48 NA=0 extra=0 | whz: >0.05=937 flips=76 NA=36 extra=12 | baz: >0.05=1052 flips=81 NA=0 extra=0
+  nooedema         waz: >0.05=0 flips=0 NA=0 extra=120 | whz: >0.05=0 flips=0 NA=0 extra=120 | baz: >0.05=0 flips=0 NA=0 extra=120
+  wl_ignores_age   whz: >0.05=0 flips=0 NA=0 extra=68
+  ALL              waz: >0.05=8198 flips=3 NA=22 extra=120 | haz: >0.05=1071 flips=51 NA=22 extra=0 | whz: >0.05=937 flips=79 NA=36 extra=260 | baz: >0.05=1071 flips=84 NA=22 extra=120 | hcz: >0.05=3 flips=2 NA=22 extra=0

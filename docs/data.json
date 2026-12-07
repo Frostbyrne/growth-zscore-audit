@@ -1,0 +1,1514 @@
+{
+ "repo": "https://github.com/Frostbyrne/growth-zscore-audit",
+ "n_cases": 26122,
+ "n_survey": 22756,
+ "ref_prev": {
+  "gam": 8.380520951302378,
+  "sam": 2.142695356738392,
+  "ow": 1.4722536806342015,
+  "stunt": 37.66198459447214,
+  "sev_stunt": 15.568645219755323,
+  "uw": 23.084577114427862
+ },
+ "rows": [
+  {
+   "id": "r-anthro",
+   "name": "anthro (WHO official)",
+   "lang": "R",
+   "deployed": "WHO's own package; the operational reference used by ministries & surveys",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 1.0560848926688777,
+    "flips": 0,
+    "flips_untargeted": 0,
+    "survey_diff": 0,
+    "class": "consistent"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.32163080407701,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1291053227633068,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.553239691889445,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.000361925443357,
+     "diff": 0,
+     "missing": 6,
+     "coverage": 0.9997286295793758
+    },
+    "ow": {
+     "prev": 1.463193657984145,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "r-zscorer",
+   "name": "zscorer",
+   "lang": "R",
+   "deployed": "SMART/nutrition survey analysts (nutriverse)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.40194549552623116,
+    "flips": 37,
+    "flips_untargeted": 37,
+    "survey_diff": 62,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.007971736570342,
+     "diff": 51,
+     "missing": 3,
+     "coverage": 1.0001359003397507
+    },
+    "sam": {
+     "prev": 2.0699338708216324,
+     "diff": 11,
+     "missing": 3,
+     "coverage": 1.0001359003397507
+    },
+    "stunt": {
+     "prev": 37.69126301493888,
+     "diff": 0,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 23.010365029292473,
+     "diff": 0,
+     "missing": 80,
+     "coverage": 1.0036182722749887
+    },
+    "ow": {
+     "prev": 1.5988767098469063,
+     "diff": 28,
+     "missing": 3,
+     "coverage": 1.0001359003397507
+    }
+   }
+  },
+  {
+   "id": "r-childsds",
+   "name": "childsds",
+   "lang": "R",
+   "deployed": "Clinical/epidemiological research",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 16.55773725353591,
+    "flips": 60,
+    "flips_untargeted": 15,
+    "survey_diff": 8,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.317468951137704,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    },
+    "sam": {
+     "prev": 2.0759677273139334,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    },
+    "stunt": {
+     "prev": 37.76619845944721,
+     "diff": 8,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.997965182003167,
+     "diff": 0,
+     "missing": 85,
+     "coverage": 1.0002261420171867
+    },
+    "ow": {
+     "prev": 1.4821865651346207,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    }
+   }
+  },
+  {
+   "id": "r-cdcanthro",
+   "name": "cdcanthro (who_z)",
+   "lang": "R",
+   "deployed": "CDC; US research",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.2535657711032997,
+    "flips": 34,
+    "flips_untargeted": 0,
+    "survey_diff": 0,
+    "class": "edge"
+   },
+   "survey": {
+    "gam": {
+     "prev": null,
+     "diff": 0,
+     "missing": 13644,
+     "coverage": 0.38192525481313705
+    },
+    "sam": {
+     "prev": null,
+     "diff": 0,
+     "missing": 13644,
+     "coverage": 0.38192525481313705
+    },
+    "stunt": {
+     "prev": 37.82510194834617,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.147437344773085,
+     "diff": 0,
+     "missing": 35,
+     "coverage": 1.0015829941203076
+    },
+    "ow": {
+     "prev": null,
+     "diff": 0,
+     "missing": 13644,
+     "coverage": 0.38192525481313705
+    }
+   }
+  },
+  {
+   "id": "r-growthstandards",
+   "name": "growthstandards (ki-tools)",
+   "lang": "R",
+   "deployed": "Gates Foundation HBGDki research",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.3399652689283359,
+    "flips": 15,
+    "flips_untargeted": 15,
+    "survey_diff": 42,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.380520951302378,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.142695356738392,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.958352195563606,
+     "diff": 42,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 23.10049571879225,
+     "diff": 0,
+     "missing": 80,
+     "coverage": 1.0036182722749887
+    },
+    "ow": {
+     "prev": 1.4722536806342015,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "r-gigs",
+   "name": "gigs (rOpenSci)",
+   "lang": "R",
+   "deployed": "LSHTM / research",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.13428017360499034,
+    "flips": 15,
+    "flips_untargeted": 15,
+    "survey_diff": 8,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.380520951302378,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.142695356738392,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.76619845944721,
+     "diff": 8,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.147437344773085,
+     "diff": 0,
+     "missing": 35,
+     "coverage": 1.0015829941203076
+    },
+    "ow": {
+     "prev": 1.4722536806342015,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "r-pedbp",
+   "name": "pedbp",
+   "lang": "R",
+   "deployed": "Pediatric research",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 16.55773462264511,
+    "flips": 26,
+    "flips_untargeted": 26,
+    "survey_diff": 6,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.317468951137704,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    },
+    "sam": {
+     "prev": 2.0759677273139334,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    },
+    "stunt": {
+     "prev": 37.75260534662438,
+     "diff": 6,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.87643484132343,
+     "diff": 0,
+     "missing": 185,
+     "coverage": 1.0047489823609226
+    },
+    "ow": {
+     "prev": 1.4821865651346207,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    }
+   }
+  },
+  {
+   "id": "r-agd",
+   "name": "AGD",
+   "lang": "R",
+   "deployed": "Research (Netherlands TNO)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 16.558118017237913,
+    "flips": 16,
+    "flips_untargeted": 15,
+    "survey_diff": 6,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.312936270510379,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    },
+    "sam": {
+     "prev": 2.0714350466866103,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    },
+    "stunt": {
+     "prev": 37.71842462652784,
+     "diff": 6,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 22.893410154843355,
+     "diff": 0,
+     "missing": 186,
+     "coverage": 1.00479421076436
+    },
+    "ow": {
+     "prev": 1.4776538845072975,
+     "diff": 0,
+     "missing": 17,
+     "coverage": 0.9994110985277463
+    }
+   }
+  },
+  {
+   "id": "r-localgrowth",
+   "name": "localgrowth",
+   "lang": "R",
+   "deployed": "Research",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 16.55773462264511,
+    "flips": 406,
+    "flips_untargeted": 340,
+    "survey_diff": 55,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.225324027916251,
+     "diff": 39,
+     "missing": 15,
+     "coverage": 0.9995922989807474
+    },
+    "sam": {
+     "prev": 2.052932112752651,
+     "diff": 8,
+     "missing": 15,
+     "coverage": 0.9995922989807474
+    },
+    "stunt": {
+     "prev": 37.73200543232232,
+     "diff": 8,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 22.8944406932253,
+     "diff": 0,
+     "missing": 185,
+     "coverage": 1.0047489823609226
+    },
+    "ow": {
+     "prev": 1.4909816006525878,
+     "diff": 9,
+     "missing": 15,
+     "coverage": 0.9995922989807474
+    }
+   }
+  },
+  {
+   "id": "py-anthro",
+   "name": "anthro (PyPI)",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 1.059884892668876,
+    "flips": 74,
+    "flips_untargeted": 74,
+    "survey_diff": 8,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.380141329951078,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 1.0000453001132503
+    },
+    "sam": {
+     "prev": 2.1425982967928974,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 1.0000453001132503
+    },
+    "stunt": {
+     "prev": 37.616674218396014,
+     "diff": 8,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.147437344773085,
+     "diff": 0,
+     "missing": 35,
+     "coverage": 1.0015829941203076
+    },
+    "ow": {
+     "prev": 1.472186990396811,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 1.0000453001132503
+    }
+   }
+  },
+  {
+   "id": "py-cgmzscore",
+   "name": "cgmzscore",
+   "lang": "Python",
+   "deployed": "Child Growth Monitor (Welthungerhilfe)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 1.0560848926688777,
+    "flips": 97,
+    "flips_untargeted": 97,
+    "survey_diff": 0,
+    "class": "edge"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.22612792172495,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 1.0000453001132503
+    },
+    "sam": {
+     "prev": 2.110889653922812,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 1.0000453001132503
+    },
+    "stunt": {
+     "prev": 37.553239691889445,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.057123504177014,
+     "diff": 0,
+     "missing": 35,
+     "coverage": 1.0015829941203076
+    },
+    "ow": {
+     "prev": 1.476716796521109,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 1.0000453001132503
+    }
+   }
+  },
+  {
+   "id": "py-ebaumer-zscores",
+   "name": "zscores (ebaumer)",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 16.799118017237912,
+    "flips": 1518,
+    "flips_untargeted": 1336,
+    "survey_diff": 100,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.205406874066023,
+     "diff": 70,
+     "missing": 38,
+     "coverage": 1.0003624009060024
+    },
+    "sam": {
+     "prev": 2.064936829235158,
+     "diff": 12,
+     "missing": 38,
+     "coverage": 1.0003624009060024
+    },
+    "stunt": {
+     "prev": 37.53511554145899,
+     "diff": 10,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.870320130222463,
+     "diff": 8,
+     "missing": 86,
+     "coverage": 1.000271370420624
+    },
+    "ow": {
+     "prev": 1.5894579540823257,
+     "diff": 10,
+     "missing": 38,
+     "coverage": 1.0003624009060024
+    }
+   }
+  },
+  {
+   "id": "py-ig-anthro",
+   "name": "ig-anthro",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.025418026371891944,
+    "flips": 0,
+    "flips_untargeted": 0,
+    "survey_diff": 0,
+    "class": "consistent"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.32163080407701,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1291053227633068,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.553239691889445,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.057123504177014,
+     "diff": 0,
+     "missing": 35,
+     "coverage": 1.0015829941203076
+    },
+    "ow": {
+     "prev": 1.463193657984145,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "py-pediaz",
+   "name": "pediaz",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 2.225167939293623,
+    "flips": 232,
+    "flips_untargeted": 229,
+    "survey_diff": 18,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.330690826727066,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1291053227633068,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.50113173381621,
+     "diff": 10,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 22.974312753492566,
+     "diff": 8,
+     "missing": 80,
+     "coverage": 1.0036182722749887
+    },
+    "ow": {
+     "prev": 1.463193657984145,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "py-pygrowup",
+   "name": "pygrowup",
+   "lang": "Python",
+   "deployed": "Original Python port (UNICEF Innovation / RapidSMS era)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 16.799118017237912,
+    "flips": 2133,
+    "flips_untargeted": 1829,
+    "survey_diff": 101,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.221909985042831,
+     "diff": 71,
+     "missing": 18,
+     "coverage": 0.9994563986409966
+    },
+    "sam": {
+     "prev": 2.066808684222454,
+     "diff": 12,
+     "missing": 18,
+     "coverage": 0.9994563986409966
+    },
+    "stunt": {
+     "prev": 37.53511554145899,
+     "diff": 10,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.870320130222463,
+     "diff": 8,
+     "missing": 86,
+     "coverage": 1.000271370420624
+    },
+    "ow": {
+     "prev": 1.49571681095046,
+     "diff": 11,
+     "missing": 18,
+     "coverage": 0.9994563986409966
+    }
+   }
+  },
+  {
+   "id": "py-pygrowup2",
+   "name": "pygrowup2 (SPOON)",
+   "lang": "Python",
+   "deployed": "SPOON Foundation",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 1.0560848926688777,
+    "flips": 181,
+    "flips_untargeted": 181,
+    "survey_diff": 523,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.226500566251415,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1109852774631936,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 35.40167458701064,
+     "diff": 508,
+     "missing": 27,
+     "coverage": 1.001132759401903
+    },
+    "uw": {
+     "prev": 22.94173313505475,
+     "diff": 15,
+     "missing": 81,
+     "coverage": 1.003663500678426
+    },
+    "ow": {
+     "prev": 1.4767836919592299,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "py-pygrowup-erknet",
+   "name": "pygrowup-erknet",
+   "lang": "Python",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 10.002960090892389,
+    "flips": 153,
+    "flips_untargeted": 153,
+    "survey_diff": 0,
+    "class": "edge"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.380520951302378,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.142695356738392,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.80244676030811,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.997965182003167,
+     "diff": 0,
+     "missing": 85,
+     "coverage": 1.0002261420171867
+    },
+    "ow": {
+     "prev": 1.4722536806342015,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "py-rcpchgrowth",
+   "name": "rcpchgrowth",
+   "lang": "Python",
+   "deployed": "RCPCH Digital Growth Charts (UK NHS)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "baz"
+    ],
+    "max_abs": 0.8810770668180794,
+    "flips": 96,
+    "flips_untargeted": 96,
+    "survey_diff": 0,
+    "class": "edge"
+   },
+   "survey": {
+    "gam": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22075,
+     "coverage": 0.0
+    },
+    "sam": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22075,
+     "coverage": 0.0
+    },
+    "stunt": {
+     "prev": 37.627885921231325,
+     "diff": 0,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 23.10049571879225,
+     "diff": 0,
+     "missing": 80,
+     "coverage": 1.0036182722749887
+    },
+    "ow": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22075,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "id": "js-dhis2-expression-parser",
+   "name": "DHIS2 d2:zScore* (LMS, v1.7.0)",
+   "lang": "Kotlin/JS",
+   "deployed": "DHIS2 \u2265 Oct 2026 rule engine",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 4.464326356519816,
+    "flips": 1491,
+    "flips_untargeted": 1396,
+    "survey_diff": 80,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.007971736570342,
+     "diff": 51,
+     "missing": 3,
+     "coverage": 1.0001359003397507
+    },
+    "sam": {
+     "prev": 2.0699338708216324,
+     "diff": 11,
+     "missing": 3,
+     "coverage": 1.0001359003397507
+    },
+    "stunt": {
+     "prev": 37.50113173381621,
+     "diff": 10,
+     "missing": 20,
+     "coverage": 1.0009062075215225
+    },
+    "uw": {
+     "prev": 22.974312753492566,
+     "diff": 8,
+     "missing": 80,
+     "coverage": 1.0036182722749887
+    },
+    "ow": {
+     "prev": 1.5988767098469063,
+     "diff": 28,
+     "missing": 3,
+     "coverage": 1.0001359003397507
+    }
+   }
+  },
+  {
+   "id": "js-dhis2-expression-parser-legacy",
+   "name": "DHIS2 d2:zScore* (legacy, v1.4.4)",
+   "lang": "Kotlin/JS",
+   "deployed": "DHIS2 rule engine before Oct 2026 (ministries of health in 70+ countries)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 27.55069345633928,
+    "flips": 1358,
+    "flips_untargeted": 1274,
+    "survey_diff": 401,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": null,
+     "diff": 84,
+     "missing": 16535,
+     "coverage": 0.25404303510758774
+    },
+    "sam": {
+     "prev": null,
+     "diff": 22,
+     "missing": 16535,
+     "coverage": 0.25404303510758774
+    },
+    "stunt": {
+     "prev": 37.139019476158495,
+     "diff": 89,
+     "missing": 265,
+     "coverage": 1.0120072496601722
+    },
+    "uw": {
+     "prev": 22.000180848177955,
+     "diff": 206,
+     "missing": 444,
+     "coverage": 1.0003618272274988
+    },
+    "ow": {
+     "prev": null,
+     "diff": 18,
+     "missing": 16535,
+     "coverage": 0.25404303510758774
+    }
+   }
+  },
+  {
+   "id": "js-dhis2-capture-rules-engine",
+   "name": "DHIS2 Capture web JS rules engine",
+   "lang": "JS",
+   "deployed": "DHIS2 Capture / Tracker Capture web apps",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 27.55069345633928,
+    "flips": 1879,
+    "flips_untargeted": 1673,
+    "survey_diff": 427,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.290482634190347,
+     "diff": 111,
+     "missing": 95,
+     "coverage": 1.004303510758777
+    },
+    "sam": {
+     "prev": 2.399639152007217,
+     "diff": 17,
+     "missing": 95,
+     "coverage": 1.004303510758777
+    },
+    "stunt": {
+     "prev": 37.139019476158495,
+     "diff": 89,
+     "missing": 265,
+     "coverage": 1.0120072496601722
+    },
+    "uw": {
+     "prev": 22.013789398280803,
+     "diff": 210,
+     "missing": 226,
+     "coverage": 1.0102216191768432
+    },
+    "ow": {
+     "prev": 1.7185385656292287,
+     "diff": 35,
+     "missing": 95,
+     "coverage": 1.004303510758777
+    }
+   }
+  },
+  {
+   "id": "java-opensrp-growth-monitoring",
+   "name": "OpenSRP growth-monitoring",
+   "lang": "Java",
+   "deployed": "OpenSRP Android child registers (e.g. Zambia ZEIR)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 23.062463286680064,
+    "flips": 15345,
+    "flips_untargeted": 14572,
+    "survey_diff": 1732,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 2.3812667811083235,
+     "diff": 1399,
+     "missing": 656,
+     "coverage": 1.0291732729331824
+    },
+    "sam": {
+     "prev": 0.7658787798758748,
+     "diff": 325,
+     "missing": 656,
+     "coverage": 1.0291732729331824
+    },
+    "stunt": {
+     "prev": 36.96309470875945,
+     "diff": 8,
+     "missing": 420,
+     "coverage": 1.019030357951971
+    },
+    "uw": {
+     "prev": 22.569336587530508,
+     "diff": 0,
+     "missing": 505,
+     "coverage": 1.0192220714608775
+    },
+    "ow": {
+     "prev": 0.32571856155640655,
+     "diff": 251,
+     "missing": 656,
+     "coverage": 1.0291732729331824
+    }
+   }
+  },
+  {
+   "id": "js-cht-core",
+   "name": "Community Health Toolkit z-score()",
+   "lang": "JS",
+   "deployed": "CHT deployments (community health workers)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz"
+    ],
+    "max_abs": 27.05069345633928,
+    "flips": 864,
+    "flips_untargeted": 682,
+    "survey_diff": 187,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 7.846433439345752,
+     "diff": 158,
+     "missing": 255,
+     "coverage": 0.9970554926387316
+    },
+    "sam": {
+     "prev": 2.303498409813721,
+     "diff": 29,
+     "missing": 255,
+     "coverage": 0.9970554926387316
+    },
+    "stunt": {
+     "prev": 37.54645175733154,
+     "diff": 0,
+     "missing": 265,
+     "coverage": 1.0120072496601722
+    },
+    "uw": {
+     "prev": 23.02560888252149,
+     "diff": 0,
+     "missing": 226,
+     "coverage": 1.0102216191768432
+    },
+    "ow": {
+     "prev": 1.86278964107224,
+     "diff": 64,
+     "missing": 255,
+     "coverage": 0.9970554926387316
+    }
+   }
+  },
+  {
+   "id": "js-openmrs-form-engine",
+   "name": "OpenMRS O3 form engine",
+   "lang": "TS/JS",
+   "deployed": "OpenMRS 3 distributions (KenyaEMR, UgandaEMR+, PIH, MSF)",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "haz",
+     "whz"
+    ],
+    "max_abs": 27.05069345633928,
+    "flips": 4701,
+    "flips_untargeted": 4471,
+    "survey_diff": 193,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 7.846433439345752,
+     "diff": 158,
+     "missing": 255,
+     "coverage": 0.9970554926387316
+    },
+    "sam": {
+     "prev": 2.303498409813721,
+     "diff": 29,
+     "missing": 255,
+     "coverage": 0.9970554926387316
+    },
+    "stunt": {
+     "prev": 36.94133157547792,
+     "diff": 6,
+     "missing": 685,
+     "coverage": 1.0310376076121432
+    },
+    "uw": {
+     "prev": null,
+     "diff": 0,
+     "missing": 22110,
+     "coverage": 0.0
+    },
+    "ow": {
+     "prev": 0.5088596092685143,
+     "diff": 230,
+     "missing": 255,
+     "coverage": 0.9970554926387316
+    }
+   }
+  },
+  {
+   "id": "js-jsgrowup",
+   "name": "jsgrowup (Global Strategies)",
+   "lang": "JS",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 12.278827983926172,
+    "flips": 1692,
+    "flips_untargeted": 1394,
+    "survey_diff": 101,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.221909985042831,
+     "diff": 71,
+     "missing": 18,
+     "coverage": 0.9994563986409966
+    },
+    "sam": {
+     "prev": 2.066808684222454,
+     "diff": 12,
+     "missing": 18,
+     "coverage": 0.9994563986409966
+    },
+    "stunt": {
+     "prev": 37.53511554145899,
+     "diff": 10,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.870320130222463,
+     "diff": 8,
+     "missing": 86,
+     "coverage": 1.000271370420624
+    },
+    "ow": {
+     "prev": 1.49571681095046,
+     "diff": 11,
+     "missing": 18,
+     "coverage": 0.9994563986409966
+    }
+   }
+  },
+  {
+   "id": "js-jsgrowup2",
+   "name": "jsgrowup2 (SPOON)",
+   "lang": "JS",
+   "deployed": "SPOON Foundation",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.8828730605706383,
+    "flips": 119,
+    "flips_untargeted": 119,
+    "survey_diff": 531,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.226500566251415,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1109852774631936,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 35.193482688391036,
+     "diff": 516,
+     "missing": 27,
+     "coverage": 1.001132759401903
+    },
+    "uw": {
+     "prev": 22.942767012167643,
+     "diff": 15,
+     "missing": 80,
+     "coverage": 1.0036182722749887
+    },
+    "ow": {
+     "prev": 1.4767836919592299,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "js-anthro-js",
+   "name": "anthro-js",
+   "lang": "JS",
+   "deployed": "",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 1.0600848926688755,
+    "flips": 17,
+    "flips_untargeted": 17,
+    "survey_diff": 0,
+    "class": "edge"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.280860702151756,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1200453001132504,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.654628664642715,
+     "diff": 0,
+     "missing": 1,
+     "coverage": 0.9999546896239239
+    },
+    "uw": {
+     "prev": 23.07901167526473,
+     "diff": 0,
+     "missing": 12,
+     "coverage": 0.9994572591587517
+    },
+    "ow": {
+     "prev": 1.4813137032842583,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  {
+   "id": "js-who-growth-standards",
+   "name": "who-growth-standards",
+   "lang": "JS",
+   "deployed": "Consumer baby-journal app",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 16.55773462264512,
+    "flips": 97,
+    "flips_untargeted": 97,
+    "survey_diff": 8,
+    "class": "major"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.22644246022753,
+     "diff": 0,
+     "missing": 16,
+     "coverage": 0.9994563986409966
+    },
+    "sam": {
+     "prev": 2.0622762090377553,
+     "diff": 0,
+     "missing": 16,
+     "coverage": 0.9994563986409966
+    },
+    "stunt": {
+     "prev": 37.76619845944721,
+     "diff": 8,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 22.997965182003167,
+     "diff": 0,
+     "missing": 85,
+     "coverage": 1.0002261420171867
+    },
+    "ow": {
+     "prev": 1.49571681095046,
+     "diff": 0,
+     "missing": 16,
+     "coverage": 0.9994563986409966
+    }
+   }
+  },
+  {
+   "id": "dotnet-anthstat",
+   "name": "AnthStat.Statistics",
+   "lang": "C#",
+   "deployed": "Epi Info\u2013lineage .NET library",
+   "findings": [],
+   "agreement": {
+    "supported": [
+     "waz",
+     "haz",
+     "whz",
+     "baz"
+    ],
+    "max_abs": 0.8810770668180794,
+    "flips": 98,
+    "flips_untargeted": 98,
+    "survey_diff": 0,
+    "class": "edge"
+   },
+   "survey": {
+    "gam": {
+     "prev": 8.285390713476783,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "sam": {
+     "prev": 2.1245753114382784,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "stunt": {
+     "prev": 37.82510194834617,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    },
+    "uw": {
+     "prev": 23.147437344773085,
+     "diff": 0,
+     "missing": 35,
+     "coverage": 1.0015829941203076
+    },
+    "ow": {
+     "prev": 1.4858437146092864,
+     "diff": 0,
+     "missing": 0,
+     "coverage": 1.0
+    }
+   }
+  }
+ ],
+ "headline": {}
+}

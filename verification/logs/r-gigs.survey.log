@@ -1,0 +1,27 @@
+[wfl] Input arguments have invalid values:
+ℹ Argument `x`: 753 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 1 in 22756 elements were missing (`NA`).
+[wfh] Input arguments have invalid values:
+ℹ Argument `x`: 1146 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+ℹ Argument `x`: 1 in 22756 elements were missing (`NA`).
+[wfa] Input arguments have invalid values:
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+[lhfa] Input arguments have invalid values:
+ℹ Argument `y`: 1 in 22756 elements were missing (`NA`).
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+[bfa] Input arguments have invalid values:
+ℹ Argument `y`: 1 in 22756 elements were missing (`NA`).
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+[hcfa] Input arguments have invalid values:
+ℹ Argument `y`: All (22756) elements were missing (`NA`).
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+[acfa] Input arguments have invalid values:
+ℹ Argument `y`: 18330 in 22756 elements were missing (`NA`).
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+[tsfa] Input arguments have invalid values:
+ℹ Argument `y`: All (22756) elements were missing (`NA`).
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+[ssfa] Input arguments have invalid values:
+ℹ Argument `y`: All (22756) elements were missing (`NA`).
+ℹ Argument `x`: 420 in 22756 elements were out-of-bounds (see the GIGS conversion function documentation for bounds).
+wrote 22756 rows to /work/results-survey/r-gigs.csv

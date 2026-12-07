@@ -1,0 +1,1 @@
+{ "name": "verify-js-dhis2-expression-parser", "private": true, "type": "module", "dependencies": { "@dhis2/expression-parser": "1.7.0" } }

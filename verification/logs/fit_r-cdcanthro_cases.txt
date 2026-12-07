@@ -1,0 +1,49 @@
+## r-cdcanthro on cases  model: restrict=wfa,wfl,bmi age_round=half_even age_max=le1826 wl_select=wfl_only oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'val': 1, 'max': 1.123284571136196e-06, 'na_A': 6} tags={'age_half': 6, 'near_whz_+2': 1} ex=[('19922', 9.191821195054281, 9.19182007176971), ('22529', None, 1.61434800885871), ('22530', None, 1.61434800885871)]
+  haz: {'val': 3337, 'max': 3.052573600115238e-06, 'flip': 1, 'na_A': 6} tags={'grid': 2250, 'extreme': 203, 'switch': 128, 'wl_gridpt': 86, 'wl_midway': 86, 'wl_offgrid': 86} ex=[('3', 2.0942557448605377, 2.09425676659201), ('20', 1.616860404863204, 1.61686148132201), ('33', 3.00641708243471, 3.00641817727595)]
+  whz: {'val': 1476, 'max': 2.8833795155946973e-06, 'flip': 8, 'na_A': 44} tags={'grid': 1101, 'extreme': 93, 'switch': 53, 'wl_gridpt': 44, 'age_half': 33, 'survey_age': 32} ex=[('12', 4.71212602917925, 4.71212467360761), ('17', 9.71831948561202, 9.71832126001753), ('36', 2.3206900972224247, 2.32069153184186)]
+  baz: {'val': 104, 'max': 1.748446905480705e-06, 'na_A': 6} tags={'grid': 100, 'age_half': 6, 'extreme': 4} ex=[('297', 8.216179390277638, 8.21617820733582), ('327', 13.17758291119124, 13.1775839975352), ('401', 14.37287593483949, 14.3728746928312)]
+  hcz: {'val': 5556, 'max': 1.9891898679347264e-06, 'na_A': 6} tags={'grid': 4685, 'extreme': 338, 'survey_age': 142, 'age_half': 131, 'age_bound': 104, 'switch': 63} ex=[('7', -3.1280395158519667, -3.12804077980122), ('8', -0.8990330933395402, -0.899034168617374), ('10', 3.062373277202219, 3.06237203540152)]
+  acz: {'na_B': 19518} tags={'grid': 16811, 'extreme': 1179, 'survey_age': 458, 'age_half': 396, 'switch': 288, 'age_bound': 128} ex=[('1', 2.8466836713023906, None), ('2', 2.596372539369041, None), ('3', 5.620488837797321, None)]
+  tsz: {'na_B': 19520} tags={'grid': 16811, 'extreme': 1179, 'survey_age': 458, 'age_half': 396, 'switch': 288, 'age_bound': 128} ex=[('1', -8.674780812173145, None), ('2', 0.09751830561871869, None), ('3', 2.792796429815552, None)]
+  ssz: {'na_B': 19520} tags={'grid': 16811, 'extreme': 1179, 'survey_age': 458, 'age_half': 396, 'switch': 288, 'age_bound': 128} ex=[('1', 1.620170302067876, None), ('2', 2.5288871228460352, None), ('3', -3.2322727376901788, None)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=wfa,wfl,bmi]
+    whz: {'val': 6796, 'max': 11.363707853516244} tags={'grid': 5594, 'extreme': 476, 'age_half': 123, 'wl_midway': 115, 'wl_gridpt': 103, 'wl_offgrid': 90}
+    acz: {'val': 9012, 'max': 2.419507910215051} tags={'grid': 8582, 'extreme': 241, 'survey_age': 67, 'age_half': 50, 'switch': 46, 'oedema': 25}
+    tsz: {'val': 8995, 'max': 5.580360271867422} tags={'grid': 8559, 'extreme': 237, 'survey_age': 75, 'age_half': 60, 'oedema': 32, 'switch': 31}
+    ssz: {'val': 9027, 'max': 14.35093070270424} tags={'grid': 8585, 'extreme': 250, 'survey_age': 71, 'switch': 45, 'age_half': 44, 'oedema': 32}
+ [age_round=half_even]
+    waz: {'val': 135, 'max': 0.07193978947320123, 'flip': 3} tags={'age_half': 79, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+    haz: {'val': 135, 'max': 0.2219398131022463, 'flip': 5} tags={'age_half': 79, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+    baz: {'val': 135, 'max': 0.26233486759873914, 'flip': 7} tags={'age_half': 79, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+    hcz: {'val': 135, 'max': 0.06316808608479141, 'flip': 2} tags={'age_half': 79, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+    acz: {'na_B': 22, 'val': 109, 'max': 0.010554461974334767} tags={'age_half': 75, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+    tsz: {'na_B': 22, 'val': 109, 'max': 0.005214972075658242} tags={'age_half': 75, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+    ssz: {'na_B': 22, 'val': 109, 'max': 0.005189534112067573} tags={'age_half': 75, 'switch': 36, 'age_bound': 16, 'survey_age': 4}
+ [age_max=le1826]
+    waz: {'na_B': 411} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6}
+    haz: {'na_B': 414} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6, 'oedema': 3}
+    whz: {'na_B': 294} tags={'grid': 214, 'age_half': 45, 'age_bound': 30, 'survey_age': 5}
+    baz: {'na_B': 411} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6}
+    hcz: {'na_B': 414} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6, 'oedema': 3}
+    acz: {'na_B': 414} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6, 'oedema': 3}
+    tsz: {'na_B': 414} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6, 'oedema': 3}
+    ssz: {'na_B': 414} tags={'grid': 325, 'age_half': 48, 'age_bound': 32, 'survey_age': 6, 'oedema': 3}
+ [wl_select=wfl_only]
+    whz: {'na_B': 13506} tags={'grid': 9725, 'extreme': 891, 'wl_gridpt': 300, 'wl_midway': 300, 'wl_offgrid': 300, 'survey_age': 290}
+ [oedema=0]
+    waz: {'na_A': 120} tags={'oedema': 120}
+    whz: {'na_A': 120} tags={'oedema': 120}
+    baz: {'na_A': 120} tags={'oedema': 120}
+-- library vs WHO (total):
+  waz: {'na_B': 405, 'val': 134, 'max': 0.07194001374655068, 'flip': 3, 'na_A': 117}
+  haz: {'val': 3449, 'max': 0.22194065343961444, 'na_B': 408, 'flip': 6}
+  whz: {'na_B': 13462, 'val': 1509, 'max': 0.20024694265911203, 'flip': 12, 'na_A': 53}
+  baz: {'na_B': 405, 'val': 237, 'max': 0.26233488996829024, 'flip': 7, 'na_A': 117}
+  hcz: {'na_B': 408, 'val': 5646, 'max': 0.06316825631977496, 'flip': 2}
+  acz: {'na_B': 19954}
+  tsz: {'na_B': 19956}
+  ssz: {'na_B': 19956}

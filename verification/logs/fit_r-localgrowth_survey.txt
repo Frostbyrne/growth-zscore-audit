@@ -1,0 +1,31 @@
+## r-localgrowth on survey  model: restrict=none age_round=interp age_max=none wl_select=lg805 oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'val': 17669, 'max': 0.00015669580427513097, 'na_A': 420} tags={'survey': 18089} ex=[('1', -1.5786187456917793, -1.57863279553908), ('2', -0.32785445224898535, -0.327855752837059), ('3', -0.6315553070362956, -0.631551491427317)]
+  haz: {'val': 18763, 'max': 0.000351795002973887, 'na_A': 420} tags={'survey': 19183} ex=[('1', -0.7436756471210838, -0.743667201845403), ('2', 0.03618206847540076, 0.0361780346824975), ('3', -0.4112754695160305, -0.411269342263836)]
+  baz: {'val': 16977, 'max': 0.00015617106870191577, 'na_A': 420} tags={'survey': 17397} ex=[('1', -1.6202386848035857, -1.62023170757858), ('2', -0.5881376227006208, -0.588139197151938), ('3', -0.6008268498071722, -0.600828732818938)]
+  acz: {'na_B': 4006} tags={'survey': 4006} ex=[('18331', -1.736113407635693, None), ('18332', -2.5337566440397445, None), ('18333', -2.2289680241468375, None)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=none]
+    waz: {'val': 1667, 'max': 8.823100940721393} tags={'survey': 1667}
+    whz: {'val': 599, 'max': 7.449560090978739} tags={'survey': 599}
+    baz: {'val': 670, 'max': 9.375003905484832} tags={'survey': 670}
+    acz: {'val': 375, 'max': 37.08957799886403} tags={'survey': 375}
+ [age_round=interp]
+    waz: {'val': 20800, 'max': 0.0068775056942209645} tags={'survey': 20800}
+    haz: {'val': 20833, 'max': 0.11200304285009821, 'flip': 49} tags={'survey': 20833}
+    baz: {'val': 20713, 'max': 0.1322298587861117, 'flip': 29} tags={'survey': 20713}
+    acz: {'val': 3474, 'max': 0.0018810029577986942, 'flip': 1} tags={'survey': 3474}
+ [age_max=none]
+ [wl_select=lg805]
+    whz: {'val': 2483, 'max': 0.36781129889059727, 'flip': 135, 'na_A': 4} tags={'survey': 2487}
+ [oedema=0]
+    waz: {'na_A': 38} tags={'survey': 38}
+    whz: {'na_A': 35} tags={'survey': 35}
+    baz: {'na_A': 38} tags={'survey': 38}
+-- library vs WHO (total):
+  waz: {'val': 20897, 'max': 8.824104407052841, 'na_A': 458}
+  haz: {'val': 20833, 'max': 0.11198341027408976, 'flip': 49, 'na_A': 420}
+  whz: {'val': 2961, 'max': 7.449560090978743, 'flip': 135, 'na_A': 39}
+  baz: {'val': 20760, 'max': 9.378586060797527, 'flip': 29, 'na_A': 458}
+  acz: {'na_B': 4006}

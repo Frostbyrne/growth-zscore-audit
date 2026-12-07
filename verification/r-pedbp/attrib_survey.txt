@@ -1,0 +1,29 @@
+## r-pedbp survey tol=1e-06
+[RC1a NA age -> z at age 0]
+[RC1b NA length/height -> WFL z at 45 cm]
+   whz: extra=1
+[RC2 step lookup in age (floor)]
+   waz: val=11868 flip_exact=8 max=4.927
+   haz: val=11887 flip_exact=102 flip_both=87 max=0.2243
+   baz: val=11855 flip_exact=65 flip_both=60 max=9.3942
+[RC3 step lookup in length/height]
+[RC4 no restricted application]
+   waz: val=1667 flip_exact=4 max=8.8231
+   whz: val=599 max=7.4496
+   baz: val=670 flip_exact=2 flip_both=1 max=9.3942
+[RC5 no oedema handling]
+   waz: extra=38
+   whz: extra=35
+   baz: extra=38
+[RC6 1856<age<1856.5 haz/hcz NA]
+[ART age>1856 (WHO 2007 splice)]
+   waz: extra=420
+   baz: extra=420
+[EDGE measurement<=0]
+[RC2 subset: age exactly 730.5 d]
+   waz: val=719 max=0.9625
+   haz: val=722 flip_exact=74 flip_both=74 max=0.2243
+   baz: val=719 flip_exact=58 flip_both=57 max=0.6493
+[UNSUPPORTED acz/tsz/ssz]
+   acz: na_lib=4006
+[unattributed] {}

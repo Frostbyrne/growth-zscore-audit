@@ -1,0 +1,19 @@
+py-pygrowup-erknet on survey: per-cause impact vs exact WHO (cause alone; all others WHO-correct)
+  [model sanity, no causes] max|model-ref|=1.4e-12  NA-mismatch=0
+  reference prevalence: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  age_nearest_lo   haz: >0.05=722 flips=82 NA=0 extra=0 | baz: >0.05=719 flips=58 NA=0 extra=0
+                   prev: stunt=37.80% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  wl_01_nearest    no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  wl_fallback      no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  norestrict_wfa   waz: >0.05=925 flips=0 NA=0 extra=0
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=22.93% ow=1.48%
+  noadj            no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  nooedema         waz: >0.05=0 flips=0 NA=0 extra=38 | whz: >0.05=0 flips=0 NA=0 extra=35 | baz: >0.05=0 flips=0 NA=0 extra=38
+                   prev: stunt=37.66% gam=8.24% sam=1.96% uw=23.15% ow=1.48%
+  wl_ignores_age   no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  ALL              waz: >0.05=923 flips=0 NA=0 extra=38 | haz: >0.05=722 flips=82 NA=0 extra=0 | whz: >0.05=0 flips=0 NA=0 extra=35 | baz: >0.05=719 flips=58 NA=0 extra=38
+                   prev: stunt=37.80% gam=8.24% sam=1.96% uw=23.00% ow=1.48%

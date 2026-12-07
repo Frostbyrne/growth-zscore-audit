@@ -68,7 +68,8 @@ def main():
         exclude = set(sys.argv[sys.argv.index("--exclude") + 1].split(","))
     cases = load(cases_p)
     ref = load(ref_p)
-    ref2 = load(sys.argv[sys.argv.index("--ref2") + 1]) if "--ref2" in sys.argv else None
+    # Acceptable alternative WHO readings (2-dp rounding, anthro-compat, half-day-down ...).
+    alts = [load(p) for p in sys.argv[sys.argv.index("--alts") + 1].split(",")] if "--alts" in sys.argv else []
     ref_name = os.path.splitext(os.path.basename(ref_p))[0]
     out = {"reference": ref_name, "n_cases": len(cases), "impls": {}}
     for fn in sorted(os.listdir(res_dir)):
@@ -104,9 +105,11 @@ def main():
                 deltas.append(abs(d))
                 worst.append((abs(d), cid, rz, iz))
                 cr, ci = category(ind, rz), category(ind, iz)
-                if ref2 is not None:
-                    r2 = fnum(ref2.get(cid, {}).get(ind))
-                    if r2 is not None and category(ind, r2) != ci and cr != ci:
+                if alts:
+                    az = [rz] + [v for v in (fnum(a.get(cid, {}).get(ind)) for a in alts) if v is not None]
+                    acc = {category(ind, v) for v in az}
+                    # material: wrong category vs every acceptable reading AND > 0.01 z from all of them
+                    if ci not in acc and min(abs(iz - v) for v in az) > 0.01:
                         st["flip_vs_both"] += 1  # disagrees with exact AND 2dp-rounded WHO
                         if not c.get("tag", "").startswith("near_"):
                             st["flip_vs_both_untargeted"] += 1

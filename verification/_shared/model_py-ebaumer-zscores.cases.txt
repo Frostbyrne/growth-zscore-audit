@@ -1,0 +1,11 @@
+py-ebaumer-zscores on cases: per-cause impact vs exact WHO (cause alone; all others WHO-correct)
+  [model sanity, no causes] max|model-ref|=6.5e-11  NA-mismatch=0
+  age_month_int    waz: >0.05=14000 flips=560 NA=0 extra=28 | haz: >0.05=18738 flips=732 NA=0 extra=28
+  wl_05_lo         whz: >0.05=4248 flips=557 NA=0 extra=0
+  wl_norange       whz: >0.05=0 flips=0 NA=0 extra=1547
+  norestrict       waz: >0.05=8196 flips=0 NA=0 extra=0 | whz: >0.05=9649 flips=0 NA=0 extra=0
+  noadj            haz: >0.05=1052 flips=48 NA=0 extra=0 | whz: >0.05=937 flips=76 NA=36 extra=12
+  round2_up        waz: >0.05=0 flips=138 NA=0 extra=0 | haz: >0.05=0 flips=154 NA=0 extra=0 | whz: >0.05=0 flips=350 NA=0 extra=0
+  nooedema         waz: >0.05=0 flips=0 NA=0 extra=120 | whz: >0.05=0 flips=0 NA=0 extra=120
+  wl_ignores_age   whz: >0.05=0 flips=0 NA=0 extra=68
+  ALL              waz: >0.05=16473 flips=587 NA=0 extra=148 | haz: >0.05=18924 flips=756 NA=0 extra=28 | whz: >0.05=12091 flips=688 NA=0 extra=1743

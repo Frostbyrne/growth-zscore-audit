@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this audit, please cite it as below."
+title: "Growth Z-Score Audit: a differential audit of open-source WHO Child Growth Standards implementations"
+type: software
+authors:
+  - family-names: Byrne
+    given-names: James
+repository-code: "https://github.com/Frostbyrne/growth-zscore-audit"
+url: "https://frostbyrne.github.io/growth-zscore-audit/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-07"
+keywords:
+  - WHO Child Growth Standards
+  - anthropometry
+  - z-score
+  - malnutrition
+  - wasting
+  - stunting
+  - DHIS2
+  - differential testing
+  - global health

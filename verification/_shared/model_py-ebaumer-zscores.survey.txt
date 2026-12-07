@@ -1,0 +1,21 @@
+py-ebaumer-zscores on survey: per-cause impact vs exact WHO (cause alone; all others WHO-correct)
+  [model sanity, no causes] max|model-ref|=1.4e-12  NA-mismatch=0
+  reference prevalence: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  age_month_int    haz: >0.05=0 flips=17 NA=0 extra=0
+                   prev: stunt=37.67% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  wl_05_lo         whz: >0.05=2481 flips=166 NA=0 extra=0
+                   prev: stunt=37.66% gam=8.14% sam=1.97% uw=23.08% ow=1.50%
+  wl_norange       whz: >0.05=0 flips=0 NA=0 extra=174
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.49%
+  norestrict       waz: >0.05=925 flips=0 NA=0 extra=0 | whz: >0.05=307 flips=0 NA=0 extra=0
+                   prev: stunt=37.66% gam=8.14% sam=1.88% uw=22.93% ow=1.49%
+  noadj            no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  round2_up        waz: >0.05=0 flips=27 NA=0 extra=0 | haz: >0.05=0 flips=44 NA=0 extra=0 | whz: >0.05=0 flips=38 NA=0 extra=0
+                   prev: stunt=37.55% gam=8.14% sam=1.94% uw=22.99% ow=1.47%
+  nooedema         waz: >0.05=0 flips=0 NA=0 extra=38 | whz: >0.05=0 flips=0 NA=0 extra=35
+                   prev: stunt=37.66% gam=8.24% sam=1.96% uw=23.15% ow=1.48%
+  wl_ignores_age   no effect
+                   prev: stunt=37.66% gam=8.20% sam=1.95% uw=23.08% ow=1.48%
+  ALL              waz: >0.05=918 flips=34 NA=0 extra=38 | haz: >0.05=0 flips=48 NA=0 extra=0 | whz: >0.05=2978 flips=183 NA=0 extra=632
+                   prev: stunt=37.54% gam=8.07% sam=1.88% uw=22.87% ow=1.59%

@@ -1,0 +1,18 @@
+## r-gigs survey tol=1e-06
+[I1 linear interpolation of LMS between days (ages not in 730-731)]
+   waz: val=20081 max=0.0069
+   haz: val=20111 flip_exact=17 flip_both=8 max=0.014
+   baz: val=19994 flip_exact=3 flip_both=2 max=0.0014
+   acz: val=3119 flip_exact=1 max=0.0019
+[I2 interpolation across the 730/731 length->height step (730<age<731)]
+   waz: val=719 max=0.0026
+   haz: val=722 flip_exact=32 flip_both=32 max=0.112
+   baz: val=719 flip_exact=26 flip_both=25 max=0.1322
+   acz: val=355 max=0.0011
+[I3 no oedema handling]
+   waz: extra=38
+   whz: extra=35
+   baz: extra=38
+[ART whz for age>1856 (age-free WFL/WFH call)]
+[EDGE measurement<=0 accepted]
+[unattributed] {}

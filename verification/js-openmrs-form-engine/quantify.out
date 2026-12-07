@@ -1,0 +1,88 @@
+===== cases.csv
+-- whz
+      372  NA: age >= 5 completed years (dayjs) but <= 1856 d
+       14  NA: height < 45 cm before +0.7 adj
+     2200  NA: height > 110 cm (WFL range used for 2-5 y)
+      244  NA: other
+    20571  both
+       42  extra: WFL value where WHO WFH is undefined (<65 cm) or age>1856
+      108  extra: oedema ignored (no oedema input)
+        8  extra: other
+     1192  label != floor(WHO z): RC2 WFL table at raw height for >=731 d
+        6  label != floor(WHO z): RC3 2-decimal height rounded to 0.1 cm row
+       81  label != floor(WHO z): RC4 no +0.7 cm for standing <731 d
+       92  label != floor(WHO z): table 3-dp SD rounding / boundary
+    19200  label == floor(WHO z) (RC1 only)
+   classification changes (typical thresholds <-3,<-2,>2,>3 applied to returned value):
+     1624  RC1 floor label vs threshold: WHO (2,3] -> lib normal
+     1437  RC1 floor label vs threshold: WHO >3 -> lib (2,3]
+      168  RC2 WFL table at raw height for >=731 d: WHO <-3 -> lib [-3,-2)
+      159  RC2 WFL table at raw height for >=731 d: WHO [-3,-2) -> lib normal
+       12  table 3-dp SD rounding / boundary: WHO [-3,-2) -> lib normal
+        8  RC4 no +0.7 cm for standing <731 d: WHO [-3,-2) -> lib normal
+        8  table 3-dp SD rounding / boundary: WHO <-3 -> lib [-3,-2)
+        6  table 3-dp SD rounding / boundary: WHO (2,3] -> lib normal
+        5  table 3-dp SD rounding / boundary: WHO [-3,-2) -> lib <-3
+        3  RC4 no +0.7 cm for standing <731 d: WHO <-3 -> lib [-3,-2)
+        3  table 3-dp SD rounding / boundary: WHO >3 -> lib normal
+        2  table 3-dp SD rounding / boundary: WHO normal -> lib [-3,-2)
+        2  RC3 2-decimal height rounded to 0.1 cm row: WHO >3 -> lib (2,3]
+-- haz
+    25166  both
+       78  extra: other
+      156  label != floor(WHO z): RC4 no +-0.7 cm length/height adjustment
+       39  label != floor(WHO z): RC5 floor(age) vs round-half-up day
+       91  label != floor(WHO z): table 3-dp SD rounding / boundary
+    24880  label == floor(WHO z) (RC1 only)
+   classification changes (typical thresholds <-3,<-2,>2,>3 applied to returned value):
+       19  table 3-dp SD rounding / boundary: WHO <-3 -> lib [-3,-2)
+       19  table 3-dp SD rounding / boundary: WHO [-3,-2) -> lib normal
+       15  RC4 no +-0.7 cm length/height adjustment: WHO [-3,-2) -> lib <-3
+       14  RC4 no +-0.7 cm length/height adjustment: WHO normal -> lib [-3,-2)
+       12  RC4 no +-0.7 cm length/height adjustment: WHO [-3,-2) -> lib normal
+        5  RC4 no +-0.7 cm length/height adjustment: WHO <-3 -> lib [-3,-2)
+        4  table 3-dp SD rounding / boundary: WHO normal -> lib [-3,-2)
+        4  RC5 floor(age) vs round-half-up day: WHO normal -> lib [-3,-2)
+        3  RC5 floor(age) vs round-half-up day: WHO <-3 -> lib [-3,-2)
+        1  RC5 floor(age) vs round-half-up day: WHO [-3,-2) -> lib <-3
+===== survey.csv
+-- whz
+      160  NA: height > 110 cm (WFL range used for 2-5 y)
+    21963  both
+        4  extra: WFL value where WHO WFH is undefined (<65 cm) or age>1856
+       35  extra: oedema ignored (no oedema input)
+     2293  label != floor(WHO z): RC2 WFL table at raw height for >=731 d
+        3  label != floor(WHO z): table 3-dp SD rounding / boundary
+    19667  label == floor(WHO z) (RC1 only)
+   classification changes (typical thresholds <-3,<-2,>2,>3 applied to returned value):
+      232  RC1 floor label vs threshold: WHO (2,3] -> lib normal
+      186  RC2 WFL table at raw height for >=731 d: WHO [-3,-2) -> lib normal
+       62  RC1 floor label vs threshold: WHO >3 -> lib (2,3]
+       34  RC2 WFL table at raw height for >=731 d: WHO <-3 -> lib [-3,-2)
+        1  table 3-dp SD rounding / boundary: WHO <-3 -> lib [-3,-2)
+-- haz
+    22335  both
+      420  extra: other
+      216  label != floor(WHO z): RC5 floor(age) vs round-half-up day
+    22119  label == floor(WHO z) (RC1 only)
+   classification changes (typical thresholds <-3,<-2,>2,>3 applied to returned value):
+       38  RC5 floor(age) vs round-half-up day: WHO normal -> lib [-3,-2)
+       36  RC5 floor(age) vs round-half-up day: WHO [-3,-2) -> lib <-3
+       18  RC5 floor(age) vs round-half-up day: WHO [-3,-2) -> lib normal
+       10  RC5 floor(age) vs round-half-up day: WHO <-3 -> lib [-3,-2)
+===== Ethiopia TSFP expression, cases/survey.csv: 2021 of 21963 children in a different category
+     1506  WHO risk -> form normal
+      232  WHO overweight -> form risk
+      186  WHO MAM -> form normal
+       62  WHO obese -> form overweight
+       35  WHO SAM -> form MAM
+===== Ethiopia TSFP expression, cases/cases.csv: 4925 of 20571 children in a different category
+     1624  WHO overweight -> form risk
+     1488  WHO risk -> form normal
+     1439  WHO obese -> form overweight
+      179  WHO SAM -> form MAM
+      179  WHO MAM -> form normal
+        6  WHO overweight -> form normal
+        5  WHO MAM -> form SAM
+        3  WHO obese -> form risk
+        2  WHO normal -> form MAM

@@ -1,0 +1,50 @@
+## r-agd on cases  model: restrict=none age_round=interp_y4 age_max=none oedema=0 out_round=3
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'val': 604, 'max': 0.09600000000000009, 'na_A': 128, 'flip': 2} tags={'grid': 418, 'age_bound': 96, 'extreme': 39, 'wl_gridpt': 30, 'wl_midway': 27, 'wl_offgrid': 27} ex=[('194', -6.162, -6.165), ('206', -1.483, -1.482), ('213', 5.131, 5.125)]
+  haz: {'na_A': 131} tags={'age_bound': 96, 'age_half': 18, 'grid': 9, 'missing': 4, 'extreme': 2, 'survey_age': 2} ex=[('4455', None, -0.361), ('6162', None, 3.6), ('6616', None, -4.857)]
+  baz: {'val': 78, 'max': 0.051000000000000156, 'na_A': 131} tags={'age_bound': 106, 'grid': 58, 'age_half': 30, 'extreme': 6, 'missing': 4, 'survey_age': 3} ex=[('213', 9.805, 9.819), ('461', 2.429, 2.427), ('532', 0.625, 0.626)]
+  hcz: {'na_A': 31} tags={'age_bound': 16, 'grid': 9, 'missing': 2, 'extreme': 2, 'survey_age': 2} ex=[('4455', None, -0.285), ('6162', None, 2.077), ('6616', None, 0.102)]
+  acz: {'na_B': 19902} tags={'grid': 17135, 'extreme': 1178, 'survey_age': 464, 'age_half': 432, 'switch': 288, 'age_bound': 144} ex=[('1', 2.847, None), ('2', 2.596, None), ('3', 5.621, None)]
+  tsz: {'na_B': 19904} tags={'grid': 17135, 'extreme': 1178, 'survey_age': 464, 'age_half': 432, 'switch': 288, 'age_bound': 144} ex=[('1', -8.675, None), ('2', 0.098, None), ('3', 2.793, None)]
+  ssz: {'na_B': 19904} tags={'grid': 17135, 'extreme': 1178, 'survey_age': 464, 'age_half': 432, 'switch': 288, 'age_bound': 144} ex=[('1', 1.62, None), ('2', 2.529, None), ('3', -3.232, None)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=none]
+    waz: {'val': 10163, 'max': 10.002960090892397} tags={'grid': 7907, 'extreme': 593, 'wl_edge': 304, 'wl_gridpt': 267, 'wl_offgrid': 263, 'wl_midway': 262}
+    whz: {'val': 11673, 'max': 16.557734622645107} tags={'grid': 9571, 'extreme': 819, 'wl_gridpt': 208, 'wl_midway': 204, 'wl_offgrid': 199, 'age_half': 181}
+    baz: {'val': 12844, 'max': 12.280001418690176} tags={'grid': 10591, 'extreme': 838, 'wl_midway': 231, 'wl_gridpt': 221, 'wl_offgrid': 196, 'age_half': 178}
+    acz: {'val': 9012, 'max': 2.419507910215051} tags={'grid': 8582, 'extreme': 241, 'survey_age': 67, 'age_half': 50, 'switch': 46, 'oedema': 25}
+    tsz: {'val': 8995, 'max': 5.580360271867422} tags={'grid': 8559, 'extreme': 237, 'survey_age': 75, 'age_half': 60, 'oedema': 32, 'switch': 31}
+    ssz: {'val': 9027, 'max': 14.35093070270424} tags={'grid': 8585, 'extreme': 250, 'survey_age': 71, 'switch': 45, 'age_half': 44, 'oedema': 32}
+ [age_round=interp_y4]
+    waz: {'val': 24699, 'max': 0.04624631974496962, 'na_B': 51, 'flip': 45} tags={'grid': 17796, 'extreme': 1487, 'wl_gridpt': 585, 'wl_offgrid': 584, 'wl_midway': 583, 'survey_age': 482}
+    haz: {'val': 24926, 'max': 0.11099551086347104, 'na_B': 51, 'flip': 49} tags={'grid': 17886, 'extreme': 1492, 'wl_gridpt': 586, 'wl_midway': 586, 'wl_offgrid': 586, 'survey_age': 482}
+    baz: {'val': 22421, 'max': 0.13428076543737788, 'na_B': 51, 'flip': 90} tags={'grid': 16473, 'extreme': 1358, 'wl_midway': 535, 'wl_gridpt': 533, 'wl_offgrid': 527, 'survey_age': 480}
+    hcz: {'val': 20560, 'max': 0.04712374257814034, 'na_B': 51} tags={'grid': 17582, 'extreme': 1208, 'survey_age': 482, 'age_half': 474, 'age_bound': 288, 'switch': 288}
+    acz: {'val': 19108, 'max': 0.007813946247148706, 'na_B': 52, 'flip': 1} tags={'grid': 16404, 'extreme': 1125, 'survey_age': 458, 'age_half': 450, 'switch': 288, 'age_bound': 176}
+    tsz: {'val': 17376, 'max': 0.003267825648009204, 'na_B': 52} tags={'grid': 14880, 'extreme': 989, 'survey_age': 454, 'age_half': 450, 'switch': 250, 'age_bound': 160}
+    ssz: {'val': 17451, 'max': 0.002884681206109685, 'na_B': 52} tags={'grid': 14931, 'extreme': 993, 'survey_age': 454, 'age_half': 450, 'switch': 265, 'age_bound': 160}
+ [age_max=none]
+    whz: {'na_A': 68} tags={'age_bound': 56, 'age_half': 12}
+ [oedema=0]
+    waz: {'na_A': 120} tags={'oedema': 120}
+    whz: {'na_A': 120} tags={'oedema': 120}
+    baz: {'na_A': 120} tags={'oedema': 120}
+ [out_round=3]
+    waz: {'val': 24856, 'max': 0.0004999972852139933, 'flip': 19} tags={'grid': 17976, 'extreme': 1499, 'wl_gridpt': 599, 'wl_midway': 599, 'wl_offgrid': 599, 'survey_age': 488}
+    haz: {'val': 24955, 'max': 0.0004999958744045796, 'flip': 27} tags={'grid': 17961, 'extreme': 1498, 'wl_gridpt': 600, 'wl_offgrid': 600, 'wl_midway': 597, 'survey_age': 485}
+    whz: {'val': 23113, 'max': 0.000499955806931851, 'flip': 61} tags={'grid': 16679, 'extreme': 1500, 'wl_offgrid': 600, 'wl_gridpt': 598, 'wl_midway': 598, 'survey_age': 481}
+    baz: {'val': 24357, 'max': 0.0004999890730141843, 'flip': 50} tags={'grid': 17969, 'extreme': 1496, 'wl_gridpt': 599, 'wl_midway': 598, 'wl_offgrid': 597, 'survey_age': 487}
+    hcz: {'val': 21002, 'max': 0.0004999702784358462, 'flip': 3} tags={'grid': 17953, 'extreme': 1228, 'survey_age': 486, 'age_half': 471, 'switch': 288, 'age_bound': 286}
+    acz: {'val': 19916, 'max': 0.0004999809184575987} tags={'grid': 17098, 'extreme': 1179, 'survey_age': 464, 'age_half': 450, 'switch': 288, 'age_bound': 176}
+    tsz: {'val': 19909, 'max': 0.0004999931137681379, 'flip': 4} tags={'grid': 17095, 'extreme': 1177, 'survey_age': 464, 'age_half': 448, 'switch': 288, 'age_bound': 174}
+    ssz: {'val': 19914, 'max': 0.0004999827345955055, 'flip': 2} tags={'grid': 17103, 'extreme': 1179, 'survey_age': 463, 'age_half': 447, 'switch': 287, 'age_bound': 174}
+-- library vs WHO (total):
+  waz: {'val': 13842, 'max': 10.002958527579391, 'flip': 4, 'na_A': 197}
+  haz: {'val': 7259, 'max': 0.1112712033820702, 'flip': 10, 'na_A': 80}
+  whz: {'val': 11568, 'max': 16.558118017237895, 'na_A': 188}
+  baz: {'val': 13973, 'max': 12.279827983926129, 'flip': 13, 'na_A': 200}
+  hcz: {'val': 4523, 'max': 0.046879905145773115, 'na_B': 22, 'na_A': 2}
+  acz: {'na_B': 19954}
+  tsz: {'na_B': 19956}
+  ssz: {'na_B': 19956}

@@ -1,0 +1,19 @@
+## r-gigs on survey  model: age_round=interp oedema=0
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [age_round=interp]
+    waz: {'val': 20800, 'max': 0.0068775056942209645} tags={'survey': 20800}
+    haz: {'val': 20833, 'max': 0.11200304285009821, 'flip': 49} tags={'survey': 20833}
+    baz: {'val': 20713, 'max': 0.1322298587861117, 'flip': 29} tags={'survey': 20713}
+    acz: {'val': 3474, 'max': 0.0018810029577986942, 'flip': 1} tags={'survey': 3474}
+ [oedema=0]
+    waz: {'na_A': 38} tags={'survey': 38}
+    whz: {'na_A': 35} tags={'survey': 35}
+    baz: {'na_A': 38} tags={'survey': 38}
+-- library vs WHO (total):
+  waz: {'val': 20800, 'max': 0.006877505694221853, 'na_A': 38}
+  haz: {'val': 20833, 'max': 0.1120030428500991, 'flip': 49}
+  whz: {'na_A': 35}
+  baz: {'val': 20713, 'max': 0.13222985878611482, 'flip': 29, 'na_A': 38}
+  acz: {'val': 3474, 'max': 0.0018810029577962517, 'flip': 1}

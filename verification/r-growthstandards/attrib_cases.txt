@@ -1,0 +1,41 @@
+## r-growthstandards cases tol=1e-06
+[G1 +-0.7 cm / table day test on unrounded age, inconsistent thresholds (730<age<731)]
+   haz: val=168 flip_exact=7 flip_both=7 max=0.34
+   baz: val=168 flip_exact=11 flip_both=11 max=0.1343
+[G2a linear interpolation of LMS between days (ages not in 730-731)]
+   waz: val=5996 flip_exact=2 flip_both=1 max=0.0584
+   haz: val=6029 flip_exact=2 flip_both=1 max=0.0535
+   baz: val=5962 flip_exact=1 max=0.0966
+   hcz: val=5942 max=0.0463 na_lib=22
+   acz: val=5589 flip_exact=1 flip_both=1 max=2.4195 na_lib=52
+   tsz: val=5554 max=5.5787 na_lib=52
+   ssz: val=5566 max=10.7807 na_lib=52
+[G2b interpolation across the 730/731 length->height step (730<age<731)]
+   waz: val=168 max=0.0031
+   haz: val=168 flip_exact=7 flip_both=7 max=0.34
+   baz: val=168 flip_exact=11 flip_both=11 max=0.1343
+   hcz: val=168 max=0.0021
+   acz: val=168 max=0.5867
+   tsz: val=168 max=0.1059
+   ssz: val=168 max=1.0079
+[G3 no restricted application for MUAC/TSF/SSF]
+   acz: val=9011 max=2.4195 na_lib=1
+   tsz: val=8994 max=5.5804 na_lib=1
+   ssz: val=9027 max=14.3509
+[G4 no oedema handling]
+   waz: extra=120
+   whz: extra=120
+   baz: extra=120
+[ART age>1856 (WHO 2007 splice / age-free WFH)]
+   waz: extra=76
+   haz: extra=76
+   whz: extra=68
+   baz: extra=76
+[EDGE measurement<=0]
+   waz: extra=2
+   haz: extra=4
+   whz: extra=2
+   baz: extra=2
+   hcz: extra=2
+   acz: extra=1
+[unattributed] {}

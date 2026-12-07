@@ -1,0 +1,35 @@
+## r-agd on survey  model: restrict=none age_round=interp_y4 age_max=none oedema=0 out_round=3
+engine vs reference (should be empty): {}
+-- library vs model (unexplained residue):
+  waz: {'val': 458, 'max': 0.02200000000000024, 'na_A': 420} tags={'survey': 878} ex=[('186', -1.583, -1.584), ('296', -1.929, -1.927), ('368', -2.264, -2.267)]
+  haz: {'na_A': 420} tags={'survey': 420} ex=[('22164', None, 6.359), ('22166', None, 9.539), ('22167', None, 8.269)]
+  baz: {'na_A': 420} tags={'survey': 420} ex=[('22164', None, 0.317), ('22166', None, 2.844), ('22167', None, 3.498)]
+  acz: {'na_B': 4006} tags={'survey': 4006} ex=[('18331', -1.736, None), ('18332', -2.534, None), ('18333', -2.229, None)]
+-- per-toggle impact (WHO vs WHO+toggle), na_B = toggle makes it NA, na_A = toggle adds a value:
+ [restrict=none]
+    waz: {'val': 1667, 'max': 8.823100940721393} tags={'survey': 1667}
+    whz: {'val': 599, 'max': 7.449560090978739} tags={'survey': 599}
+    baz: {'val': 670, 'max': 9.375003905484832} tags={'survey': 670}
+    acz: {'val': 375, 'max': 37.08957799886403} tags={'survey': 375}
+ [age_round=interp_y4]
+    waz: {'val': 21559, 'max': 0.006792547040214814} tags={'survey': 21559}
+    haz: {'val': 21594, 'max': 0.112003042850092, 'flip': 49} tags={'survey': 21594}
+    baz: {'val': 21470, 'max': 0.13222985878609972, 'flip': 29} tags={'survey': 21470}
+    acz: {'val': 3581, 'max': 0.0018577768045711096, 'flip': 1} tags={'survey': 3581}
+ [age_max=none]
+ [oedema=0]
+    waz: {'na_A': 38} tags={'survey': 38}
+    whz: {'na_A': 35} tags={'survey': 35}
+    baz: {'na_A': 38} tags={'survey': 38}
+ [out_round=3]
+    waz: {'val': 22241, 'max': 0.0004998268104492443, 'flip': 4} tags={'survey': 22241}
+    haz: {'val': 22304, 'max': 0.0004999722006104879, 'flip': 4} tags={'survey': 22304}
+    whz: {'val': 22060, 'max': 0.0004999376362495589, 'flip': 5} tags={'survey': 22060}
+    baz: {'val': 22244, 'max': 0.0004999854059041242, 'flip': 6} tags={'survey': 22244}
+    acz: {'val': 3996, 'max': 0.0004996212337189387, 'flip': 1} tags={'survey': 3996}
+-- library vs WHO (total):
+  waz: {'val': 16444, 'max': 8.824104459659841, 'na_A': 458}
+  haz: {'val': 18520, 'max': 0.11210121922783944, 'flip': 48, 'na_A': 420}
+  whz: {'val': 593, 'max': 7.449777650447544, 'na_A': 35}
+  baz: {'val': 6582, 'max': 9.378683581456027, 'flip': 27, 'na_A': 458}
+  acz: {'na_B': 4006}
