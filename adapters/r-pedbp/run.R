@@ -14,7 +14,7 @@ z <- function(f, q, x, label) safely(withCallingHandlers(
 # covers 0-61 months (length <24 mo, height after) and is what an under-5 user
 # would call; "height_for_age" (WHO source) only starts at 61 months.
 lh  <- who_adjust_lenhei(d$lenhei_cm, d$age_days, d$measure)
-bmi <- d$weight_kg / (lh / 100)^2
+bmi <- ifelse(lh > 0, d$weight_kg / (lh / 100)^2, NA_real_)  # no BMI from a length <= 0 (the library never sees it)
 len_tab <- use_length_table(d$age_days, d$measure, lh)
 w_len <- z(z_weight_for_length, d$weight_kg, lh, "wfl")
 w_hei <- z(z_weight_for_height, d$weight_kg, lh, "wfh")

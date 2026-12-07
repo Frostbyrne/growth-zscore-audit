@@ -54,9 +54,9 @@ def main(inp, outp):
         hc = None if blank(r["headc_cm"]) else r["headc_cm"].strip()
         meas = r["measure"].strip().lower()
 
-        # WFL vs WFH: the caller must pick. WHO rule by age (<731 d -> length table).
+        # WFL vs WFH: the caller must pick. WHO rule by age: < 24 months (= rounded day < 731) -> length table.
         if age_days is not None:
-            wl_ind = "wfl" if age_days < 731 else "wfh"
+            wl_ind = "wfl" if age_days / 30.4375 < 24 else "wfh"  # < 24 months == WHO rounded day < 731 (730.5 d -> height)
         elif meas in ("l", "h"):
             wl_ind = "wfl" if meas == "l" else "wfh"
         else:

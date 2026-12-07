@@ -1,0 +1,15 @@
+## r-anthro survey tol=0.0051
+[A1 NA at age >= 60.0 months (age_days/30.4375 >= 60)]
+   waz: na_lib=170
+   haz: na_lib=173
+   baz: na_lib=170
+   acz: na_lib=173
+[A2 standing height < 9 months: no +0.7 cm]
+[A3 trunc(lenhei*10+1) interpolation bracket]
+[A4 weight 0 / length <= 0 accepted in WFL/BMI]
+[R  2-dp output rounding (WHO software convention)]
+   waz: na_lib=170
+   haz: na_lib=173
+   baz: na_lib=170
+   acz: na_lib=173
+[unattributed] {}

@@ -11,8 +11,8 @@ fractional.
 ```js
 new Observation(SexSpecification.Male, { ageInDays: 19.9297 }).weightForAge(4.6)   // "1.08"; WHO (day 20): 1.00
 ```
-On a 22,756-child survey, rounding instead of flooring changes the classification of 71 children for stunting, 15 for
-underweight and 21 for wasting (after fixing the `recumbent` default, which we report separately). *Fix:*
+On a 22,756-child survey, rounding instead of flooring changes the classification of 71 children for stunting and 15 for
+underweight (after fixing the `recumbent` default, which we report separately). *Fix:*
 `Math.floor(t.toNumber() + 0.5)` (and use the same rounded value for the length/height switch).
 
 **2. `weightForLength` / `weightForHeight` throw for lengths with a second decimal.** The lookup uses the length as

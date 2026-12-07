@@ -9,7 +9,7 @@
 ## Input mapping
 - `data.frame(sex=1/2, agedays=age_days, wt, lenhei, headc)` → `who_z(df, agedays=agedays, wt=wt, lenhei=lenhei, headc=headc)`.
 - BMI is left for the library to compute.
-- **No measure parameter.** The docs say lenhei must be length at ≤ 730 d and height after, so lenhei is pre-adjusted ±0.7 per the WHO convention. Blank measure → none.
+- **No measure parameter.** The docs say lenhei must be length at ≤ 730 d and height after, so lenhei is pre-adjusted ±0.7 per the WHO convention. Blank measure → none. The 731-day test uses `round(age_days)`, the same day that `who_z()` itself uses after rounding (R `round()`, half to even). This keeps a length-adjusted value from reaching a height table, or the reverse, at x.5 days (2026-12-07; it changed 31 cases.csv rows, all at 730.5 d, and no survey rows).
 - The adapter checks that row order is preserved.
 
 ## Indicators

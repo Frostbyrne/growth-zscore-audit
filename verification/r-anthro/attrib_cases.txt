@@ -1,0 +1,29 @@
+## r-anthro cases tol=0.0051
+[A1 NA at age >= 60.0 months (age_days/30.4375 >= 60)]
+   waz: na_lib=453
+   haz: na_lib=456
+   whz: na_lib=335
+   baz: na_lib=453
+   hcz: na_lib=456
+   acz: na_lib=456
+   tsz: na_lib=456
+   ssz: na_lib=456
+[A2 standing height < 9 months: no +0.7 cm]
+   haz: val=175 flip_exact=14 flip_both=14 max=0.3754
+   whz: val=169 flip_exact=21 flip_both=20 max=1.0561 na_lib=2
+   baz: val=175 flip_exact=17 flip_both=17 max=0.8829
+[A3 trunc(lenhei*10+1) interpolation bracket]
+   whz: val=2 max=0.0251 na_lib=1
+[A4 weight 0 / length <= 0 accepted in WFL/BMI]
+   whz: extra=2
+   baz: extra=2
+[R  2-dp output rounding (WHO software convention)]
+   waz: na_lib=453
+   haz: na_lib=456 flip_exact=14 flip_both=14 val=175 max=0.3754
+   whz: na_lib=337 flip_exact=21 flip_both=20 val=171 max=1.0561
+   baz: na_lib=453 flip_exact=17 flip_both=17 val=175 max=0.8829
+   hcz: na_lib=456
+   acz: na_lib=456
+   tsz: na_lib=456
+   ssz: na_lib=456
+[unattributed] {}

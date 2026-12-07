@@ -36,6 +36,7 @@ waz, haz, baz, hcz. **Not supported / unreachable:** whz, acz, tsz, ssz.
 ## Quirks observed in the code
 
 - **Float arithmetic, no rounding.**
+- **Most non-integer ages crash**: e.g. `F.zscore('weight', 9.5, 'M', age_days=365.25)` raises `ValueError('Expect x to be a 1D strictly increasing sequence.')` from its interpolation step, while 365, 365.0 and 400.5 work. On survey.csv (ages = months × 30.4375) this blanked waz/haz/baz for 21,180 of 22,756 rows. Root cause not traced; integer-day cases are unaffected.
 - **No restricted LMS (±3 SD rule)** for any indicator.
 - **L == 0 branch is wrong**: uses `(value/M − 1)/S` instead of `ln(value/M)/S` (only matters if a table row has L exactly 0).
 - **Ages 1827–1856 d fail**: `get_keys` switches to the 5–19 y "growth" table for age_days > 5×365.25 = 1826.25, but that table starts at day 1857 (the WHO 2006 rows 1827–1856 are filed under "child_growth"/age group "5-10" and never selected) → `NoReferenceDataException`; head circumference raises `ValueError("No reference ... after 5 years")`.
@@ -52,7 +53,7 @@ stderr of `run.sh` (exception counts per indicator; `wall`/`user` seconds from /
 
 cases.csv (26,122 rows) → results/py-pygrowthstandards.csv:
 ```
-STILL RUNNING at hand-off (started 2026-12-06 ~23:00; ~20 CPU-min used by 00:10).
+RESTARTED 2026-12-07 (detached with setsid/nohup): the first run was killed by a task time limit before finishing.
 Command (from the repo root):
   adapters/py-pygrowthstandards/run.sh cases/cases.csv results/py-pygrowthstandards.csv
 stderr was redirected to /tmp/ga-cases-pygrowthstandards.log.
@@ -60,7 +61,14 @@ stderr was redirected to /tmp/ga-cases-pygrowthstandards.log.
 
 survey.csv (22,756 rows) → results-survey/py-pygrowthstandards.csv:
 ```
-STILL RUNNING at hand-off (started 2026-12-06 22:25; ~26 CPU-min used by 00:10).
-Command: adapters/py-pygrowthstandards/run.sh cases/survey.csv results-survey/py-pygrowthstandards.csv
-stderr → /tmp/ga-survey-pygrowthstandards.log
+pygrowthstandards: 22756 rows -> /home/frost/growth-audit/results-survey/py-pygrowthstandards.csv
+  exception baz NoReferenceDataException: 13
+  exception baz ValueError: 21180
+  exception haz NoReferenceDataException: 13
+  exception haz ValueError: 21180
+  exception waz NoReferenceDataException: 13
+  exception waz ValueError: 21181
+  exception whz InvalidChoicesError: 22335
+  exception whz ValueError: 420
+pygrowthstandards wall=6565.57 user=1644.61
 ```

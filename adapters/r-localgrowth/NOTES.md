@@ -13,6 +13,8 @@
 - **No measure parameter.** lenhei is pre-adjusted ±0.7 per the WHO convention (none when measure is blank).
 - BMI from the adjusted lenhei.
 - Documented defaults kept: `method="fmm"` (cubic spline interpolation of L/M/S), `rule=1`.
+- The 731-day test for the ±0.7 cm adjustment uses the age rounded half-up to a whole day (WHO rule; `who_day()` in r-common). Before 2026-12-07 they used the raw decimal age, which differed from WHO only for measured children at 730.5 d (no survey rows, 59 cases rows): an adapter artefact, now fixed. The library chooses WFL/WFH itself (80.5 cm junction).
+- BMI is computed by the adapter, so it is set to NA when the (adjusted) length is ≤ 0. Earlier, the adapter's own arithmetic turned length 0 / −75 into BMI = Inf / a positive value.
 
 ## Indicators
 waz, haz, whz, baz. Not supported: hcz, acz, tsz, ssz.

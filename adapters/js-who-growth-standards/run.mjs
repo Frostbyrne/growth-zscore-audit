@@ -21,8 +21,11 @@ for (const r of rows) {
       if (w !== null && h !== null) baz = z(() => bmiForAge(bmi(w, h), inpt));
     }
     if (w !== null && h !== null) {
-      // README: weightForLength "under 2 years, measured lying down", weightForHeight "2 years and over, measured standing"
-      const useL = r.measure === 'l' || (r.measure === '' && (days !== null ? days < 731 : h < 87));
+      // README: weightForLength "under 2 years, measured lying down", weightForHeight "2 years and over, measured standing".
+      // Age decides when known ("2 years" = day 731 after rounding the age to a whole day, half up, as WHO does);
+      // age unknown -> measure; both unknown -> 87 cm rule (WHO). [verification 2026-12: was measure-first and
+      // unrounded age, which routed 730.5 d (= 24.0 months) to weightForLength — an adapter artefact.]
+      const useL = days !== null ? Math.floor(days + 0.5) < 731 : (r.measure === 'l' || (r.measure === '' && h < 87));
       whz = z(() => useL ? weightForLength(w, h, sex) : weightForHeight(w, h, sex));
     }
   }

@@ -20,7 +20,7 @@
 |---|---|
 | age | `age_in_days=age_days` passed raw (float). The library does `int(age_in_days)` → **decimal ages are truncated (floored)** to whole days. |
 | measure | `lhfa(h, recumbent=True)` for `l`, `recumbent=False` for `h`. **Blank measure → we call `lhfa(h)` with the library default `recumbent=False`, i.e. the library assumes a standing height and, for t < 730 days, adds +0.7 cm** (`auto_adjust=True` default). For t ≥ 730 and recumbent it subtracts 0.7. |
-| WFL vs WFH | Caller picks. We use the WHO age rule (`age_days < 731` → `wfl`, else `wfh`); age blank → measure, then lenhei < 87. Height passed raw: **wfl/wfh do no ±0.7 adjustment**. wfl accepts 45–110, wfh 65–120 (after rounding height to 0.1 cm, ROUND_HALF_EVEN) — no cross-over to the other table. |
+| WFL vs WFH | Caller picks. We use the WHO age rule on the age rounded to the nearest day, halves up (`floor(age_days+0.5) < 731` → `wfl`, else `wfh`; *changed 2026-12-07 in verification: previously the unrounded age was used, which sent 730.5 d to WFL*); age blank → measure, then lenhei < 87. Height passed raw: **wfl/wfh do no ±0.7 adjustment**. wfl accepts 45–110, wfh 65–120 (after rounding height to 0.1 cm, ROUND_HALF_EVEN) — no cross-over to the other table. |
 | BMI | not computed by the library (README: "BMI must be calculated separately"); we pass `Decimal(w)/(Decimal(h)/100)^2` with raw (unadjusted) lenhei. |
 | oedema | not supported — ignored. |
 | muac (cm), tsf, ssf (mm) | passed directly. |

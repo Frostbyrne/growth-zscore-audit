@@ -13,12 +13,13 @@
 # WHO: Anthro manual s3.3.2 table p.12 (age < 24 mo -> length table, >= 24 mo -> height table);
 #      87 cm rule only for unknown age: Anthro manual s1.1 p.1 and s3.2.3 p.9; igrowup SAS l.370-375.
 # Expected (reference):
-#   who1.py sex=1 age_days=1100 weight_kg=9 lenhei_cm=80  -> whz -2.0034333677101559 (-2.00; MAM, < -2)
+#   who1.py sex=1 age_days=1100 weight_kg=8.9 lenhei_cm=80 -> whz -2.1462463761727394 (-2.15; MAM)
+#   who1.py sex=1 age_days=1100 weight_kg=9 lenhei_cm=80  -> whz -2.0034333677101559 (-2.00 at 2 dp)
 #   who1.py sex=1 age_days=600  weight_kg=12 lenhei_cm=88 -> whz -0.24404516405633047 (-0.24)
 stopifnot(packageVersion("zscorer") == "0.3.1")
 library(zscorer)
-d <- data.frame(sex = c(1, 1), age = c(1100, 600), weight = c(9, 12), height = c(80, 88))
+d <- data.frame(sex = c(1, 1, 1), age = c(1100, 1100, 600), weight = c(8.9, 9, 12), height = c(80, 80, 88))
 invisible(capture.output(r <- addWGSR(data = d, sex = "sex", firstPart = "weight",
                                       secondPart = "height", index = "wfh")))
-r$who <- c(-2.00, -0.24)
+r$who <- c(-2.15, -2.00, -0.24)
 print(r)

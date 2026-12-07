@@ -12,7 +12,7 @@
 - **haz:** the library takes measure through y_var: "lencm" (measured lying), "htcm" (measured standing) or "lenhtcm" (unknown). It applies the ±0.7 switch at 730/731 itself. Raw lenhei is passed.
 - **Blank measure → "lenhtcm"**: length table < 731 d, height table ≥ 731 d, no adjustment.
 - **whz:** `who_value2zscore(x=lenhei, y=weight, x_var="lencm"|"htcm", y_var="wtkg")`. The table is chosen by age (< 731 → wtkg_lencm, 45–110; else wtkg_htcm, 65–120). The library does no measure handling for these, so lenhei is pre-adjusted ±0.7 (none when measure is blank).
-- BMI = weight / (adjusted lenhei)^2.
+- BMI = weight / (adjusted lenhei)^2; NA when lenhei <= 0.
 
 ## Indicators
 All 8.
@@ -24,3 +24,6 @@ All 8.
 - Values differ from anthro/cdcanthro/childsds by about 1e-7 (e.g. waz −0.639588285 vs −0.639588404). The library is exact for its own table (L 0.0913, M 8.9109, S 0.10881 at day 275 M), so the other packages must carry slightly different LMS digits. Worth checking against the reference.
 - Prints an "outside the range of the standard" message for out-of-range x (suppressed).
 - No oedema handling.
+
+## Verification
+See `verification/r-growthstandards/`. Note: for y_var "lenhtcm" at 730 < age < 731 the library itself subtracts 0.7 cm (inconsistent day thresholds), see ISSUE_1 there.

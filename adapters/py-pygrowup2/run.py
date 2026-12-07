@@ -67,7 +67,8 @@ def main(inp, outp):
         obs = obs_holder["o"]
 
         if age_days is not None:
-            wl_ind = "wfl" if age_days < 731 else "wfh"
+            # WHO rule on the age rounded to the nearest day, halves up (730.5 d -> day 731 -> WFH)
+            wl_ind = "wfl" if math.floor(age_days + 0.5) < 731 else "wfh"
         elif meas in ("l", "h"):
             wl_ind = "wfl" if meas == "l" else "wfh"
         else:

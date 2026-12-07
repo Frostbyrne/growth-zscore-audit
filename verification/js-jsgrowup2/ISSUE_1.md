@@ -6,7 +6,7 @@ Hi, and thanks for jsgrowup2. While cross-checking WHO growth-standard implement
 found that since 1.0.7 the default of `lengthOrHeightForAge(measurement, recumbent = false)` changes the result of
 the most common call.
 
-**Version:** jsgrowup2 1.0.8 (npm), Node 22.
+**Version:** jsgrowup2 1.0.8 (npm), Node v22.23.4.
 
 **What happens:** if the caller leaves out `recumbent`, the child is treated as having been measured standing, and
 0.7 cm is added for every age < 731 days. The package's demo (`src/demo.ts`) calls it this way:

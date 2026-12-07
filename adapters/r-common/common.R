@@ -47,10 +47,17 @@ write_results <- function(res, path) {
 }
 
 # WHO length/height convention for libraries that have NO measure parameter:
-# <731 days the standard is recumbent length, >=731 days standing height.
+# <731 days (rounded) the standard is recumbent length, >=731 days standing height.
 # A standing height before 731 d gets +0.7 cm, a recumbent length from 731 d
 # gets -0.7 cm. Blank measure or blank age -> value passed through unchanged.
+# The 731-day test uses the age rounded to a whole day, halves up (WHO Anthro manual 3.2.1:
+# 730.5 d "will derive 731 days"; reference/RULES.md R2/R5). Testing the raw decimal age
+# (an earlier version of this file did) sends 730.5 d -- exactly 24.0 months, 722 survey
+# rows -- to the length side, which is the adapter's error, not the library's.
+who_day <- function(age_days) floor(age_days + 0.5)
+
 who_adjust_lenhei <- function(lenhei, age_days, measure) {
+  age_days <- who_day(age_days)
   adj <- lenhei
   i <- !is.na(age_days) & !is.na(measure) & age_days < 731 & measure == "h"
   adj[i] <- adj[i] + 0.7
@@ -63,6 +70,7 @@ who_adjust_lenhei <- function(lenhei, age_days, measure) {
 # makes the caller pick: by age (<731 d -> length table); if age is missing,
 # by measure; if both missing, by lenhei < 87 cm (the WHO Anthro convention).
 use_length_table <- function(age_days, measure, lenhei) {
+  age_days <- who_day(age_days)
   ifelse(!is.na(age_days), age_days < 731,
          ifelse(!is.na(measure), measure == "l", lenhei < 87))
 }

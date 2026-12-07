@@ -18,7 +18,7 @@ haz <- wz(d$age_days, d$lenhei_cm, "agedays", yv, "haz")
 lh <- who_adjust_lenhei(d$lenhei_cm, d$age_days, d$measure)
 xv <- ifelse(use_length_table(d$age_days, d$measure, lh) %in% FALSE, "htcm", "lencm")
 whz <- wz(lh, d$weight_kg, xv, "wtkg", "whz")
-bmi <- d$weight_kg / (lh / 100)^2
+bmi <- ifelse(lh > 0, d$weight_kg / (lh / 100)^2, NA_real_)  # no BMI from a length <= 0 (the library never sees it)
 
 res <- data.frame(id = d$id,
   waz = wz(d$age_days, d$weight_kg, "agedays", "wtkg", "waz"),

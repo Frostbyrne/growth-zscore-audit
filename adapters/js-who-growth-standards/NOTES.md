@@ -8,9 +8,11 @@
 `weightForAge(w, {sex, ageDays})`, `heightForAge(h, …)`, `headCircumferenceForAge(hc, …)`, `bmiForAge(bmi(w,h), …)`,
 `weightForLength(w, l, sex)` / `weightForHeight(w, h, sex)`; we read `.zScore` (full double precision).
 - sex 1→'male', 2→'female'; ageDays = age_days as given (decimal allowed; library interpolates LMS linearly between days).
-- whz: measure l → weightForLength, h → weightForHeight. **Blank measure**: library has no default (README: "Use
-  weightForLength and weightForHeight accordingly" — under 2 y lying down, ≥ 2 y standing), so we pick by age
-  (< 731 d → length); age unknown → lenhei < 87 → length.
+- whz: README pairs `weightForLength` with "under 2 years, measured lying down" and `weightForHeight` with "2 years and
+  over, measured standing"; the library has no default. **Age decides when known** (age rounded half-up to a whole day,
+  < 731 → weightForLength, i.e. "2 years" = 24.0 months = 730.5 d → height, as WHO); age unknown → measure; both unknown →
+  WHO 87 cm rule. (Changed 2026-12-07 in verification: the previous measure-first / unrounded-age rule sent 730.5 d to
+  weightForLength — an adapter artefact that caused 21 GAM / 4 SAM survey flips.)
 - haz: `heightForAge` has **no measure argument and no ±0.7 cm adjustment** — raw lenhei is compared to the WHO
   combined table (length < 731 d, height ≥ 731 d).
 - BMI: library's own `bmi(w, h)` with raw lenhei.

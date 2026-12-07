@@ -11,7 +11,7 @@
 - Acronyms: wfa, lhfa, wfl, wfh, bfa, hcfa, acfa, tsfa, ssfa.
 - **No measure parameter.** lenhei is pre-adjusted ±0.7 per the WHO convention. Blank measure → no adjustment.
 - wfl (< 731 d) vs wfh (≥ 731 d) is chosen by age, the same rule gigs uses internally in `gigs_wlz()`.
-- BMI from the adjusted lenhei.
+- BMI from the adjusted lenhei; NA when lenhei <= 0 (the library never sees the length, so the adapter must not invent a BMI from it).
 - `value2zscore` was used rather than `gigs_waz()/gigs_wlz()`, because those require gestational age and switch to INTERGROWTH-21st near birth.
 
 ## Indicators
@@ -22,3 +22,6 @@ All 8.
 - Restricted application beyond ±3 for wfa, wfl, wfh, bfa, acfa, tsfa and ssfa. None for lhfa or hcfa.
 - Out-of-bounds x (age > 1856, lenhei outside 45–110 / 65–120) → NA with a warning (logged).
 - No oedema handling.
+
+## Verification
+See `verification/r-gigs/` (root causes, repros, issue draft). The WFL/WFH choice and the ±0.7 cm test use the rounded day (WHO), via common.R.

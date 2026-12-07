@@ -11,7 +11,7 @@
 - haz: measure l → `recumbent=true`, h → `recumbent=false`; **blank measure → we omit the argument, so the library default
   `recumbent=false` (standing) applies** → children < 731 days with blank measure get +0.7 cm added.
 - whz: library has no automatic choice; its JSDoc gives weightForLength "birth to 2 years" and weightForHeight "2 to 5 years".
-  Age known → by age (< 731 d → weightForLength, else weightForHeight, regardless of `measure`); age unknown → measure
+  Age known → by age (age rounded half-up < 731 d → weightForLength, else weightForHeight, regardless of `measure`); age unknown → measure
   (l → length, h → height), blank → WHO 87 cm rule (< 87 → length). The raw measurement is passed (no ±0.7 cm).
   *Changed 2026-12-07 (verification):* the first version chose the table from `measure` when it was given and always
   used WFL when age was unknown and measure blank. That doesn't match the library's documented age ranges, so it

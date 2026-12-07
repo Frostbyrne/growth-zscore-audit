@@ -15,8 +15,8 @@ o.t                                    # 730  (WHO: 731)
 o.lhfa(Decimal("82.0"), recumbent=False)   # -1.90 ; WHO (day 731, height table): -1.68
 Observation(sex=Observation.MALE, age_in_days=19.9297).wfa(Decimal("4.6"))   # 1.08 ; WHO (day 20): 1.00
 ```
-For our 22,756-child survey, rounding instead of truncating changes the stunting status of 116 children,
-underweight 15, wasting 21. *Fix:* `self.t = int(Decimal(str(age_in_days)).to_integral_value(ROUND_HALF_UP))`.
+For our 22,756-child survey, rounding instead of truncating changes the stunting status of 116 children
+(83 of them recorded at exactly 24 months) and the underweight status of 15. *Fix:* `self.t = int(Decimal(str(age_in_days)).to_integral_value(ROUND_HALF_UP))`.
 (`age_in_months` has the same issue at L64.)
 
 **2. The 0.7 cm adjustment switches at day 730, but the length table runs through day 730** (L384/L386,

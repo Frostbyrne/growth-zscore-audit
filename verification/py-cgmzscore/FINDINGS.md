@@ -4,8 +4,11 @@ Library: **cgmzscore 3.3.1** (PyPI, 2024-04-02; author Prajwal Kumar Singh; GPL-
 The only public repo, https://github.com/prajurock/cgmzscore (last push 2020-09-18, not archived, 0 issues, 0 stars),
 holds the old 1.x code (`Calculator` class, monthly ages); the 3.x code (`cgmzscore.src.main`, daily tables) is
 published only as the PyPI wheel, so source links below point to the wheel via PyPI Inspector. Reach: PyPI
-**701 downloads/last month**, ~2,440 in the last 180 days (pypistats.org, 2026-12-07). Independent code base
-(**not** pygrowup-derived); the name refers to the Child Growth Monitor (CGM) app.
+**701 downloads/last month**, ~2,440 in the last 180 days (pypistats.org, 2026-12-07). Lineage: the code follows
+pygrowup's design (Decimal arithmetic, `quantize` to 2 dp, silent WFL<->WFH table fallback) and is listed in the
+pygrowup family in ../_shared/pygrowup-family.md. Shared causes from there: PG2 (fallback; threshold corrected to
+110 cm, `wfh` < 65 cm -> WFL kept, = #2b below), PG6 (2-dp output), PG7 (no oedema). The causes specific to
+cgmzscore are #1 and #2.
 
 Severity: HIGH = can change a clinical classification for realistic inputs; MEDIUM = numeric error > 0.05 z or
 missing results for realistic inputs; LOW = edge / documented. The library rounds to 2 dp, so it is judged against
@@ -22,7 +25,7 @@ for 730.5 d (both land in the WFL branch). No measure parameter exists; no pre-a
 
 | # | Root cause | Severity | Status | Evidence |
 |---|---|---|---|---|
-| 1 | `z_score_wfl`/`z_score_wfh` send **day 731 to the weight-for-length table** (`D(age_in_days) <= 731` / `> 731`). WHO: day 731 is the first height day (TR1 p.xviii, §6.1; AM §3.2.3). Same off-by-one existed in 1.x as `age_in_months <= 24`. | **HIGH** | NEW | survey: **719** children at day 731 (age exactly 24.0 mo = 730.5 d -> 731) differ by up to 0.26 WHZ -> **21 GAM and 4 SAM** classification flips vs WHO (2 dp), the only WHZ flips cgmzscore has on the survey. Example girl 731 d, 8.9 kg, 82.0 cm: WHZ -1.93 "Healthy" vs WHO -2.11 (MAM). cases `switch`: 132 diffs, 12 flips. |
+| 1 | `z_score_wfl`/`z_score_wfh` send **day 731 to the weight-for-length table** (`D(age_in_days) <= 731` / `> 731`). WHO: day 731 is the first height day (TR1 p.xviii, §6.1; AM §3.2.3). Same off-by-one existed in 1.x as `age_in_months <= 24`. | **HIGH** | NEW | survey: **719** children at day 731 (age exactly 24.0 mo = 730.5 d -> 731) differ by up to 0.26 WHZ -> **21 GAM and 4 SAM** classification flips vs WHO (2 dp), the only WHZ flips cgmzscore has on the survey. (Caveat: those survey ages are 730.5 d, which the adapter rounds to 731 by the WHO rule because the library rejects fractional ages; a user who truncated to 730 would also get WFL, but then the cause would be the truncation rather than the `<= 731` test. With date-based integer ages, every child on day 731 is affected.) Example girl 731 d, 8.9 kg, 82.0 cm: WHZ -1.93 "Healthy" vs WHO -2.11 (MAM). cases `switch`: 132 diffs, 12 flips. |
 | 2 | **Corrupted LMS row** in the bundled boys' weight-for-height table at **92.6 cm**: L = -0.929617736, M = 13.6227442, S = 0.076115636 instead of WHO's L = -0.3521, M = 13.4937, S = 0.08028 (`wfh-boys-zscore-expanded-tables.xlsx`; the row's SD columns are correct). Not present in 1.x (0.5 cm table). | **HIGH** | NEW | Every boy > 731 d measured at exactly 92.6 cm gets WHZ about 0.1-0.4 too low; WHZ is non-monotonic in height (92.5 -> -1.80, **92.6 -> -2.15**, 92.7 -> -1.84; WHO at 92.6: -1.82). survey: 19 boys affected (max 0.29, no flip in this sample); cases: 18 rows. It is the only corrupt row (all 2,404 WFL/WFH rows checked against the reference tables). |
 | 2b | Silent fallback to the other table outside the WHO ranges: WFL with length > 110 cm uses the WFH table, WFH with height < 65 cm uses the WFL table. WHO: no z-score outside 45-110 / 65-120 cm. | LOW | NEW | cases: 84 extra WHZ values (`wl_edge`). Example: a 3-year-old boy, 7.0 kg / 64.5 cm, gets WHZ -0.25 (WHO: not computable). |
 | 3 | WFA tables carry S to 4 decimals (WHO: 5), e.g. boys day 1 S = 0.1469 vs 0.14693 -> up to 0.011 z on top of 2-dp rounding. | LOW | NEW | cases: 1,043 WAZ values off by > 0.005 vs exact WHO (max 0.0106); survey: 0 underweight flips. |

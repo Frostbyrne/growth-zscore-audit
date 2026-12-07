@@ -29,7 +29,7 @@ for (const r of rows) {
     if (w !== null && h !== null && obsNoAge) {
       // Table choice (library has none; its JSDoc says WFL "birth to 2 years", WFH "2 to 5 years"):
       // age known -> by age (< 731 d -> length table); age unknown -> measure; blank -> WHO 87 cm rule.
-      const useL = days !== null ? days < 731 : (r.measure === 'l' || (r.measure === '' && h < 87));
+      const useL = days !== null ? Math.floor(days + 0.5) < 731 : (r.measure === 'l' || (r.measure === '' && h < 87));
       res.whz = await z(() => useL ? obsNoAge.weightForLength(w, h) : obsNoAge.weightForHeight(w, h));
     }
   }

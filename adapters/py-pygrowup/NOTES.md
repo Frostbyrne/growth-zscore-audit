@@ -25,7 +25,7 @@ strings (README passes strings); sex `'M'`/`'F'`.
 |---|---|
 | age | Library takes **age in months**. The README obtains it via `helpers.date_to_age_in_months()`, which returns `str(int(days / 30.4375))` (completed whole months). We pass exactly that: `str(int(age_days / 30.4375))`. (Set `PYGROWUP_AGE_MODE=fractional` to pass `age_days/30.4375` instead; not used for results.) |
 | measure | No measure parameter. **Ignored.** No ±0.7 cm adjustment for lhfa/bmifa (`adjust_height_data` only affects wfh, and is off by default). |
-| WFL vs WFH | Caller must pick the method. We pick by WHO age rule: `age_days < 731` → `wfl`, else `wfh`; if age blank: measure `l`→wfl / `h`→wfh; if also blank: lenhei < 87 → wfl. (But age is mandatory anyway — see below.) The library then re-routes by height: `wfl` with height > 86 cm uses the WFH table; `wfh` with height < 65 cm uses the WFL table. |
+| WFL vs WFH | Caller must pick the method. We pick by WHO age rule: `age_days/30.4375 < 24` → `wfl`, else `wfh`; if age blank: measure `l`→wfl / `h`→wfh; if also blank: lenhei < 87 → wfl. (But age is mandatory anyway — see below.) The library then re-routes by height: `wfl` with height > 86 cm uses the WFH table; `wfh` with height < 65 cm uses the WFL table. |
 | BMI | not computed by the library; we pass `weight / (lenhei/100)^2` (raw lenhei). |
 | oedema | not supported — ignored (weight-based z-scores are still returned for oedema cases). |
 | muac / tsf / ssf | not supported → `acz`, `tsz`, `ssz` blank. |
@@ -86,3 +86,10 @@ pygrowup: 22756 rows -> /home/frost/growth-audit/results-survey/py-pygrowup.csv;
   exception whz InvalidMeasurement: 593
 pygrowup wall=133.99 user=15.10
 ```
+
+## Verification change (2026-12-07)
+
+WFL/WFH choice changed from `age_days < 731` (unrounded) to `age_days/30.4375 < 24`, which is
+exactly WHO's rule (rounded day < 731; 730.5 d = 24.0 months → WFH). The old rule sent 730.5-d
+children (722 in survey.csv) to WFL — an adapter artefact. cases + survey re-run.
+See verification/_shared/pygrowup-family.md.

@@ -13,6 +13,9 @@ yz <- function(y, x, ref, label) safely(as.numeric(
 # No measure parameter -> WHO +/-0.7 cm pre-adjustment; WFL/WFH table by age.
 lh  <- who_adjust_lenhei(d$lenhei_cm, d$age_days, d$measure)
 bmi <- d$weight_kg / (lh / 100)^2
+# The library never sees length: BMI is computed here, so a length <= 0 (cases tagged
+# missing:lenhei=0 / -75) must not be turned into a BMI by the adapter itself.
+bmi[!(lh > 0)] <- NA_real_
 len_tab <- use_length_table(d$age_days, d$measure, lh)
 w_len <- yz(d$weight_kg, lh, AGD::who.wfl, "wfl")
 w_hei <- yz(d$weight_kg, lh, AGD::who.wfh, "wfh")

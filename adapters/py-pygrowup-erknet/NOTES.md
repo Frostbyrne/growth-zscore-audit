@@ -29,7 +29,7 @@ user.
 |---|---|
 | age | README: "The age in the calculator is always in months. To convert days to months, divide the age by 30.4375." → `age_days / 30.4375` (float, decimal days kept). Internally the table index is day/30.4375 and the **nearest** tabulated day is used (no interpolation), so effectively round-to-nearest-day. |
 | measure | passed as `is_recumbent_height=(measure=='l')`, but this is **ignored** because `adjust_height_data=False` by default (README shows the default). So no ±0.7 cm adjustment anywhere. Blank measure → False (irrelevant). |
-| WFL vs WFH | caller picks; WHO age rule (`age_days < 731` → wfl, else wfh); age blank → measure, then lenhei < 87. If the length is outside the WFL range the library silently falls back to the WFH table (alias lookup) and vice-versa is not done; out of both ranges → DataNotFoundError. Nearest 0.1 cm row, no interpolation. |
+| WFL vs WFH | caller picks; WHO age rule (`age_days/30.4375 < 24` → wfl, else wfh); age blank → measure, then lenhei < 87. If the length is outside the WFL range the library silently falls back to the WFH table (alias lookup) and vice-versa is not done; out of both ranges → DataNotFoundError. Nearest 0.1 cm row, no interpolation. |
 | BMI | not computed by the library; we pass `w/(h/100)^2` (raw lenhei). |
 | oedema | not supported — ignored. |
 | muac/tsf/ssf | not supported → blank. |
@@ -90,3 +90,12 @@ pygrowup-erknet: 22756 rows -> /home/frost/growth-audit/results-survey/py-pygrow
   exception whz DataNotFoundError: 597
 pygrowup-erknet wall=260.15 user=33.68
 ```
+
+## Verification change (2026-12-07)
+
+WFL/WFH choice changed from `age_days < 731` (unrounded) to `age_days/30.4375 < 24`, which is
+exactly WHO's rule (rounded day < 731; 730.5 d = 24.0 months → WFH). The old rule sent 730.5-d
+children (722 in survey.csv) to WFL — an adapter artefact. cases + survey re-run.
+See verification/_shared/pygrowup-family.md.
+Note: the previously committed results/py-pygrowup-erknet.csv was stale (≈2,000 blank z per indicator, e.g.
+WAZ NA 2,027); the re-run gives 22 NA (invalid-sex/age>1856.0 rows), matching the exception log above.

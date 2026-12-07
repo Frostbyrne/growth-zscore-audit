@@ -14,6 +14,9 @@ gr <- function(x, y, type) safely(as.numeric(
 # no WFL/WFH choice to make.
 lh  <- who_adjust_lenhei(d$lenhei_cm, d$age_days, d$measure)
 bmi <- d$weight_kg / (lh / 100)^2
+# The library never sees length: BMI is computed here, so a length <= 0 (cases tagged
+# missing:lenhei=0 / -75) must not be turned into a BMI by the adapter itself.
+bmi[!(lh > 0)] <- NA_real_
 
 res <- data.frame(id = d$id,
   waz = gr(age_y, d$weight_kg, "Weight"),

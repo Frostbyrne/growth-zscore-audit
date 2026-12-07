@@ -12,7 +12,7 @@
 - haz uses `z_length_for_age`. With the WHO source it covers 0–61 months (length < 24 mo, height after). `z_height_for_age` with the WHO source starts at 61 months, so it is not usable under 5.
 - **No measure parameter.** lenhei is pre-adjusted ±0.7 per the WHO convention (none when measure is blank).
 - WFL/WFH table chosen by age (< 731 d).
-- BMI from the adjusted lenhei.
+- BMI from the adjusted lenhei; NA when lenhei <= 0.
 
 ## Indicators
 waz, haz, whz, baz, hcz. Not supported: acz, tsz, ssz.
@@ -25,3 +25,6 @@ waz, haz, whz, baz, hcz. Not supported: acz, tsz, ssz.
 - No upper age cutoff at 1856 d: WFA continues on WHO 2007 monthly rows to 120 months, and BMI to 228 months.
 - No oedema handling.
 - The default `source` is "CDC" (option `pedbp_pgs_source`). A user who forgets `source="WHO"` gets CDC 2000.
+
+## Verification
+See `verification/r-pedbp/` (NA-x bug, step lookup, repros, issue drafts).

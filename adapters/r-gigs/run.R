@@ -12,7 +12,7 @@ v2z <- function(y, x, acronym) safely(withCallingHandlers(
 # No measure parameter -> WHO +/-0.7 cm pre-adjustment; WFL (<731 d) vs WFH
 # (>=731 d) chosen by age, the same rule gigs itself uses in gigs_wlz().
 lh  <- who_adjust_lenhei(d$lenhei_cm, d$age_days, d$measure)
-bmi <- d$weight_kg / (lh / 100)^2
+bmi <- ifelse(lh > 0, d$weight_kg / (lh / 100)^2, NA_real_)  # no BMI from a length <= 0 (the library never sees it)
 len_tab <- use_length_table(d$age_days, d$measure, lh)
 w_len <- v2z(d$weight_kg, lh, "wfl")
 w_hei <- v2z(d$weight_kg, lh, "wfh")

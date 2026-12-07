@@ -12,6 +12,8 @@
 - WFL (who.wfl, 45–110) vs WFH (who.wfh, 65–120) chosen by age < 731 d.
 - BMI from the adjusted lenhei.
 - Documented defaults kept: `dist="LMS"`, `dec=3`, `tail.adjust=FALSE`.
+- The 731-day tests for the ±0.7 cm adjustment and the WFL/WFH choice use the age rounded half-up to a whole day (WHO rule; `who_day()` in r-common). Before 2026-12-07 they used the raw decimal age, which sent the 722 survey children aged exactly 24.0 months (730.5 d) to the length side: an adapter artefact, now fixed.
+- BMI is computed by the adapter, so it is set to NA when the (adjusted) length is ≤ 0. Earlier, the adapter's own arithmetic turned length 0 / −75 into BMI = Inf / a positive value.
 
 ## Indicators
 waz, haz, whz, baz, hcz. Not supported: acz, tsz, ssz (no WHO refs bundled).

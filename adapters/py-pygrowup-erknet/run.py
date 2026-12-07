@@ -48,7 +48,7 @@ def main(inp, outp):
         recumbent = meas == "l"  # only used by the library if adjust_height_data=True (it is not)
 
         if age_days is not None:
-            wl_ind = "wfl" if age_days < 731 else "wfh"
+            wl_ind = "wfl" if age_days / 30.4375 < 24 else "wfh"  # < 24 months == WHO rounded day < 731 (730.5 d -> height)
         elif meas in ("l", "h"):
             wl_ind = "wfl" if meas == "l" else "wfh"
         else:
