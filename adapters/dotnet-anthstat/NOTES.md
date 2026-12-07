@@ -12,8 +12,10 @@ false return → blank.
 - sex 1→Sex.Male, 2→Sex.Female; age = age_days (library rounds non-integer days to the nearest day, documented).
 - Library "does not change the measurement inputs" (no ±0.7 cm adjustment, documented) and has separate
   LengthForAge/HeightForAge and WeightForLength/WeightForHeight indicators; the caller chooses:
-  measure l → LengthForAge / WeightForLength; h → HeightForAge / WeightForHeight; **blank measure → by age**
-  (< 731 d → length) or, age unknown, lenhei < 87 cm → length. (LengthForAge and HeightForAge use the same combined
+  **age known → by age rounded half-up to a whole day (< 731 → LengthForAge / WeightForLength, else Height…)**;
+  age unknown → measure l/h; both unknown → lenhei < 87 cm → length (WHO rule). (Changed 2026-12-07 in verification: the
+  previous measure-first / unrounded-age choice sent 730.5 d to WeightForLength — an adapter artefact that caused
+  21 GAM / 4 SAM survey flips.) Rebuild (`dotnet build -c Release`) after editing Program.cs — run.sh only builds if bin/ is missing. (LengthForAge and HeightForAge use the same combined
   WHO table, so for HAZ the choice has no effect.)
 - BMI = weight / (lenhei/100)² from raw lenhei (caller computes BMI, as in README).
 - oedema not supported (ignored).

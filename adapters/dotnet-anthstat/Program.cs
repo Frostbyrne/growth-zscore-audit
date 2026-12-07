@@ -39,7 +39,11 @@ class Program
             {
                 var s = sex.Value;
                 // Library does not adjust or choose length vs height; caller picks the indicator.
-                bool isLength = measure == "l" || (measure == "" && (d.HasValue ? d.Value < 731 : (h.HasValue && h.Value < 87)));
+                // Caller-side choice (WHO rule): age known -> by age rounded half-up to a whole day (< 731 -> length);
+                // age unknown -> measure; both unknown -> 87 cm. [verification 2026-12-07: was measure-first and
+                // unrounded age (730.5 d -> WFL), an adapter artefact.]
+                bool isLength = d.HasValue ? Math.Floor(d.Value + 0.5) < 731
+                                           : (measure == "l" || (measure == "" && h.HasValue && h.Value < 87));
                 if (d.HasValue)
                 {
                     if (w.HasValue) waz = Z(who, Indicator.WeightForAge, w.Value, d.Value, s);
