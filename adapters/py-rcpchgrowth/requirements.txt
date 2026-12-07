@@ -1,0 +1,5 @@
+numpy==2.5.5
+python-dateutil==4.0.0
+rcpchgrowth==4.6.5
+scipy==1.18.1
+tzdata==2026.6

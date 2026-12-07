@@ -1,0 +1,8 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+et_xmlfile==2.0.0
+idna==3.21
+openpyxl==3.1.5
+pygrowup_erknet==0.9.4
+requests==2.34.2
+urllib3==2.8.0

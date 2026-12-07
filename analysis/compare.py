@@ -68,6 +68,7 @@ def main():
         exclude = set(sys.argv[sys.argv.index("--exclude") + 1].split(","))
     cases = load(cases_p)
     ref = load(ref_p)
+    ref2 = load(sys.argv[sys.argv.index("--ref2") + 1]) if "--ref2" in sys.argv else None
     ref_name = os.path.splitext(os.path.basename(ref_p))[0]
     out = {"reference": ref_name, "n_cases": len(cases), "impls": {}}
     for fn in sorted(os.listdir(res_dir)):
@@ -103,6 +104,12 @@ def main():
                 deltas.append(abs(d))
                 worst.append((abs(d), cid, rz, iz))
                 cr, ci = category(ind, rz), category(ind, iz)
+                if ref2 is not None:
+                    r2 = fnum(ref2.get(cid, {}).get(ind))
+                    if r2 is not None and category(ind, r2) != ci and cr != ci:
+                        st["flip_vs_both"] += 1  # disagrees with exact AND 2dp-rounded WHO
+                        if not c.get("tag", "").startswith("near_"):
+                            st["flip_vs_both_untargeted"] += 1
                 if cr != ci:
                     st["flip"] += 1
                     key = f"{cr}->{ci}"
@@ -147,7 +154,7 @@ def main():
             s = impl["ind"][ind]
             if not s.get("supported"):
                 continue
-            parts.append(f"{ind}: max={s['max_abs']:.3g} >0.05={s['n_gt_0.05']} flip={s.get('flip',0)} na={s.get('impl_na',0)} extra={s.get('impl_only',0)}"
+            parts.append(f"{ind}: max={s['max_abs']:.3g} >0.05={s['n_gt_0.05']} flip={s.get('flip',0)}/{s.get('flip_vs_both',0)} na={s.get('impl_na',0)} extra={s.get('impl_only',0)}"
                          if s['max_abs'] is not None else f"{ind}: extra={s.get('impl_only',0)}")
         print(f"{name:28s} " + " | ".join(parts))
 

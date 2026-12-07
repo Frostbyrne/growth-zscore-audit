@@ -22,8 +22,8 @@ def f(s):
 def load(p):
     return {r["id"]: r for r in csv.DictReader(open(p, newline=""))}
 
-def classify(case, z):
-    oed = case["oedema"] == "y"
+def classify(case, z, has_whz=True):
+    oed = case["oedema"] == "y" and has_whz
     whz, haz, waz = f(z.get("whz")), f(z.get("haz")), f(z.get("waz"))
     out = {}
     if oed:
@@ -53,11 +53,15 @@ def main():
         name = fn[:-4]
         z = load(os.path.join(d, fn))
         r = {"prev": {}, "n": {}, "diff_children": {}, "missing_vs_ref": {}}
-        cls = {i: classify(c, z.get(i, {})) for i, c in cases.items()}
+        has_whz = any(f(r.get("whz")) is not None for r in z.values())
+        cls = {i: classify(c, z.get(i, {}), has_whz) for i, c in cases.items()}
         for k in ["gam", "sam", "ow", "stunt", "sev_stunt", "uw"]:
             vals = [v[k] for v in cls.values() if k in v]
             r["n"][k] = len(vals)
-            r["prev"][k] = (100.0 * sum(vals) / len(vals)) if vals else None
+            nref = sum(1 for v in refc.values() if k in v)
+            r["coverage"] = r.get("coverage", {}); r["coverage"][k] = len(vals) / nref if nref else None
+            # Only report prevalence when the implementation scores >=90% of the children the reference scores.
+            r["prev"][k] = (100.0 * sum(vals) / len(vals)) if vals and nref and len(vals) >= 0.9 * nref else None
             r["diff_children"][k] = sum(1 for i in cases if k in cls[i] and k in refc[i] and cls[i][k] != refc[i][k])
             r["missing_vs_ref"][k] = sum(1 for i in cases if (k in cls[i]) != (k in refc[i]))
         res[name] = r

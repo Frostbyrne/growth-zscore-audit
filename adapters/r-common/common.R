@@ -14,7 +14,12 @@ read_cases <- function(path) {
   d$measure[!(d$measure %in% c("l", "h"))] <- NA_character_
   d$oedema <- tolower(d$oedema)
   d$oedema[is.na(d$oedema)] <- "n"
-  d
+  # Rows with missing/invalid sex make several libraries abort the WHOLE batch.
+  # Score them as NA (every WHO indicator is sex-specific) and drop them here;
+  # write_results() re-inserts them as blank rows.
+  bad <- !(d$sex %in% c(1, 2))
+  assign(".DROPPED_IDS", d$id[bad], envir = globalenv())
+  d[!bad, , drop = FALSE]
 }
 
 # Full-precision formatting: 15 significant digits, blank for NA/NaN/Inf.
@@ -27,6 +32,13 @@ fmt15 <- function(x) {
 
 write_results <- function(res, path) {
   for (v in OUT_COLS) if (is.null(res[[v]])) res[[v]] <- NA_real_
+  res <- as.data.frame(res)[OUT_COLS]
+  if (exists(".DROPPED_IDS", envir = globalenv()) && length(.DROPPED_IDS)) {
+    pad <- as.data.frame(setNames(rep(list(NA_real_), length(OUT_COLS)), OUT_COLS))[rep(1, length(.DROPPED_IDS)), ]
+    pad$id <- .DROPPED_IDS
+    res <- rbind(res, pad)
+    res <- res[order(res$id), ]
+  }
   out <- data.frame(id = sprintf("%d", as.integer(res$id)), stringsAsFactors = FALSE)
   for (v in OUT_COLS[-1]) out[[v]] <- fmt15(res[[v]])
   dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)

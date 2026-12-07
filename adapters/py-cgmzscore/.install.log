@@ -1,0 +1,3 @@
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: /home/frost/growth-audit/adapters/py-cgmzscore/.venv/bin/python3 -m pip install --upgrade pip
