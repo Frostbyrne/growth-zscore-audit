@@ -72,3 +72,5 @@ These venues need an account or have no GitHub issue tracker. Each draft has a t
   - Archive size: 40 MB tarball.
 - The GHO and DHS repos mint fine with the same hook setup.
 - **Next step needs the Zenodo login:** open https://zenodo.org/account/settings/github/repository/Frostbyrne/growth-zscore-audit, read the failed release's error, and fix or re-run it. I did not cut more releases blind.
+
+| 2026-12-09 | ki-tools/growthstandards#9 FIXED by maintainer hafen (branch fix-who-age-rounding): agedays now rounded before lookup; one 731-day length/height cutoff; no interpolation across the 730/731 boundary. Reproduced every number in our issue. | fixed upstream; verify on merge |
