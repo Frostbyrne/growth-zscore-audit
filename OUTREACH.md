@@ -26,7 +26,7 @@ One consolidated issue per repository; related findings are folded into collapsi
 | ropensci/gigs | https://github.com/ropensci/gigs/issues/44 | WHO standards at fractional ages near 24 months: LMS interpolated across the length/height step, and WFL/WFH s | 1 | open |
 | ki-tools/growthstandards | https://github.com/ki-tools/growthstandards/issues/9 | who_value2zscore(): length/height adjustment between 730 and 731 days uses inconsistent thresholds ("lenhtcm"  | 2 | open |
 | adblackwell/localgrowth | https://github.com/adblackwell/localgrowth/issues/2 | growthRef()/getZ(): a single `sex` value returns NA (rule = 1) or wrong z-scores (rule = 2) for every observat | 2 | open |
-| dewittpe/pedbp | https://github.com/dewittpe/pedbp/issues/27 | Growth-standard z/p functions return a value instead of NA when age or length/height is NA | 2 | open |
+| dewittpe/pedbp | https://github.com/dewittpe/pedbp/issues/27 | Growth-standard z/p functions return a value instead of NA when age or length/height is NA | 2 | fixed upstream (2.1.1 to CRAN in Jan 2027) |
 | nutriverse/zscorer | https://github.com/nutriverse/zscorer/issues/127 | Age of exactly x.5 days is rounded to the even day (24.0 months = 730.5 d → day 730), so length-based standard | 3 | open |
 
 ## Ready to file — needs a human account (not filed)
